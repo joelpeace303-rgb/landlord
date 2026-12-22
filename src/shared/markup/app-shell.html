@@ -4,7 +4,11 @@
   <div class="dk-title" id="dkTitle" aria-hidden="true"></div>
   <div class="mobile-topbar">
     <div class="hamburger" onclick="toggleSidebar()"><span></span></div>
+<!--#if app-->
     <div class="brand-mini"><div class="mark">RF</div><span>RentFlow</span></div>
+<!--#else-->
+    <div class="brand-mini"><i class="lmk" role="img" aria-label="RentFlow"></i><span class="lm-tx">RentFlow</span></div>
+<!--#endif-->
     <div class="tb-title" id="tbTitle" aria-hidden="true"></div>
     <button type="button" class="signout-btn" style="margin-left:auto" onclick="signOut()" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button>
     <div class="theme-switch topbar-theme" role="switch" tabindex="0" aria-label="Dark mode" title="Toggle theme" onclick="toggleTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme()}">
@@ -13,7 +17,11 @@
     <button type="button" class="av-btn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">RF</button>
   </div>
   <div class="sidebar">
+<!--#if app-->
     <div class="brand"><div class="auth-mark">RF</div><div class="brand-tx"><span>RentFlow</span><small>Agency management</small></div></div>
+<!--#else-->
+    <div class="brand"><i class="lmk" role="img" aria-label="RentFlow"></i><div class="brand-tx"><span class="lm-tx">RentFlow</span><small>Agency management</small></div></div>
+<!--#endif-->
     <div id="navItems"></div>
     <div class="sidebar-foot">
       <span class="who-av" id="whoAv" aria-hidden="true"></span>

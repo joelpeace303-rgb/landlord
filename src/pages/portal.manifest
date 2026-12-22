@@ -16,7 +16,7 @@ script         id=rs-stk-client                  shared/reslate-bridge/rs-stk-cl
 script         id=rf-text-only                   shared/boot/rf-text-only.js
 script         id=rf-sr-pulse                    shared/boot/rf-sr-pulse.js
 script         id=rf-voice-gate                  shared/boot/rf-voice-gate.js
-html           shared/markup/head-meta.portal.html
+html           shared/markup/head-meta.html
 style          -                                 shared/core/css/01-theme-variables.css
                                                  + shared/core/css/02-auth-screen.css
                                                  + shared/core/css/03-app-shell.css
@@ -43,9 +43,9 @@ script-inline  -                                 shared/boot/theme-from-storage.
 html           shared/markup/head-fonts.html
 style          id=human-type                     shared/boot/human-type.css
 style          id=collections-hover              shared/properties/collections-hover.css
-html           shared/markup/head-end-body-open.portal.html
-html           shared/markup/auth-screen.portal.html
-html           shared/markup/app-shell.portal.html
+html           shared/markup/head-end-body-open.html
+html           shared/markup/auth-screen.html
+html           shared/markup/app-shell.html
 html           shared/markup/tenant-modal.html
 script         -                                 shared/core/js/01-demo-data.js
                                                  + shared/core/js/02-demo-tenure-history.js
@@ -426,4 +426,4 @@ style          id=rf-ct-rent-fix                 caretaker/caretaker/rf-ct-rent-
 script         id=rf-ct-rent-fix-js              caretaker/caretaker/rf-ct-rent-fix-js.portal.js
 script         id=rf-tqa-plus                    tenant/tenant-portal/rf-tqa-plus.portal.js
 style-inline   id=rf-brand                       shared/theme-and-motion/rf-brand.portal.css
-html           shared/markup/end.portal.html
+html           shared/markup/end.html
