@@ -42,6 +42,7 @@
     var shown=act.slice(0,6); return {act:shown,neu:neu.slice(0,8),fyi:fyi,count:neu.length+shown.filter(function(i){ return i.w===3; }).length}; }
   function sinceText(prev){ if(!prev) return ''; var d=now(), pd=new Date(prev.ts), t=P2(pd.getHours())+':'+P2(pd.getMinutes()); if(prev.day===dayKey(d)) return 'since your last brief at '+t; var y=new Date(d); y.setDate(y.getDate()-1); return prev.day===dayKey(y)?'since yesterday at '+t:'since '+pd.getDate()+' '+MS[pd.getMonth()]; }
   function greet(){ var h=now().getHours(); return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+((session&&session.name)?', '+String(session.name).split(' ')[0]:''); }
+//#if app
   /* ---- money flow chart: rent due -> collected -> where it goes ---- */
   function flowHTML(){
     try{
@@ -66,10 +67,15 @@
       return '<div class="db-flow"><svg viewBox="0 0 372 '+(Math.max(top+H,yo)+6)+'" role="img" aria-label="Money flow this month">'+svg+txt+'</svg><div class="db-fl-cap">'+E(head)+'</div></div>';
     }catch(e){ return ''; }
   }
+//#endif
   function cardHTML(B,prev,title){
     var sec=function(h,items){ return items.length?'<div class="db-h">'+h+'</div>'+items.map(function(i){ return '<div class="db-i '+i.c+'"><span class="db-d"></span><span class="db-t">'+E(i.t)+'</span>'+(i.a?'<b>'+E(i.a)+'</b>':'')+'</div>'; }).join(''):''; };
     var auto=localStorage.getItem('rf_brief_auto')==='1';
+//#if app
     return '<div class="db-card"><div class="db-top"><b>'+E(title||'Daily brief')+'</b><span>'+E(MF[now().getMonth()]+' '+now().getDate())+'</span></div>'+(prev?'<div class="db-since">'+E(sinceText(prev))+'</div>':'<div class="db-since">First brief: I will remember this moment and tell you what changed next time.</div>')+flowHTML()
+//#else
+    return '<div class="db-card"><div class="db-top"><b>'+E(title||'Daily brief')+'</b><span>'+E(MF[now().getMonth()]+' '+now().getDate())+'</span></div>'+(prev?'<div class="db-since">'+E(sinceText(prev))+'</div>':'<div class="db-since">First brief: I will remember this moment and tell you what changed next time.</div>')
+//#endif
       +sec('Needs you',B.act)+sec('New',B.neu)+(B.count===0&&prev?'<div class="db-none">Nothing new '+E(sinceText(prev))+'.</div>':'')+sec('For your information',B.fyi)
       +'<div class="db-f"><button type="button" class="ai-act" data-a="auto">'+(auto?'Daily brief: on':'Brief me every morning')+'</button></div></div>'; }
   function speakText(B,prev){ var parts=[greet()+'.']; var n=B.count;
@@ -83,7 +89,11 @@
   function wireAuto(b){ var btn=b.querySelector('[data-a=auto]'); if(btn) btn.onclick=function(){ var on=localStorage.getItem('rf_brief_auto')!=='1'; try{ localStorage.setItem('rf_brief_auto',on?'1':'0'); }catch(e){} btn.textContent=on?'Daily brief: on':'Brief me every morning'; if(window.sToast) sToast(on?'Your brief will show on the Overview each morning':'Daily brief off'); }; }
   /* ---- entry point used by the assistant ---- */
   window.rfDailyBrief=function(raw){
+//#if app
     var low=String(raw||'').toLowerCase(), r=role(); if(r!=='landlord'&&r!=='caretaker'&&r!=='agent'&&r!=='finance') return null;
+//#else
+    var low=String(raw||'').toLowerCase(), r=role(); if(r!=='landlord'&&r!=='caretaker'&&r!=='agent') return null;
+//#endif
     if(/\b(stop|turn off|disable|no more)\b.*\b(daily|morning)?\s*brief/.test(low)){ try{ localStorage.setItem('rf_brief_auto','0'); }catch(e){} return {title:'Daily brief off',text:'Done. I will not show the brief on your Overview any more. You can still say "brief me" whenever you want.'}; }
     if(/\b(every (day|morning)|daily|each (day|morning)|morning)\b.*\bbrief|\bbrief\b.*\b(every (day|morning)|daily|each (day|morning))\b/.test(low)&&!/\bwhat\b/.test(low)){ try{ localStorage.setItem('rf_brief_auto','1'); }catch(e){} return {title:'Daily brief on',text:'Done. Each morning your Overview will show what is new since the day before. You can also say "brief me" any time and I will tell you what changed since your last brief.'}; }
     var s=load();

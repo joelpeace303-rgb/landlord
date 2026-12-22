@@ -26,7 +26,11 @@
       if(/\bcaretaker\b/.test(low)&&/\b(connect|invite|add|link|qr|pair|onboard|send|share|hire|register|set ?up|show)\b/.test(low)&&!/\b(commission|rate|pay|expense|unit|tenant)\b/.test(low.replace(/qr code|link/g,''))){
         try{ rfCare.quiet(false); var want=/\b(expenses? only|only (record|log|add)\w* expenses?|just (record|log|add)\w* expenses?|just expenses|limited|restricted|only expenses)\b/.test(low)?'expenses':/\b(full access|full permissions?|everything|all access|can do everything)\b/.test(low)?'full':null; if(want) rfCare.access(want,true); }catch(e){}
         var p=(window.rfInv&&rfInv.data)?rfInv.data('caretaker',null,''):Promise.resolve({error:'not available'}); attach(p);
+//#if app
         return {title:'Connect your caretaker',text:MARK+'. Here is a one-time link and QR code. Send the link or let them scan the code, and their portal opens already connected to you. They get '+((window.rfCtAccessLink&&rfCtAccessLink())?'expenses-only access (they can only record expenses)':'full access')+'. Say "connect my caretaker with expenses only" to limit them.',actions:[{label:'Open full QR sheet',fn:function(){ try{ rfInv.pickLandlord('caretaker'); }catch(e){} }}]}; } } }catch(e){}
+//#else
+        return {title:'Connect your caretaker',text:MARK+'. Here is a one-time link and QR code. Send the link or let them scan the code, and their portal opens already connected to you. They get '+((window.rfCtAccessLink&&rfCtAccessLink())?'full access':'expenses-only access (they can only record expenses)')+'. Say "connect my caretaker with expenses only" to limit them.',actions:[{label:'Open full QR sheet',fn:function(){ try{ rfInv.pickLandlord('caretaker'); }catch(e){} }}]}; } } }catch(e){}
+//#endif
     return prev?prev.apply(this,arguments):null; };
 })();
 

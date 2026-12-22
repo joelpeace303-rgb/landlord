@@ -7,6 +7,7 @@
 .db-i b{font-weight:650;font-size:12.5px;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums;max-width:46%}.db-i.r b{color:var(--red-ink)}
 .db-none{margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:var(--panel-2);font-size:13.5px;color:var(--ink-soft)}
 .db-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.db-hint{font-size:12px;color:var(--ink-faint)}
+/*#if app*/
 .db-flow{margin:10px 0 4px;padding:12px 10px 10px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--teal) 9%,var(--panel-2)),var(--panel-2));border:1px solid var(--line)}
 .db-flow svg{display:block;width:100%;height:auto;overflow:visible}
 .db-flow .f-k{font-size:8.5px;font-weight:700;letter-spacing:.08em;fill:var(--ink-faint)}.db-flow .f-v{font-size:14px;font-weight:700;fill:var(--ink)}.db-flow .f-s{font-size:11.5px;font-weight:650;fill:var(--ink)}.db-flow .f-ko{fill:#E0473E}
@@ -17,4 +18,5 @@
 .db-fl-cap{margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--ink-soft)}
 @keyframes dbDraw{to{stroke-dashoffset:0}}@keyframes dbFade{to{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.db-flow .f-r{animation:none;stroke-dashoffset:0}.db-flow .f-dash{opacity:.4}}
+/*#endif*/
 .db-ov{margin:6px 0 18px;padding:6px 8px}.db-ov .db-card{border:0;background:none;margin:0}

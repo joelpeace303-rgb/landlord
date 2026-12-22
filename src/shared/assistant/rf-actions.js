@@ -72,7 +72,11 @@
     if(isNaN(care)||care<0||care>20) return {err:'Caretaker share should be between 0 and 20%.'};
     if(a.paybill&&!validPaybill(a.paybill)) return {err:'A Paybill number has 5 to 7 digits.'};
     var id='l'+Date.now().toString(36); plots=plots.map(function(p,i){ return {id:id+'p'+(i+1),name:p.name,houses:p.houses}; });
+//#if app
     var l={id:id,name:name,phone:String(a.phone||'').trim(),plots:plots,commissionRate:comm/100,caretakerRate:care/100,expenses:[],tenants:[]}; if(a.paybill) l.paybill=String(a.paybill); if(a.email&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email)) l.email=String(a.email).trim(); sumHouses(l);
+//#else
+    var l={id:id,name:name,phone:String(a.phone||'').trim(),plots:plots,commissionRate:0,caretakerRate:care/100,expenses:[],tenants:[]}; if(a.paybill) l.paybill=String(a.paybill); if(a.email&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email)) l.email=String(a.email).trim(); sumHouses(l);
+//#endif
     DATA.landlords.push(l); var g=window.rfGenUnits?rfGenUnits(l):null;
     return {msg:'Added landlord '+name+' with '+plural(l.houses,'unit')+', commission '+comm+'% and caretaker '+care+'%.'+(g&&g.added.length?' Account numbers (from the surname '+rfSur(l)+'): '+rfAcctList(g.added.map(function(u){ return u.acct; }))+'. They are in Settings > Payments.':' You can add their tenants now.')};
   };

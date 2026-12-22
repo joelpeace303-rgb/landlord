@@ -614,6 +614,10 @@
   }
   async function smart(q){
     let sample=null; try{ sample=window.claude&&claude.use?await claude.use('sample'):null; }catch(e){}
+//#if portal
+    if(!sample&&session&&session.role==='caretaker'&&window.rfCtCan&&!rfCtCan('rent')) return {text:'I can help you record an expense. Ask your landlord if you need more.'};
+    if(!sample&&window.rfSupabase){ try{ const sb=await window.rfSupabase(); if(sb){ const g=await sb.functions.invoke('ai-chat',{body:{text:q,history:hist.slice(-6),context:snapshot()}}); if(!g.error&&g.data&&g.data.reply){ return {text:String(g.data.reply)}; } } }catch(e){} }
+//#endif
     if(!sample&&isAgent()&&window.rfSupabase){ try{ const sb=await window.rfSupabase(); if(sb){ const r=await sb.functions.invoke('extract-tenants',{body:{mode:'ask',text:q,history:hist.slice(-6),context:snapshot()}}); if(!r.error&&r.data&&r.data.reply) return {text:String(r.data.reply)}; } }catch(e){} }
     if(!sample) return {text:`I didn't catch that one. You can ask about collections, tenants, earnings, expenses or risk, or say "take me to" and one of: ${myTabs().join(', ')}.`};
     const prompt=`You are the voice assistant inside RentFlow, a rental property management app. Sound warm, calm and polished, like a movie AI. Reply in 1 to 3 short spoken sentences. No markdown, no lists, no emojis. Use only the data below and say so if the answer isn't there. Amounts are Kenyan shillings, written like "KSh 12,000". If the user asks to open a section, set goto to one of the tabs exactly, otherwise null.\nUser: ${first()} (${session.role}). Tabs: ${myTabs().join(', ')}.\nData: ${JSON.stringify(snapshot())}\nRecent conversation: ${JSON.stringify(hist.slice(-6))}\nQuestion: ${q}\nWhenever the answer involves numbers or a comparison, ALWAYS include a chart with 2 to 8 rows, pct is 0 to 100 relative size. Return only JSON: {"answer": string, "goto": string or null, "chart": null or {"rows":[{"label":string,"value":string,"pct":number}]}}`;
@@ -742,7 +746,11 @@
   function chips(){
     const agent=isAgent(), land=session&&session.role==='landlord';
     const list=agent?['What should I do today?','Who owes the most?','Last 6 months','Which landlord is weakest?','How much will I earn next month?','Who hasn\u2019t paid?','How risky is my portfolio?','Take me to Finance']
+//#if app
       :land?['Brief me','How much will I receive?','Who hasn\u2019t paid?','Appoint a caretaker','Past tenants']
+//#else
+      :land?['Brief me','How much will I receive?','Who hasn\u2019t paid?','Record an expense','Appoint a caretaker','Past tenants']
+//#endif
       :(session&&session.role==='caretaker')?(window.rfCtLimited&&rfCtLimited()?['Record an expense']:['Record an expense','Tenant is leaving','Sign off a tenant','Send portal link','Vacant units','Past tenants'])
       :['How much is collected?','Who hasn\u2019t paid?','Open Finance','How risky are tenants?'];
     $('#ai-chips').innerHTML=''; list.forEach(t=>{ const b=document.createElement('button'); b.textContent=t; b.onclick=()=>send(t); $('#ai-chips').appendChild(b); });

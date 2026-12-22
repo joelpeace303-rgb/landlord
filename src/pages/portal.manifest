@@ -73,7 +73,7 @@ script         -                                 shared/core/accessibility.js
 script         -                                 shared/auth/signin-showcase-count.js
 script         -                                 shared/core/profile-avatar-menu.js
 style          -                                 shared/assistant/ai-fab.css
-script         -                                 shared/assistant/ai-assistant.portal.js
+script         -                                 shared/assistant/ai-assistant.js
 ws             '\n\n'
 style          id=lv-css                         shared/assistant/lv-css.css
 script         id=lv-js                          shared/assistant/lv-js.js
@@ -166,7 +166,7 @@ style          id=rf-import-css                  shared/assistant/rf-import-css.
 script         id=rf-import-plus                 shared/assistant/rf-import-plus.js
 script         id=rf-invoices                    shared/finance/rf-invoices.js
 script         id=rf-reports                     shared/finance/rf-reports.js
-script         id=rf-actions                     shared/assistant/rf-actions.portal.js
+script         id=rf-actions                     shared/assistant/rf-actions.js
 style          id=rf-forgot-css                  shared/auth/rf-forgot-css.css
 script         id=rf-forgot                      shared/auth/rf-forgot.js
 style          id=rf-caretaker-css               caretaker/caretaker/rf-caretaker-css-2.css
@@ -194,7 +194,7 @@ style          id=rf-tp-cal                      tenant/tenant-portal/rf-tp-cal.
 script         id=rf-tenant-portal               tenant/tenant-portal/rf-tenant-portal.js
 style          id=rf-ll-actions-fix              landlord/properties/rf-ll-actions-fix.css
 script         id=rf-deposits                    shared/finance/rf-deposits.js
-script         id=rf-smartbot                    shared/assistant/rf-smartbot.portal.js
+script         id=rf-smartbot                    shared/assistant/rf-smartbot.js
 script         id=rf-invites                     shared/auth/rf-invites.js
 style          id=rf-invites-css                 shared/auth/rf-invites-css.css
 script         id=rf-ctdemo                      caretaker/caretaker/rf-ctdemo.js
@@ -243,12 +243,12 @@ style          id=rf-care-css                    caretaker/caretaker/rf-care-css
 script         id=rf-care-js                     caretaker/caretaker/rf-care-js.js
 ws             '\n\n'
 style          id=rf-chatconnect-css             shared/assistant/rf-chatconnect-css.css
-script         id=rf-chatconnect                 shared/assistant/rf-chatconnect.portal.js
+script         id=rf-chatconnect                 shared/assistant/rf-chatconnect.js
 ws             '\n\n'
 style          id=rf-expcal-css                  shared/finance/rf-expcal-css.css
 script         id=rf-expcal                      shared/finance/rf-expcal.js
-style          id=rf-brief-css                   shared/assistant/rf-brief-css.portal.css
-script         id=rf-brief                       shared/assistant/rf-brief.portal.js
+style          id=rf-brief-css                   shared/assistant/rf-brief-css.css
+script         id=rf-brief                       shared/assistant/rf-brief.js
 style          id=rf-moveout-bot-css             shared/assistant/rf-moveout-bot-css.css
 script         id=rf-moveout-bot                 shared/assistant/rf-moveout-bot.js
 style          id=rf-moveflow-css                shared/finance/rf-moveflow-css.css
