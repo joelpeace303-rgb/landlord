@@ -1,3 +1,0 @@
-/* shows which version is live (testing). Remove this block before going live. */
-(function(){ window.RF_BUILD='build 1128-coll'; var o=window.enterApp; if(typeof o!=='function') return;
-  window.enterApp=function(){ var r=o.apply(this,arguments); try{ var e=document.getElementById('whoRole'); if(e&&!/build/.test(e.textContent)) {} }catch(x){} return r; }; })();
