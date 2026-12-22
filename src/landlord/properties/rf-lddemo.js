@@ -33,7 +33,11 @@
   };
   var o=window.renderLandlordOverview;
   window.renderLandlordOverview=function(id){
+//#if app
     try{ DATA.landlords.forEach(function(l){ if(typeof l.commissionRate!=='number'||isNaN(l.commissionRate)) l.commissionRate=0.1; }); }catch(e){}
+//#else
+    try{ DATA.landlords.forEach(function(l){ l.commissionRate=(JSON.parse(localStorage.getItem('rf_host_rates')||'{}')[l.id])||0; }); }catch(e){}
+//#endif
     o.apply(this,arguments);
   };
 })();
