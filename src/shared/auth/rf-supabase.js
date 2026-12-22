@@ -1,10 +1,6 @@
 /* Supabase backend: sign-in, sign-up, session, and cloud save/load of all data */
 (function(){
-//#if app
-  var URL='https://vasqdmfbrihjofefmbhs.supabase.co', KEY='sb_publishable_Rw6RH5jlQxljsNkjn6nQ6g_HgWI-cEj';
-//#else
-  var URL='https://mrmmjavrhkcglqwagxll.supabase.co', KEY='sb_publishable_0uS9rLfC4zcM-JoKryNySQ_8rZgF3xt';
-//#endif
+  var URL='https://sfzazesdhenglyrgciij.supabase.co', KEY='sb_publishable_nbbAR2e6Y4H3evU3BsGoew_IzdGliKx';
   window.RF_SUPABASE={url:URL,key:KEY};
 //#if portal
   var LOCAL=!!window.RF_LOCAL_AUTH;
