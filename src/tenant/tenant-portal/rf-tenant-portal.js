@@ -13,7 +13,11 @@
     var t=raw.tenant||{}, x=t.extra||{};
     return {name:t.name,unit:t.unit,acct:t.acct,rent:Number(t.rent)||0,paid:Number(x.paid)||0,due:Number(x.due)||5,status:x.status||'',phone:x.phone||'',
       history:Array.isArray(x.history)?x.history:[],deposit:x.deposit||null,
+//#if app
       landlord:(raw.landlord||{}).name||'',paybill:(raw.landlord||{}).paybill||'',landlordPhone:(raw.landlord||{}).phone||'',caretaker:raw.caretaker||'',caretakerPhone:(raw.landlord||{}).caretakerPhone||'',plot:raw.plot||'',agency:raw.agency||{}};
+//#else
+      landlord:(raw.landlord||{}).name||'',paybill:(raw.landlord||{}).paybill||'',landlordPhone:(raw.landlord||{}).phone||'',caretaker:raw.caretaker||'',caretakerPhone:(raw.landlord||{}).caretakerPhone||'',plot:raw.plot||'',agency:raw.agency||{},notices:Array.isArray(raw.notices)?raw.notices:[],tickets:Array.isArray(raw.tickets)?raw.tickets:[]};
+//#endif
   }
   window.rfPortalSet=function(raw){ P=norm(raw); try{ localStorage.setItem('rf_portal',JSON.stringify(P)); }catch(e){} if(session&&session.role==='tenant'&&host) render(); };
   function loadSaved(){ if(P) return; try{ P=JSON.parse(localStorage.getItem('rf_portal')||'null'); }catch(e){ P=null; } }
@@ -47,6 +51,12 @@
     user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
     tool:'<svg viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/></svg>',
     phone:'<svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg>'};
+//#if portal
+  function dueTxt(c){ var n=new Date(), d=Number(c.due)||5, t=new Date(n.getFullYear(),n.getMonth()+(c.bal>0?0:1),d), M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], days=Math.round((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+    return t.getDate()+' '+M3[t.getMonth()]+'<span class="tp-dsub">'+(days<0?'Overdue '+Math.abs(days)+'d':days===0?'Today':'In '+days+' day'+(days===1?'':'s'))+'</span>'; }
+  function recCard(p,bars,rel){ if(!bars) return ''; var pc=rel?rel.pct:0, col=pc>=85?COL.ok:pc>=50?COL.warn:COL.bad, msg=!rel?'':pc===100?'A perfect record. Keep it up.':pc>=70?'A good record. A few months were short.':'Some months were short or missed. Clearing what is owed keeps your record clean.';
+    return '<div class="panel tp-card tp-rec"><div class="tp-ct"><b>Payment record</b>'+(rel?'<span class="tp-rpill" style="color:'+col+';background:color-mix(in srgb,'+col+' 16%,transparent)">'+rel.ok+' of '+rel.n+' paid in full</span>':'')+'</div><div class="tp-rb">'+bars+'</div>'+(msg?'<p class="tp-rn">'+msg+'</p>':'')+'</div>'; }
+//#endif
   function pageHome(p){
     var c=calc(p), first=String(p.name||'').split(' ')[0], rel=reliability(p), ag=p.agency||{};
     var ini=String(p.name||'?').split(/\s+/).map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
@@ -69,7 +79,11 @@
       +'<div class="tp-tot"><span>Total to pay now</span><b>'+KES(c.total)+'</b></div>':'';
     var hero='<div class="tp-hero2'+(c.bal>0||c.arrears>0?'':' ok')+'" style="--st:'+(c.arrears>0&&c.bal<=0?COL.bad:c.col)+'"><div class="tp-h-top"><div><div class="tp-hl">Rent to pay this month</div><div class="tp-amt">'+(c.bal>0?cu(c.bal,'KSh '):'All clear')+'</div><span class="tp-chip">'+E(c.bal>0?c.label:'Paid in full for '+MNm())+'</span></div>'
       +(c.bal>0?'<div class="tp-ring2" style="--p:'+c.pct+'"><span>'+c.pct+'%<small>paid</small></span></div>':'<div class="tp-ring2" style="--p:100"><span>✓</span></div>')+'</div>'
+//#if app
       +'<div class="tp-trio"><div><small>Rent</small><b>'+cu(c.rent,'KSh ')+'</b></div><div><small>Paid</small><b>'+cu(c.paid,'KSh ')+'</b></div><div><small>'+(c.bal>0?'Due date':'Next due')+'</small><b>'+ord(c.due)+'</b></div></div>'
+//#else
+      +'<div class="tp-trio"><div><small>Rent</small><b>'+cu(c.rent,'KSh ')+'</b></div><div><small>Paid</small><b>'+cu(c.paid,'KSh ')+'</b></div><div><small>'+(c.bal>0?'Due date':'Next due')+'</small><b>'+dueTxt(c)+'</b></div></div>'
+//#endif
       +debtBox
       +'<button type="button" class="tp-pay" onclick="rfTp.pay()">'+(c.total>0?'Pay '+KES(c.total)+' with M-Pesa':'Pay in advance')+'</button>'
       +'<button type="button" class="tp-man-t" aria-expanded="false" onclick="rfTpManual(this)"><span>Or pay manually with Paybill</span><i aria-hidden="true">›</i></button>'
@@ -84,6 +98,9 @@
       +cell(IC.tool,'Caretaker',E(p.caretaker||'Not assigned'),p.caretakerPhone?'<a class="tp-mini" href="tel:'+E(tel(p.caretakerPhone))+'">Call</a>':'')
       +cell(IC.phone,'My M-Pesa number',p.phone?E(mask(p.phone)):'Not added','<button type="button" class="tp-mini" onclick="rfTp.phone()">'+(p.phone?'Change':'Add')+'</button>')
       +'</div></div>'
+//#if portal
+      +(window.rsNoticesCard?window.rsNoticesCard(p):'')
+//#endif
       +(window.rfDepCard?window.rfDepCard(p):'')
       +(recents?'<div class="panel tp-card" style="padding:16px 0 4px"><div class="tp-ct" style="padding:0 18px 6px"><b>Recent payments</b><a href="#" onclick="rfTp.go(\'pay\');return false">See all</a></div>'+recents+'</div>':'')
       +(ag.name?'<div class="tp-foot">Managed by <b>'+E(ag.name)+'</b>'+(ag.phone?' · '+E(ag.phone):'')+'</div>':'')
@@ -186,6 +203,9 @@
       +'<div class="panel tm-card">'
       +'<div class="tm-top"><div class="tm-seg" id="tpTo"><button type="button" class="'+(reqTo==='agency'?'on':'')+'" data-to="agency" onclick="rfTp.to(this)"><span class="tm-av">'+E(String(ag).charAt(0).toUpperCase())+'</span><span><b>Agency</b><small>'+E(ag)+'</small></span></button>'
       +'<button type="button" class="'+(reqTo==='caretaker'?'on':'')+'" data-to="caretaker" onclick="rfTp.to(this)"><span class="tm-av c">'+(ct?E(ct.charAt(0).toUpperCase()):'C')+'</span><span><b>Caretaker</b><small>'+(ct||'Building caretaker')+'</small></span></button></div></div>'
+//#if portal
+      +(window.rsTicketsCard?window.rsTicketsCard(p):'')
+//#endif
       +'<div class="tm-thread" id="tmThread">'+(bub||empty)+'</div>'
       +'<div class="tm-comp"><div class="tp-chips tm-cats">'+CATS.map(function(c){ return '<button type="button" class="'+(c===reqCat?'on':'')+'" onclick="rfTp.cat(this)">'+c+'</button>'; }).join('')+'</div>'
       +'<div id="tpReqErr" class="tp-err"></div>'
@@ -218,9 +238,44 @@
     else if(!wide&&rp.parentNode!==c2){ var f=c2.querySelector('.tp-foot'); c2.insertBefore(rp,f||null); }
   }
   window.addEventListener('resize',function(){ try{ balanceHome(); }catch(e){} });
+//#if portal
+  /* ---------- Payment history table page ---------- */
+  var histDate='';
+  function pageHist(p){
+    var h=(p.history||[]).slice(), due=Number(p.due)||5, MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var pad=function(n){ return (n<10?'0':'')+n; };
+    var rows=h.map(function(m){
+      var mon=String(m.month||'').slice(0,3), yr=String(m.month||'').slice(-4), mi=MS.indexOf(mon);
+      var pm=String(m.date||'').match(/([A-Za-z]{3})\w*\s+(\d{1,2})/), paidTxt='';
+      if(pm&&(Number(m.paid)||0)>0){ var pmi=MS.indexOf(pm[1]); var py=(pmi>=0&&mi>=0&&pmi<mi)?String(Number(yr)-1):yr; paidTxt='Paid: '+pad(Number(pm[2]))+' '+pm[1]+' '+py; }
+      return {m:m, mi:mi, yr:yr, full:(mi>=0?MFULL[mi]:mon)+' '+yr+' Rent', dueTxt:pad(due)+' '+mon+' '+yr, paidTxt:paidTxt};
+    });
+    var shown=rows;
+    if(histDate){ var dp=histDate.split('-'), fy=dp[0], fm=Number(dp[1])-1; shown=rows.filter(function(r){ return r.yr===fy&&r.mi===fm; }); }
+    var body=shown.map(function(r){
+      var m=r.m, ch=chipFor(m), d=Number(m.due)||0, pd=Number(m.paid)||0, pct=d?Math.min(100,Math.round(pd*100/d)):0;
+      var k=ch[0]==='Paid'?'paid':ch[0]==='Part paid'?'partial':'unpaid';
+      return '<tr><td class="ph-per">'+E(r.full)+'</td><td class="ph-soft">'+E(p.plot||'\u2014')+'</td><td>Unit '+E(p.unit)+'</td>'
+        +'<td><span class="ph-acct">'+E(p.acct)+'</span></td>'
+        +'<td><div class="ph-d">'+E(r.dueTxt)+'</div>'+(r.paidTxt?'<small>'+E(r.paidTxt)+'</small>':'')+'</td>'
+        +'<td class="ph-soft">'+KES(d)+'</td>'
+        +'<td><b class="ph-pd">'+KES(pd)+'</b><div class="ph-bar"><i class="'+k+'" style="width:'+pct+'%"></i></div></td>'
+        +'<td class="ph-st"><span class="ph-chip '+k+'"><i></i>'+(k==='partial'?'Partial':ch[0])+'</span></td></tr>';
+    }).join('');
+    var empty='<tr><td colspan="8" class="ph-empty">'+(h.length?'No payments for that date.':'No payments recorded yet. They will appear here once your first rent is received.')+'</td></tr>';
+    return '<div class="phx"><div class="ph-eye">'+E(p.plot||'')+(p.plot?' \u2022 ':'')+'Unit '+E(p.unit)+'</div><h1 class="ph-h1">Payment History</h1>'
+      +'<div class="panel ph-card"><div class="ph-top"><div class="ph-t"><b>Payment History</b><span class="ph-n">'+shown.length+'</span></div>'
+      +'<div class="ph-f"><input type="date" class="ph-date" value="'+E(histDate)+'" aria-label="Filter by date" onchange="rfTp.histDate(this.value)">'+(histDate?'<button type="button" class="ph-clr" onclick="rfTp.histDate(\'\')">Clear</button>':'')+'</div></div>'
+      +'<div class="ph-wrap"><table class="ph-tbl"><thead><tr><th>Period</th><th>Plot</th><th>Unit</th><th>Account</th><th>Due date</th><th>Rent</th><th>Paid</th><th class="ph-st">Status</th></tr></thead><tbody>'+(body||empty)+'</tbody></table></div></div></div>';
+  }
+//#endif
   function render(){
     loadSaved(); var p=P; if(!p){ var m=host||$('#main'); if(m) m.innerHTML='<div class="tp"><div class="panel tp-empty">Loading your details…</div></div>'; return; }
+//#if app
     var html=tab==='pay'?pagePay(p):tab==='req'?pageReq(p):pageHome(p);
+//#else
+    var html=tab==='pay'?pagePay(p):tab==='hist'?pageHist(p):tab==='req'?pageReq(p):pageHome(p);
+//#endif
     if(preview){ var b=$('#tpPvBody'); if(b) b.innerHTML=html; $('#rfTpPrev .tp-pills').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x.dataset.t===tab); }); }
     else { var m=$('#main'); if(m){ m.innerHTML='<div class="page-fade">'+html+'</div>'; window.scrollTo(0,0); } }
     try{ var th=document.getElementById('tmThread'); if(th) th.scrollTop=th.scrollHeight; }catch(e){}
@@ -258,12 +313,21 @@
       if(auto) tmo=setTimeout(close,2600);
     };
     var ok=function(d){
+//#if app
       stop(); box.innerHTML='<div class="sx"><svg class="sx-ic sx-good" viewBox="0 0 52 52"><circle class="sx-c" cx="26" cy="26" r="24"/><path class="sx-p" d="M14 27l8 8 16-17"/></svg><h3>Payment successful</h3><p class="sx-amt">'+KES(d.amount||amt)+'</p>'+(d.receipt?'<p class="sx-code">M-Pesa code <b>'+E(d.receipt)+'</b></p>':'')+'<p class="sx-sub">Your balance updates shortly.</p></div><div class="tp-acts"><button type="button" class="tp-btn main" id="tpRX">Done</button></div>';
+//#else
+      stop(); if(direct&&!ok.r){ ok.r=1; try{ record(Number(d.amount)||amt,d.receipt||'M-PESA'); }catch(e){} } box.innerHTML='<div class="sx"><svg class="sx-ic sx-good" viewBox="0 0 52 52"><circle class="sx-c" cx="26" cy="26" r="24"/><path class="sx-p" d="M14 27l8 8 16-17"/></svg><h3>Payment successful</h3><p class="sx-amt">'+KES(d.amount||amt)+'</p>'+(d.receipt?'<p class="sx-code">M-Pesa code <b>'+E(d.receipt)+'</b></p>':'')+'<p class="sx-sub">Your balance updates shortly.</p></div><div class="tp-acts"><button type="button" class="tp-btn main" id="tpRX">Done</button></div>';
+//#endif
       $('#tpRX',box).onclick=close;
     };
     box.innerHTML='<div class="tp-wait"><div class="tp-spin"></div><b>Sending request…</b></div>';
+//#if app
     var guest=!(window.rfCtx&&rfCtx()&&rfCtx().role==='tenant');
     var sbp; rfSupabase().then(function(sb){ sbp=sb; return sb.functions.invoke(guest?'tenant-stk':'mpesa-stk',{body:guest?{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}:{amount:amt,phone:ph}}); }).then(async function(r){
+//#else
+    var direct=!!(window.rsDirectOn&&window.rsDirectOn()&&!preview); var guest=direct||!(window.rfCtx&&rfCtx()&&rfCtx().role==='tenant');
+    var sbp; (direct?window.rsDirectPush(amt,ph,P):rfSupabase().then(function(sb){ sbp=sb; return sb.functions.invoke(guest?'tenant-stk':'mpesa-stk',{body:guest?{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}:{amount:amt,phone:ph}}); })).then(async function(r){
+//#endif
       if(!alive) return;
       var err=null;
       if(r.error){ err=r.error.message||'Request failed'; try{ var j=await r.error.context.json(); if(j&&j.error) err=j.error; }catch(e){} if(/Failed to send|fetch/i.test(err)) err='Could not reach the payment service. Try again in a moment.'; }
@@ -274,7 +338,11 @@
       $('#tpRC',box).onclick=close;
       timer=setInterval(async function(){
         if(!alive||!$('.tp-back')){ stop(); return; }
+//#if app
         var q; try{ q=guest?await sbp.functions.invoke('tenant-stk',{body:{action:'status',code:(session&&session.tcode)||'',cid:cid}}):await sbp.rpc('tenant_payment_status'); }catch(e){ return; }
+//#else
+        var q; try{ q=direct?{data:await window.rsDirectStatus(cid)}:guest?await sbp.functions.invoke('tenant-stk',{body:{action:'status',code:(session&&session.tcode)||'',cid:cid}}):await sbp.rpc('tenant_payment_status'); }catch(e){ return; }
+//#endif
         var d=q&&q.data; if(guest&&d&&(d.error||d.none)&&Date.now()-since<120000) return; if(!d||d.none||(!guest&&new Date(d.at).getTime()<since-60000)) { if(Date.now()-since>120000) fail('No response','We did not hear back from M-Pesa. If money was taken, it will show shortly.',false); return; }
         if(d.status==='paid') ok(d);
         else if(d.status==='cancelled'||d.status==='failed') fail('Payment cancelled',d.status==='cancelled'?'You cancelled the request on your phone.':(d.desc||'The payment did not go through.'),true);
@@ -375,6 +443,9 @@
           if(!/^(\+?254|0)?[71]\d{8}$/.test(ph)){ $('#tpAE',box).textContent='Enter a valid Safaricom number, e.g. 0712 345 678.'; try{ $('#tpPh',box).focus(); }catch(e){} return; }
           var amt=Math.round(Number($('#tpA',box).value)); if(!(amt>0)||amt>1000000){ $('#tpAE',box).textContent='Enter a valid amount.'; return; }
           if($('#tpPhS',box).checked&&P.phone!==ph){ P.phone=ph; persist(); }
+//#if portal
+          if(!preview&&window.rsDirectOn&&window.rsDirectOn()){ realPay(amt,box,b,ph); return; }
+//#endif
           var cx0=window.rfCtx?rfCtx():null; if(!preview&&window.rfSupabase&&(cx0?cx0.role==='tenant':(session&&session.tcode))){ realPay(amt,box,b,ph); return; }
           box.innerHTML='<div class="tp-stk"><div class="tp-ph"><div class="tp-ph-h">M-PESA</div><div class="tp-ph-t">Pay <b>'+KES(amt)+'</b> to <b>'+E((P.agency||{}).name||'the agency')+'</b><br>Account <b>'+E(P.acct)+'</b></div><input id="tpPin" class="tp-in tp-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN"><div class="tp-acts" style="margin:0"><button type="button" class="tp-btn" id="tpPC">Cancel</button><button type="button" class="tp-btn main" id="tpPO">OK</button></div></div><div class="tp-sub" style="text-align:center;margin-top:12px">This is how the prompt will look on '+E(mask(ph))+'</div></div>';
           $('#tpPC',box).onclick=b.close;
@@ -411,6 +482,9 @@
         +(p.history||[]).map(function(m){ return '<tr><td>'+E(m.month)+'</td><td>'+KES(m.due)+'</td><td>'+KES(m.paid)+'</td></tr>'; }).join('')+'</table><script>window.onload=function(){print()}<\/script>'); w.document.close();
     }
   };
+//#if portal
+  TP.histDate=function(v){ histDate=v||''; render(); };
+//#endif
   window.rfTp=TP;
   function tenantDemo(em){
     try{ var all=[]; DATA.landlords.forEach(function(L){ (L.tenants||[]).forEach(function(t){ all.push([L,t]); }); }); if(!all.length){ showAuthError('No tenants to show yet.'); return; }
@@ -429,7 +503,11 @@
           var pick=all.find(function(x){ return (Number(x[1].rent)||0)>(Number(x[1].paid)||0); })||all[0];
           session={role:'tenant',name:pick[1].name,email:em,phone:'',agencyName:'',landlordId:null,cloud:false,demo:true,demoAcct:pick[1].acct};
           P=flatFrom(pick[0],pick[1]); showAuthError(''); enterApp(); }catch(e){ console.warn(e); showAuthError('Could not open the demo portal.'); } };
+//#if app
       if(authMode==='signin'&&em&&pw&&window.rfSupabase){
+//#else
+      if(authMode==='signin'&&em&&pw&&window.rfSupabase&&!window.RF_LOCAL_AUTH){
+//#endif
         window.rfSupabase().then(function(sb){ return sb.auth.signInWithPassword({email:em,password:pw}); }).then(function(r){ if(r&&r.data&&r.data.session){ return oAuth.apply(self,args); } demo(); }).catch(demo);
       } else demo();
       return;
@@ -443,6 +521,9 @@
     if(session&&session.role==='tenant'){
       $('#navItems').innerHTML='<div class="nav-item active" onclick="rfTp.go(\'home\',this)"><span class="dot"></span>My rent</div>'
         +'<div class="nav-item" onclick="rfTp.go(\'pay\',this)"><span class="dot"></span>Payments</div>'
+//#if portal
+        +'<div class="nav-item" onclick="rfTp.go(\'hist\',this)"><span class="dot"></span>Payment history</div>'
+//#endif
         +'<div class="nav-item" onclick="rfTp.go(\'req\',this)"><span class="dot"></span>Messages</div>'; return; }
     return oNav.apply(this,arguments);
   };
@@ -462,19 +543,30 @@
     var pl=(L.plots||[]).find(function(x){ return x.id===t.plot; })||{};
     return {name:t.name,unit:t.unit,acct:t.acct,rent:Number(t.rent)||0,paid:Number(t.paid)||0,due:Number(t.due)||5,status:t.status||'',phone:t.phone||'',
       history:(t.history||[]).slice(),deposit:t.deposit||null,moveOut:t.moveOut||null,landlord:L.name,paybill:L.paybill||'',landlordPhone:L.phone||'',caretaker:ctName(L),caretakerPhone:L.caretakerPhone||'',plot:pl.name||'',
+//#if app
       agency:{name:(SET.agency&&SET.agency.name)||session.agencyName||'',phone:(SET.agency||{}).phone||'',email:(SET.agency||{}).email||''}};
+//#else
+      agency:{name:(SET.agency&&SET.agency.name)||session.agencyName||'',phone:(SET.agency||{}).phone||'',email:(SET.agency||{}).email||''},
+      notices:(L.notices||[]).filter(function(n){ return !n.plot||n.plot===t.plot; }),tickets:(L.tickets||[]).filter(function(k){ return String(k.acct)===String(t.acct); })};
+//#endif
   }
   function openPreview(L,t){
     var old=$('#rfTpPrev'); if(old) old.remove();
     var d=document.createElement('div'); d.id='rfTpPrev';
+//#if app
     d.innerHTML='<div class="tp-top"><b>Tenant portal \u00b7 '+E(t.name)+'</b><div class="tp-pills"><button type="button" data-t="home">My rent</button><button type="button" data-t="pay">Payments</button><button type="button" data-t="req">Messages</button></div><button type="button" class="tp-btn" id="tpPvX">Close</button></div><div id="tpPvBody"></div>';
+//#else
+    d.innerHTML='<div class="tp-top"><b>Preview</b><div class="tp-pills"><button type="button" data-t="home">My rent</button><button type="button" data-t="pay">Payments</button><button type="button" data-t="req">Messages</button></div><button type="button" class="tp-btn" id="tpPvX">Close</button></div><div id="tpPvBody"></div>';
+//#endif
     document.body.appendChild(d);
     var saved=P; P=flatFrom(L,t); preview=true; tab='home'; host=d;
     d.querySelectorAll('.tp-pills button').forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; render(); }; });
     $('#tpPvX',d).onclick=function(){ d.remove(); preview=false; host=null; P=saved; document.body.classList.remove('role-tenant'); };
     render();
   }
+//#if app
   window.rfTpOpen=function(lid,acct){ var L=(DATA.landlords||[]).filter(function(x){ return x.id===lid; })[0]; if(!L) return; var t=(L.tenants||[]).filter(function(x){ return x.acct===acct; })[0]; if(t) openPreview(L,t); };
+//#endif
   function genPass(){ var a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789',s='',r=crypto.getRandomValues(new Uint8Array(10)); for(var i=0;i<10;i++) s+=a[r[i]%a.length]; return s; }
   function dbTenantId(L,t){ var pre=rfCtx().pre, used={}, id=null; (L.tenants||[]).forEach(function(x,i){ var k=pre+L.id+':'+(x.id||x.acct||x.unit||('t'+i)); if(used[k]) k+='#'+i; used[k]=1; if(x===t) id=k; }); return id; }
   window.rfTenantPortal=function(landlordId,acct){
@@ -495,7 +587,11 @@
     $('#tpGo',b).onclick=async function(){
       var c=cur(), email=($('#tpE',b).value||'').trim().toLowerCase(), pass=$('#tpP',b).value;
       if(!c.t){ msg('Choose a tenant.'); return; } if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg('Enter a valid email address.'); return; } if(pass.length<8){ msg('The password needs at least 8 characters.'); return; }
+//#if app
       if(!(session&&session.cloud)||!window.rfSupabase||!window.rfCtx||!rfCtx()){ msg('Tenant logins need your online (Supabase) account. Sign in with your agent email first.'); return; }
+//#else
+      if(!(session&&session.cloud)||!window.rfSupabase||!window.rfCtx||!rfCtx()){ msg('Tenant logins need your online account. Sign in with your landlord email first.'); return; }
+//#endif
       var go=$('#tpGo',b); go.disabled=true; go.textContent='Creating…'; msg('');
       try{
         var sb=await rfSupabase(), r=await sb.functions.invoke('invite-user',{body:{email:email,password:pass,name:c.t.name,role:'tenant',tenant_id:dbTenantId(c.L,c.t)}});
@@ -620,6 +716,9 @@
     }
     function reply(raw){
       var q=norm(raw), f=F(), p=f.p, c=f.c, first=String(p.name||'').split(' ')[0], ag=p.agency||{};
+//#if portal
+      try{ if(!pend&&window.tqaPlus){ var px=tqaPlus(raw,f,KES,E,payBtn,offerMsg); if(px) return px; } }catch(e){ console.warn('tqa plus',e); }
+//#endif
       if(/\b(when|what)\b.*\b(last|latest)\b.*\b(pay|paid|payment)\b/.test(q)) raw='my last payment';
     try{ var sx=smart(raw,q,f); if(sx) return sx; }catch(e){ console.warn('tqa smart',e); }
       if(has(q,['who hasn','other tenants','everyone','collected','earnings','portfolio','landlords income','all tenants','other units','expenses']))
@@ -689,7 +788,11 @@
         +'<div id="tqa-msgs"></div><div id="tqa-chips"></div><div id="tqa-bar">'+(SR?'<button class="ai-ib" id="tqa-mic" type="button" title="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':'')
         +'<input id="tqa-in" type="text" placeholder="Ask about your rent" autocomplete="off"><button class="ai-ib" id="tqa-send" type="button" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></section>';
       while(w.firstChild) document.body.appendChild(w.firstChild);
+//#if app
       ['How much do I owe?','How much is left to pay?','When is rent due?','How do I pay?','My payments','Show chart'].forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){ send(t); }; $q('#tqa-chips').appendChild(b); });
+//#else
+      ['How much do I owe?','When is rent due?','How do I pay?','There is a water leak','I can’t pay on time','Nadaiwa pesa ngapi?','My payments','Show chart'].forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=function(){ send(t); }; $q('#tqa-chips').appendChild(b); });
+//#endif
       $q('#tqa-fab').onclick=function(){ toggle(); }; $q('#tqa-x').onclick=function(){ toggle(false); };
       $q('#tqa-send').onclick=function(){ send($q('#tqa-in').value); }; $q('#tqa-in').onkeydown=function(e){ if(e.key==='Enter') send(this.value); };
       $q('#tqa-mute').onclick=function(){ voiceOn=!voiceOn; this.style.opacity=voiceOn?1:.5; if(!voiceOn&&window.speechSynthesis) speechSynthesis.cancel(); };

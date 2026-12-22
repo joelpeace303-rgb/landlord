@@ -1,5 +1,9 @@
 (function(){
+//#if app
   var order={home:0,pay:1,req:2}, cur='home';
+//#else
+  var order={home:0,pay:1,hist:1.5,req:2}, cur='home';
+//#endif
   function wrap(){
     var T=window.rfTp; if(!T||T.__smooth||!T.go) return false; T.__smooth=1;
     var orig=T.go;

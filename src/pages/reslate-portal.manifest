@@ -16,9 +16,9 @@ style          id=evt-css                        shared/reslate/evt-css.css
 style          -                                 shared/reslate/expense-composer-popup.portal.css
 script         -                                 shared/reslate/expense-composer.portal.js
 html           shared/reslate/markup/body-open.html
-html           tenant/reslate/markup/view-plots.portal.html
+html           tenant/reslate/markup/view-plots.html
 html           tenant/reslate/markup/view-units.html
-html           tenant/reslate/markup/view-tenant-portal-a.portal.html
+html           tenant/reslate/markup/view-tenant-portal-a.html
 style          -                                 shared/reslate/payment-history-eyebrow.css
 html           tenant/reslate/markup/view-tenant-portal-b.html
 html           caretaker/reslate/markup/view-caretaker.html
