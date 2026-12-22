@@ -169,7 +169,11 @@ function drawExpensesTotal(){
   const maxT = perLl.length ? Math.max(1, perLl[0].t) : 1;
   document.getElementById('expensesArea').innerHTML = `
     <div class="panel exp-hero">
+//#if app
       <div class="net-hero-label">Total expenses — all landlords</div>
+//#else
+      <div class="net-hero-label">Total expenses this month — all landlords</div>
+//#endif
       <div class="net-hero-value count-up" data-target="${total}">${money(0)}</div>
       <div class="net-hero-sub">${all.length} item${all.length===1?'':'s'} across ${withExp} landlord${withExp===1?'':'s'}</div>
       ${cats.length ? `

@@ -42,8 +42,15 @@ function renderAgentLandlords(){
     </div>
     <div class="ll-grid" id="llGrid"></div>
     <div id="llEmpty"></div>
+//#if portal
+    <div id="teamArea"></div>
+//#endif
     </div>`;
+//#if app
   drawLandlords(true);
+//#else
+  drawLandlords(true); drawTeam();
+//#endif
   runCountUps(main);
 }
 function setLlFilter(f){

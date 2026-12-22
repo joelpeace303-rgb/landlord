@@ -3,7 +3,11 @@ const SET_DEF={agency:{name:'',phone:'',email:'',footer:'Thank you for your paym
 let SET=JSON.parse(JSON.stringify(SET_DEF));
 try{ const t=JSON.parse(localStorage.getItem('rf_settings')); if(t){ for(const k in SET_DEF) Object.assign(SET[k],t[k]||{}); } }catch(e){}
 window.__RF_DEMO=JSON.stringify(DATA.landlords);
+//#if app
 try{ const d=JSON.parse(localStorage.getItem('rf_data')); if(Array.isArray(d)&&d.length){ DATA.landlords=d; let _ar2=false; try{ _ar2=localStorage.getItem('rf_ar2')==='1'; }catch(e){} DATA.landlords.forEach(l=>{ if(typeof l.commissionRate!=='number'||isNaN(l.commissionRate)||(!_ar2&&!(l.commissionRate>0))) l.commissionRate=(typeof SET!=='undefined'&&SET.commission&&SET.commission.agent!=null?SET.commission.agent:10)/100; }); try{ localStorage.setItem('rf_ar2','1'); }catch(e){} } }catch(e){}
+//#else
+try{ const d=JSON.parse(localStorage.getItem('rf_data')); if(Array.isArray(d)&&d.length){ DATA.landlords=d; DATA.landlords.forEach(l=>{ l.commissionRate=(JSON.parse(localStorage.getItem('rf_host_rates')||'{}')[l.id])||0; }); } }catch(e){}
+//#endif
 addEventListener('pagehide',()=>{ try{ if(localStorage.getItem('rf_data')) localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} });
 function setSave(){ try{ localStorage.setItem('rf_settings',JSON.stringify(SET)); }catch(e){} }
 function sToast(t){ let e=document.getElementById('sToast'); if(!e){ e=document.createElement('div'); e.id='sToast'; document.body.appendChild(e); } e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),1400); }
@@ -25,7 +29,11 @@ function sAcct(lid,old,el){
   t.acct=v; el.value=v; el.setAttribute('onchange',"sAcct('"+lid+"','"+v+"',this)"); rfSaveData(); sToast('Account number saved');
 }
 function sRate(id,f,el){ const l=DATA.landlords.find(x=>x.id===id); if(!l) return; el.value=Math.min(100,Math.max(0,parseFloat(el.value)||0)); l[f]=el.value/100; sToast('Saved'); }
+//#if app
 function sApplyAll(){ DATA.landlords.forEach(l=>{ l.commissionRate=SET.commission.agent/100; l.caretakerRate=SET.commission.caretaker/100; }); sToast('Applied to all landlords'); renderSettings('commission'); }
+//#else
+function sApplyAll(){ DATA.landlords.forEach(l=>{ l.commissionRate=(JSON.parse(localStorage.getItem('rf_host_rates')||'{}')[l.id])||0; l.caretakerRate=SET.commission.caretaker/100; }); sToast('Applied to all landlords'); renderSettings('commission'); }
+//#endif
 function sLateL(id,el){ SET.late.off[id]=!el.checked; setSave(); sToast('Saved'); }
 function sLateType(t){ SET.late.type=t; setSave(); renderSettings('late'); }
 function sTheme(t){ if(t==='auto'){ try{localStorage.removeItem('rf-theme');}catch(e){} applyTheme(getSystemTheme(),false); } else applyTheme(t);
@@ -38,7 +46,11 @@ function sCsv(){ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"'; con
 function sImport(inp){ const f=inp.files&&inp.files[0]; if(!f) return; const rd=new FileReader();
   rd.onload=()=>{ try{ const j=JSON.parse(rd.result); if(!Array.isArray(j.data)) throw 0;
     if(!confirm('Replace current data with this backup?')) return;
+//#if app
     DATA.landlords=j.data; DATA.landlords.forEach(l=>{ if(typeof l.commissionRate!=='number'||isNaN(l.commissionRate)) l.commissionRate=(typeof SET!=='undefined'&&SET.commission&&SET.commission.agent!=null?SET.commission.agent:10)/100; }); localStorage.setItem('rf_data',JSON.stringify(j.data));
+//#else
+    DATA.landlords=j.data; DATA.landlords.forEach(l=>{ l.commissionRate=(JSON.parse(localStorage.getItem('rf_host_rates')||'{}')[l.id])||0; }); localStorage.setItem('rf_data',JSON.stringify(j.data));
+//#endif
     if(Array.isArray(j.accounts)){ accounts=j.accounts; saveAccounts(); }
     if(j.settings){ for(const k in SET_DEF) Object.assign(SET[k],j.settings[k]||{}); setSave(); }
     sToast('Backup restored'); renderSettings('data'); }catch(e){ alert('That file is not a RentFlow backup.'); } };

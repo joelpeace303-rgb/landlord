@@ -57,16 +57,16 @@ script         -                                 shared/core/js/01-demo-data.js
                                                  + shared/core/js/08-risk-analysis.js
                                                  + shared/core/js/09-risk-page.js
                                                  + shared/core/js/10-risk-tenant-detail.js
-                                                 + agent/core/js/11-agent-plots-and-charts.portal.js
-                                                 + agent/core/js/12-agent-landlords-tab.portal.js
+                                                 + agent/core/js/11-agent-plots-and-charts.js
+                                                 + agent/core/js/12-agent-landlords-tab.js
                                                  + agent/core/js/13-agent-overview-and-earnings.js
-                                                 + agent/core/js/14-agent-collections.portal.js
+                                                 + agent/core/js/14-agent-collections.js
                                                  + landlord/core/js/15-landlord-views.js
                                                  + landlord/core/js/16-expenses-landlord.js
-                                                 + agent/core/js/17-expenses-agent.portal.js
+                                                 + agent/core/js/17-expenses-agent.js
                                                  + agent/core/js/18-agent-finance.js
                                                  + agent/core/js/19-agent-profile.js
-                                                 + agent/core/js/20-settings-agent.portal.js
+                                                 + agent/core/js/20-settings-agent.js
                                                  + shared/core/js/21-system-logo.portal.js
                                                  + shared/core/js/22-boot.portal.js
 script         -                                 shared/core/accessibility.js
@@ -259,7 +259,7 @@ style          id=rf-ct-access-css               caretaker/caretaker/rf-ct-acces
 script         id=rf-ct-access                   caretaker/caretaker/rf-ct-access.portal.js
 script         id=rf-role-fix                    shared/auth/rf-role-fix.portal.js
 style-inline   id=rf-bd-css                      shared/misc/rf-bd-css.css
-script         id=rf-payout-dd                   agent/finance/rf-payout-dd.portal.js
+script         id=rf-payout-dd                   agent/finance/rf-payout-dd.js
 script         id=rf-firstopen                   shared/boot/rf-firstopen.js
 style          id=rf-sidebar-restyle             shared/navigation/rf-sidebar-restyle.css
 style          id=rf-tab-smooth2                 shared/navigation/rf-tab-smooth2.css
@@ -277,7 +277,7 @@ script         id=rf-properties-page             shared/properties/rf-properties
 script         id=rf-collections-props           shared/properties/rf-collections-props.js
 style          id=rf-collections-ui              shared/properties/rf-collections-ui.css
 script         id=rf-collections-ui-js           shared/properties/rf-collections-ui-js.portal.js
-script         id=rf-payout-rg                   agent/finance/rf-payout-rg.portal.js
+script         id=rf-payout-rg                   agent/finance/rf-payout-rg.js
 style          id=rf-payout-card-css             agent/finance/rf-payout-card-css.css
 style          id=rf-expenses-tiles-css          shared/finance/rf-expenses-tiles-css.css
 script         id=rf-expenses-tiles-js           shared/finance/rf-expenses-tiles-js.portal.js
@@ -337,8 +337,8 @@ style          id=tp-pay-mono                    tenant/tenant-portal/tp-pay-mon
 style          id=tp-corporate                   tenant/tenant-portal/tp-corporate.css
 style          id=tp-pay-toolbar                 tenant/tenant-portal/tp-pay-toolbar.css
 style          id=tp-calendar                    tenant/tenant-portal/tp-calendar.css
-style          id=ov-portfolio-css               agent/properties/ov-portfolio-css.portal.css
-script         id=ov-portfolio                   agent/properties/ov-portfolio.portal.js
+style          id=ov-portfolio-css               agent/properties/ov-portfolio-css.css
+script         id=ov-portfolio                   agent/properties/ov-portfolio.js
 script         id=rf-payout-dedupe               agent/finance/rf-payout-dedupe.js
 style-inline   id=ov-no-status                   shared/properties/ov-no-status.css
 style          id=ov-layout-v2                   shared/properties/ov-layout-v2.css

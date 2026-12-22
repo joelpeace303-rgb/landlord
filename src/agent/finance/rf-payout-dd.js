@@ -14,13 +14,21 @@
   function selKey(){ return st.mode==='this'?cur():st.mode==='last'?last():st.mode==='month'?st.key:null; }
   function pName(k){ return k===null?'All time':k===cur()?'This month':k===last()?'Last month':kl(k); }
   function paidFor(t,k){ var c=cur(), s=0, h=t.history||[]; if(k===null){ s+=+t.paid||0; h.forEach(function(r){ if(hk(r.month)!==c) s+=+r.paid||0; }); return s; } if(k===c) return +t.paid||0; h.forEach(function(r){ if(hk(r.month)===k) s+=+r.paid||0; }); return s; }
+//#if app
   function myL(id){ var ag=role()==='agent'||role()==='finance', want=id||(ag?window.__rfPayLL:session.landlordId); if(ag&&want==='all'&&window.rfAllLandlord) return window.rfAllLandlord(); return (DATA.landlords||[]).filter(function(l){ return l.id===want; })[0]||DATA.landlords[0]; }
   function figs(l,k){ var coll=0, ex=0, n=0, sec=0, nsec=0; (l.tenants||[]).forEach(function(t){ coll+=paidFor(t,k); }); (l.expenses||[]).forEach(function(e){ if(k===null||ek(e)===k){ ex+=+e.amount||0; n++; if(/security|guard/i.test(String(e.label||e.cat||''))){ sec+=+e.amount||0; nsec++; } } });
     var cc=Math.round(coll*(+l.caretakerRate||0)), ac=Math.round(coll*(+l.commissionRate||0)); return {coll:coll,ex:ex,n:n,sec:sec,nsec:nsec,net:coll-cc-ac-ex}; }
+//#else
+  function myL(id){ return (DATA.landlords||[]).filter(function(l){ return l.id===(id||session.landlordId); })[0]||DATA.landlords[0]; }
+  function figs(l,k){ var coll=0, ex=0, n=0; (l.tenants||[]).forEach(function(t){ coll+=paidFor(t,k); }); (l.expenses||[]).forEach(function(e){ if(k===null||ek(e)===k){ ex+=+e.amount||0; n++; } });
+    var cc=Math.round(coll*(+l.caretakerRate||0)), ac=Math.round(coll*(+l.commissionRate||0)); return {coll:coll,ex:ex,n:n,net:coll-cc-ac-ex}; }
+//#endif
   function firstKey(l){ var f=cur(); (l.expenses||[]).forEach(function(e){ var k=ek(e); if(k<f) f=k; }); (l.tenants||[]).forEach(function(t){ (t.history||[]).forEach(function(h){ var k=hk(h.month); if(k&&k<f) f=k; }); }); return f; }
   /* run the original page for one period, into a hidden holder or the real page, then put the real data back */
   function runOrig(l,k,holder){
+//#if app
     if(l&&l.id==='all'){ (holder||document.getElementById('main')).innerHTML='<div class="page-fade"><div class="topline"><div><h1>Earnings</h1></div></div></div>'; return; }
+//#endif
     var allE=l.expenses||[], saveP=(l.tenants||[]).map(function(t){ return t.paid; }), real=holder&&document.getElementById('main');
     try{ if(window.rfCareApply) rfCareApply(); }catch(e){}
     if(holder){ real.id='main-live'; holder.id='main'; }
@@ -66,12 +74,20 @@
     ddRender(); btn.setAttribute('aria-expanded','true'); requestAnimationFrame(function(){ back.classList.add('on'); menu.classList.add('on'); }); document.addEventListener('keydown',ddKey,true); }
   /* ---- the page ---- */
   window.renderBreakdownBody=function(id){
+//#if app
     var l=myL(id); if(['landlord','agent','finance'].indexOf(role())<0||typeof orig!=='function'||!l) return orig&&orig.apply(this,arguments);
     if(role()!=='landlord') window.__rfPayLL=l.id;
+//#else
+    var l=myL(id); if(role()!=='landlord'||typeof orig!=='function'||!l) return orig&&orig.apply(this,arguments);
+//#endif
     var pf=document.querySelector('#main .page-fade');
     if(pf&&pf.querySelector('#bdPickBtn')){ refresh(l); return; }
     ddClose(); st.mode='this'; st.key=null; runOrig(l,selKey());
+//#if app
     var pf2=document.querySelector('#main .page-fade'), tl=pf2&&pf2.querySelector('.topline'); if(tl) tl.insertAdjacentHTML('afterend','<div class="bd-pickrow">'+((role()==='agent'||role()==='finance')?window.rfLLBtn('renderAgentBreakdownFor',l):'')+btnHTML(l)+'</div>'); relabel(document.getElementById('main'),l,selKey()); };
+//#else
+    var pf2=document.querySelector('#main .page-fade'), tl=pf2&&pf2.querySelector('.topline'); if(tl) tl.insertAdjacentHTML('afterend','<div class="bd-pickrow">'+btnHTML(l)+'</div>'); relabel(document.getElementById('main'),l,selKey()); };
+//#endif
   function swap(pf,tp,find){ var o=find(pf), n=find(tp); if(n){ n.classList.add('xp-in'); if(o) o.replaceWith(n); else pf.appendChild(n); } else if(o) o.remove(); }
   function heroOf(r){ return r.querySelector('.net-hero')||r.querySelector('.panel'); }
   function listOf(r){ var ps=[].slice.call(r.querySelectorAll('.panel')); return ps.filter(function(p){ var h=p.querySelector('.panel-head'); return h&&/,/.test(h.textContent)&&p.querySelector('.breakdown'); })[0]; }
@@ -79,7 +95,9 @@
     try{ runOrig(l,selKey(),tmp); }catch(e){ tmp.remove(); return; } var tp=tmp.querySelector('.page-fade'); if(!tp){ tmp.remove(); return; } relabel(tp,l,selKey());
     swap(pf,tp,function(r){ return r.querySelector('.net-hero'); }); swap(pf,tp,listOf); tmp.remove(); syncBtn(l); try{ if(window.rfRgSync) rfRgSync(l); }catch(e){} }
   window.rfBdFigs=function(l){ return figs(l,selKey()); };
+//#if app
   window.rfBdPaidFor=paidFor; window.rfBdKey=selKey; window.rfBdCur=cur; window.rfBdMonthName=function(k){ return MS[+k.split('-')[1]-1]; }; window.rfBdPrev=function(n){ var d=new Date(); return mk(new Date(d.getFullYear(),d.getMonth()-n,1)); };
+//#endif
   window.rfBd={ dd:function(){ dd?ddClose():ddOpen(); }, ddClose:ddClose, ddRender:ddRender, yr:ddYear,
     pick:function(k){ var c=cur(); if(k==='this'||k===c){ st.mode='this'; st.key=null; } else if(k==='last'||k===last()){ st.mode='last'; st.key=null; } else if(k==='all'){ st.mode='all'; st.key=null; } else { st.mode='month'; st.key=k; } ddClose(); refresh(myL()); } };
 })();

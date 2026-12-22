@@ -40,6 +40,45 @@ PLACEHOLDER = re.compile(r'\{\{(base64|gzip-base64):([a-z0-9_-]+)\}\}')
 
 _cache = {}
 
+# ---- app / portal switches inside one file -----------------------------------------------------
+# Where the agency app and the portal differ, a file holds both versions side by side:
+#     //#if app          (CSS:  /*#if app*/)
+#     ...only the agency app gets these lines...
+#     //#else
+#     ...only the portal gets these lines...
+#     //#endif
+# "#if portal" with no "#else" is also fine. The marker lines never reach the built file.
+DIRECTIVE = re.compile(r'^[ \t]*(?://|/\*)#(if app|if portal|else|endif)[ \t]*(?:\*/)?[ \t]*\n?$')
+
+
+def target_of(page):
+    return 'portal' if page in ('portal', 'reslate-portal') else 'app'
+
+
+def apply_switches(text, target, name):
+    if '#if ' not in text:
+        return text
+    out, keep, depth, want = [], True, 0, None
+    for line in text.splitlines(True):
+        m = DIRECTIVE.match(line)
+        if not m:
+            if keep:
+                out.append(line)
+            continue
+        d = m.group(1)
+        if d.startswith('if '):
+            if depth:
+                raise SystemExit('%s: nested #if is not supported' % name)
+            depth, want = 1, d[3:]
+            keep = (want == target)
+        elif d == 'else':
+            keep = (want != target)
+        else:
+            depth, keep = 0, True
+    if depth:
+        raise SystemExit('%s: #if without #endif' % name)
+    return ''.join(out)
+
 
 def read(rel):
     with open(os.path.join(SRC, rel), encoding='utf-8', newline='') as f:
@@ -73,7 +112,8 @@ def parse_manifest(page):
     return entries
 
 
-def resolve(text):
+def resolve(text, target='app', name=''):
+    text = apply_switches(text, target, name)
     def sub(m):
         mode, name = m.groups()
         data = build_page(name).encode('utf-8')
@@ -86,18 +126,19 @@ def resolve(text):
 def build_page(page):
     if page in _cache:
         return _cache[page]
+    target = target_of(page)
     out = []
     gap = False            # a tag just closed: a plain line break goes before the next tag unless a "ws" line says otherwise
     for kind, attrs, files in parse_manifest(page):
         if kind == 'ws':
             out.append(attrs); gap = False
         elif kind == 'html':
-            out.append(resolve(read(files[0]))); gap = False
+            out.append(resolve(read(files[0]), target, files[0])); gap = False
         else:
             if gap:
                 out.append('\n')
             tag = 'style' if kind.startswith('style') else 'script'
-            body = ''.join(resolve(read(f)) for f in files if f != '-')
+            body = ''.join(resolve(read(f), target, f) for f in files if f != '-')
             lead = '' if kind.endswith('-inline') else '\n'
             out.append('<%s%s>%s%s</%s>' % (tag, attrs, lead, body, tag))
             gap = True

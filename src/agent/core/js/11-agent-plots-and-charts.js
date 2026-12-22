@@ -75,6 +75,7 @@ function plotSectionHTML(l, wb){
       <div class="pc-foot"><span>Outstanding<b class="${owe?'owing':''}">${money(owe)}</b></span><span>Occupancy<b>${occ}%</b></span></div>
     </div>`; }).join('')}</div>`;
 }
+//#if app
 function plotOneHTML(l,key){
   const all=!key||key==='all', pls=all?(l.plots||[]):(l.plots||[]).filter(p=>p.id===key);
   if(!pls.length) return '';
@@ -110,6 +111,7 @@ function plotPanelHTML(l){
   const f=plotFilterState[l.id]||'all';
   return `<div class="ov-sec-h"><b>Plots</b><span class="ov-count">${l.plots.length}</span></div><div id="tpPlots">${plotOneHTML(l,f)}</div>`;
 }
+//#endif
 function lordTenantRows(l,pid,wb){
   const multi=l.plots.length>1;
   const rows=l.tenants.filter(t=>pid==='all'||t.plot===pid);
@@ -126,11 +128,17 @@ function lordTenantRows(l,pid,wb){
     <td data-label="Status">${badge(t.status)}</td>
   </tr>`).join('');
 }
+//#if app
 function tenantsPanelHTML(l, wb, title, pre){
+//#else
+function tenantsPanelHTML(l, wb, title){
+//#endif
   const multi=l.plots.length>1, f=plotFilterState[l.id]||'all';
   return `<div class="panel" id="tenantsPanel">
     <div class="panel-head ov-panel-head"><span>${title}</span><span class="ov-count" id="ltCount">${l.tenants.filter(t=>f==='all'||t.plot===f).length}</span></div>
+//#if app
     ${pre?`<div class="tp-plots">${pre}</div>`:''}
+//#endif
     ${multi?`<div class="plot-filter">
       <div class="filter-chip ${f==='all'?'active':''}" data-plot="all" onclick="setPlotFilter('${l.id}','all',${wb})">All plots<em>${l.tenants.length}</em></div>
       ${l.plots.map(pl=>`<div class="filter-chip ${f===pl.id?'active':''}" data-plot="${pl.id}" onclick="setPlotFilter('${l.id}','${pl.id}',${wb})">${pl.name}<em>${l.tenants.filter(t=>t.plot===pl.id).length}</em></div>`).join('')}
@@ -144,12 +152,18 @@ function tenantsPanelHTML(l, wb, title, pre){
 function setPlotFilter(lid,pid,wb,scroll){
   const l=DATA.landlords.find(x=>x.id===lid); if(!l) return;
   plotFilterState[lid]=pid;
+//#if app
   const body=document.getElementById('ltBody'); if(body) body.innerHTML=lordTenantRows(l,pid,wb);
+//#else
+  const body=document.getElementById('ltBody'); if(body) rfSmoothRows(body,()=>{ body.innerHTML=lordTenantRows(l,pid,wb); });
+//#endif
   const cnt=document.getElementById('ltCount'); if(cnt) cnt.textContent=l.tenants.filter(t=>pid==='all'||t.plot===pid).length;
   document.querySelectorAll('.plot-filter .filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.plot===pid));
   { const ac=document.querySelector('.plot-filter .filter-chip.active'); if(ac&&ac.scrollIntoView) ac.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }
   document.querySelectorAll('.plot-card').forEach(c=>c.classList.toggle('on',c.dataset.pid===pid));
+//#if app
   { const tp=document.getElementById('tpPlots'); if(tp) tp.innerHTML=plotOneHTML(l,pid); }
+//#endif
   if(scroll && pid!=='all'){ const t=document.getElementById('tenantsPanel'); if(t) t.scrollIntoView({behavior:'smooth',block:'nearest'}); }
 }
 const OV_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

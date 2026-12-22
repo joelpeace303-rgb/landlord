@@ -53,7 +53,11 @@ function drawCollHero(rows, q){
   rows.forEach(t=>{ const g=G[t.status]||G.overdue; g.n++; g.rent+=t.rent; g.paid+=t.paid; });
   const due=G.paid.rent+G.partial.rent+G.overdue.rent, got=G.paid.paid+G.partial.paid+G.overdue.paid;
   const pct=due?Math.round(got/due*100):0;
+//#if app
   document.getElementById('chLabel').textContent='Collected this month — '+(q?'matching “'+q+'”':(session.role==='landlord'?(DATA.landlords.find(x=>x.id===session.landlordId)||{}).name:((window.collLandlord&&window.collLandlord!=='all'&&(DATA.landlords.find(x=>x.id===window.collLandlord)||{}).name)||'all landlords')));
+//#else
+  document.getElementById('chLabel').textContent='Collected this month — '+(q?'matching “'+q+'”':(session.role==='landlord'?(DATA.landlords.find(x=>x.id===session.landlordId)||{}).name:'all landlords'));
+//#endif
   document.getElementById('chSub').textContent=rows.length?pct+'% collected · '+money(due-got)+' still to come · '+rows.length+' tenant'+(rows.length===1?'':'s'):'No tenants match that search.';
   const txt={paid:['Paid in full · '+G.paid.n, money(G.paid.paid)],
              partial:['Part-paid · '+G.partial.n, money(G.partial.rent-G.partial.paid)+' left'],
@@ -115,7 +119,13 @@ function renderLandlordDrilldown(id){
       <div class="stat-card"><div class="label">Collected</div><div class="value teal count-up" data-target="${collected}">${money(0)}</div></div>
       <div class="stat-card"><div class="label">Your earnings (${(l.commissionRate*100).toFixed(1).replace('.0','')}%)</div><div class="value teal count-up" data-target="${Math.round(collected*l.commissionRate)}">${money(0)}</div></div>
     </div>
+//#if app
     ${tenantsPanelHTML(l, true, 'Tenants &amp; payment history', plotPanelHTML(l))}
+//#else
+    ${expensesHeroHTML(l,'No expenses logged for this landlord yet.')}
+    ${plotSectionHTML(l, true)}
+    ${tenantsPanelHTML(l, true, 'Tenants &amp; payment history')}
+//#endif
     </div>
   `;
   runCountUps(main);

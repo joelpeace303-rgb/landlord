@@ -7,7 +7,9 @@
  background-image:radial-gradient(90% 130% at 100% 0%,var(--glow),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px),linear-gradient(135deg,var(--a) 0%,var(--b) 55%,var(--c) 120%);
  box-shadow:0 20px 34px -24px rgba(4,20,16,.7),inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px;min-width:0}
 .ovp-c.amb{--a:#5A421C;--b:#76562A;--c:#936C38;--glow:rgba(240,190,114,.24)}
+/*#if app*/
 .ovp-c.cmn{--a:#1F3B5C;--b:#2A5078;--c:#3A6C9C;--glow:rgba(140,190,240,.26)}
+/*#endif*/
 .ovp-c.slt{--a:#17483F;--b:#1D5A50;--c:#26705F}
 button.ovp-c{cursor:pointer;transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
 button.ovp-c:hover{transform:translateY(-3px)}button.ovp-c:active{transform:scale(.975)}
