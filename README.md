@@ -36,18 +36,18 @@ Finding something: `grep -rl "someFunction" src/`
 1. **Order matters.** Later CSS overrides earlier CSS, and many scripts wrap functions defined earlier.
    The order is the order of lines in the `.manifest` file, not the file names or folders.
 2. **Agency app vs portal.** The portal is a second copy of the app. Both manifests point at the *same*
-   files wherever the code is identical, so one edit fixes both. Where the two differ, there are two ways it is written down:
-   - **Switch inside one file** (already done for everything in `src/agent/`, `src/landlord/` and `src/caretaker/` and `src/tenant/`): the file holds both versions, and the build keeps the right one.
+   files wherever the code is identical, so one edit fixes both. Where the two differ, the file holds both
+   versions side by side, and the build keeps the right one for each page:
 
-         //#if app            (in CSS: /*#if app*/)
-         ...agency app only...
-         //#else
-         ...portal only...
-         //#endif
+       //#if app            (in CSS: /*#if app*/     in HTML: <!--#if app-->)
+       ...agency app only...
+       //#else
+       ...portal only...
+       //#endif
 
-     `#if portal` without an `#else` also works (HTML files use `<!--#if app-->`). The marker lines never reach the built file.
-   - **A `.portal` twin file** (still the case in shared): `rf-finance.js` is used by the agency app and
-     `rf-finance.portal.js` by the portal only. Check whether your change belongs in both.
+   `#if portal` without an `#else` also works. The marker lines never reach the built file. Search a file for
+   `#if` to see exactly where the app and portal differ. A file with **`.portal`** in its name is used by the
+   portal only and has no app twin.
 
 ## Everyday jobs
 
@@ -59,7 +59,7 @@ Finding something: `grep -rl "someFunction" src/`
 
 ## Worth tidying later (nothing is broken)
 
-- 53 files still exist twice (app + `.portal`). The agent, landlord, caretaker and tenant portals are done; the same switch method can merge the shared ones, one portal at a time.
+- 3 files still exist as an app + `.portal` pair, on purpose: `shared/reslate/rs-tw-prebuilt` (two different generated Tailwind builds), `shared/reslate/markup/end` and `shared/theme-and-motion/rf-smooth-final`. They are not worth merging.
 - Many files are later "layers" on earlier ones (`rf-smooth-final`, `rf-sheet-flat2`, `tp-pay-v3`…). Folding them into the
   base files would remove the order-dependence, but needs testing, so I left them as they were.
 - A few big files are one large closure and could not be split by moving text alone:
