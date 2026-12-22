@@ -82,7 +82,7 @@ style          id=rfs-css                        shared/misc/rfs-css.css
 ws             '\n\n'
 style          id=rf-flow-css                    shared/navigation/rf-flow-css.css
 script         id=rf-flow-js                     shared/navigation/rf-flow-js.js
-script         id=rfs-js                         shared/misc/rfs-js.portal.js
+script         id=rfs-js                         shared/misc/rfs-js.js
 style          id=hdr-tidy                       shared/misc/hdr-tidy.css
 style          id=tenant-cards                   shared/tenant-cards/tenant-cards.css
 style          id=tenant-cards-fix               shared/tenant-cards/tenant-cards-fix.css

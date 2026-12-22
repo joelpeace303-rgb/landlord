@@ -8,7 +8,11 @@
     if($('#rfs')) return;
     document.head.insertAdjacentHTML('beforeend','');
     const d=document.createElement('section'); d.id='rfs'; d.setAttribute('aria-label','Chart');
+//#if app
     d.innerHTML='<div class="rfs-in"><div class="rfs-top"><div><small>RentFlow Assistant</small><h2 id="rfs-t"></h2></div><button id="rfs-x" type="button">Close ✕</button></div><div id="rfs-a"></div><div id="rfs-c"></div><div id="rfs-act"></div><div id="rfs-ask"><input id="rfs-q" type="text" placeholder="Ask another question" autocomplete="off"><button id="rfs-go" type="button" aria-label="Ask">&#10140;</button></div></div>';
+//#else
+    d.innerHTML='<div class="rfs-in"><div class="rfs-top"><div><h2 id="rfs-t"></h2></div><button id="rfs-x" type="button">Close ✕</button></div><div id="rfs-a"></div><div id="rfs-c"></div><div id="rfs-act"></div><div id="rfs-ask"><input id="rfs-q" type="text" placeholder="Ask another question" autocomplete="off"><button id="rfs-go" type="button" aria-label="Ask">&#10140;</button></div></div>';
+//#endif
     document.body.appendChild(d);
     $('#rfs-x').onclick=close;
     const ask=()=>{ const i=$('#rfs-q'),t=i.value.trim(); if(!t||!window.__ai) return; i.value=''; window.__ai.send(t); };
