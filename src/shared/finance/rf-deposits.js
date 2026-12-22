@@ -31,7 +31,11 @@
   /* styled confirm card instead of the browser pop-up */
   function ask(o,ok){ dlg('<div class="dp-warn"><div class="dp-wi'+(o.tone==='good'||o.tone==='info'?' good':'')+'">'+(o.tone==='good'?'✓':o.tone==='info'?'?':'!')+'</div><h3>'+E(o.title)+'</h3><p>'+o.msg+'</p><div class="dp-acts"><button class="dp-b" onclick="dpClose()">'+E(o.no||'Cancel')+'</button><button class="dp-b '+(o.tone==='good'?'pri':'dp-red')+'" id="dpYes">'+E(o.yes||'Yes')+'</button></div></div>'); document.getElementById('dpYes').onclick=()=>{ closeD(); ok(); }; }
   window.dpAsk=ask;
+//#if app
   const refresh=()=>{ if(role()==='caretaker') (window.__ctPage==='units'&&window.renderUnits?renderUnits():renderDeposits()); else if(role()==='tenant'){ try{ rfTp.go('home'); }catch(e){} } else renderMoveouts(); };
+//#else
+  const refresh=()=>{ if(role()==='caretaker') (window.__ctPage==='ov'&&window.renderCaretakerOverview?renderCaretakerOverview(true):window.__ctPage==='units'&&window.renderUnits?renderUnits():renderDeposits()); else if(role()==='tenant'){ try{ rfTp.go('home'); }catch(e){} } else renderMoveouts(); };
+//#endif
 
   window.dpAddDamage=(a,r,m)=>addDamage(a,r,m);
   window.dpCalc=a=>{ const f=find(a); return f?calc(f.t):null; };
@@ -84,7 +88,11 @@
     window.__mfProf=window.__mfProf||{}; window.__mfProf[p.acct]=p;
     const c=calc(t||{deposit:d,rent:p.rent,paid:p.paid,history:p.history||[]}), ds=d.deductions||[], a=E(p.acct);
     let top, body='';
+//#if app
     if(!m){ top='<span class="dp-chip">Held safely</span>'; body=(Number(d.amount)>0?'':'<p class="dp-p">No deposit is recorded for your unit yet. The caretaker will add it.</p>')+'<p class="dp-p">Your deposit is returned when you move out and the unit is checked, after any damage or unpaid rent is taken off.</p><div class="dp-acts"><button class="dp-b dp-evac" onclick="dpTenantLeave(\''+a+'\')">I am leaving</button></div>'; }
+//#else
+    if(!m){ top='<span class="dp-chip">'+(Number(d.amount)>0?'Held safely':'Not recorded yet')+'</span>'; body=(Number(d.amount)>0?'':'<p class="dp-p">No deposit is recorded for your unit yet. The caretaker will add it.</p>')+'<p class="dp-p">Your deposit is returned when you move out and the unit is checked, after any damage or unpaid rent is taken off.</p><div class="dp-acts"><button class="dp-b dp-evac" onclick="dpTenantLeave(\''+a+'\')">I am leaving</button></div>'; }
+//#endif
     else {
       top=m.status==='refunded'?'<span class="dp-chip ok">Refund paid</span>':m.status==='evacuated'?'<span class="dp-chip ok">Evacuated</span>':'<span class="dp-chip warn">Leaving '+E(fmtD(m.date))+'</span>';
       body=steps(m)+'<div class="dp-bd"><div><span>Deposit held</span><b>'+K(c.amt)+'</b></div>'+ds.map(x=>'<div class="neg"><span>Damage: '+E(x.r)+'</span><b>− '+K(x.a)+'</b></div>').join('')+(c.ur?'<div class="neg"><span>Unpaid rent</span><b>− '+K(c.ur)+'</b></div>':'')+'<div class="tot"><span>You will be paid back</span><b>'+K(c.refund)+'</b></div></div>';
@@ -264,7 +272,11 @@
   /* ---------- nav + overview alert ---------- */
   const _nav=window.buildNav; window.buildNav=function(){ const r=_nav.apply(this,arguments); const n=document.getElementById('navItems'); if(!n||!session) return r;
     if(role()==='caretaker') n.insertAdjacentHTML('beforeend','<div class="nav-item" onclick="renderDeposits()"><span class="dot"></span>Deposits</div>');
+//#if app
     /* no Move-outs item in the agent menu */
+//#else
+    else if(role()==='agent'){ const c=all().filter(({t})=>t.moveOut&&t.moveOut.status!=='refunded').length; n.insertAdjacentHTML('beforeend','<div class="nav-item" onclick="renderMoveouts()"><span class="dot"></span>Move-outs'+(c?' <span class="dp-badge">'+c+'</span>':'')+'</div>'); }
+//#endif
     return r; };
   function alertPanel(){ return ''; /* overview banner removed */ const live=all().filter(({t})=>t.moveOut&&t.moveOut.status!=='refunded'); if(!live.length) return '';
     return '<div class="panel dp-al" onclick="renderMoveouts()"><div class="dp-alh"><b>'+live.length+' tenant'+(live.length===1?' is':'s are')+' moving out</b><span>Open</span></div>'+live.slice(0,3).map(({l,t})=>'<div class="dp-alr"><span>'+E(t.name)+' · Unit '+E(t.unit)+'</span><b>Refund '+K(calc(t).refund)+'</b></div>').join('')+'</div>'; }

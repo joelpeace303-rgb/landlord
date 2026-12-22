@@ -15,7 +15,11 @@
   function paidFor(t,k){ var cur=curKey(), s=0, hist=t.history||[];
     if(k===null){ s+=+t.paid||0; hist.forEach(function(h){ if(hKey(h.month)!==cur) s+=+h.paid||0; }); return s; }
     if(k===cur) return +t.paid||0; hist.forEach(function(h){ if(hKey(h.month)===k) s+=+h.paid||0; }); return s; }
+//#if app
   function myL(id){ var ag=role()==='agent'||role()==='finance', want=id||(ag?(typeof expensesLandlordId!=='undefined'&&expensesLandlordId):session.landlordId); return (DATA.landlords||[]).filter(function(l){ return l.id===want; })[0]||DATA.landlords[0]; }
+//#else
+  function myL(id){ return (DATA.landlords||[]).filter(function(l){ return l.id===(id||session.landlordId); })[0]||DATA.landlords[0]; }
+//#endif
   function save(){ try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) window.rfSyncNow(); }catch(e){} }
   function totals(all){ var m={}; all.forEach(function(e){ var k=eKey(e); m[k]=(m[k]||0)+(+e.amount||0); }); return m; }
   function periodTotal(all,k){ return all.reduce(function(a,e){ return (k===null||eKey(e)===k)?a+(+e.amount||0):a; },0); }
@@ -72,8 +76,12 @@
   /* ---- first draw (arriving on the page) ---- */
   function shell(l){ var pf=document.querySelector('#main .page-fade'); if(!pf) return; var tl=pf.querySelector('.topline'), all=l.expenses||[];
     var cats=Object.keys(all.reduce(function(a,e){ a[String(e.label).trim()]=1; return a; },{})).map(function(c){ return '<option value="'+E(c)+'">'; }).join(''), today=new Date().toISOString().slice(0,10);
+//#if app
     var sw=(role()==='agent'||role()==='finance')?window.rfLLBtn('rfXpPickLL',l):'';
     var bar='<div class="xp-bar"><div class="xp-row">'+sw+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()">+ Add expense</button></div>'
+//#else
+    var bar='<div class="xp-bar"><div class="xp-row">'+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()">+ Add expense</button></div>'
+//#endif
       +'<div class="xp-fw" id="xpFW"><div class="xp-fi"><div class="panel xp-form"><div class="xp-fr"><label>What for<input id="xpL" list="xpCats" placeholder="e.g. Water, Plumbing" autocomplete="off"></label><label>Amount (KSh)<input id="xpA" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500"></label><label>Date<input id="xpD" type="date" max="'+today+'" value="'+today+'"></label></div><datalist id="xpCats">'+cats+'</datalist><div id="xpE" class="xp-err"></div><div class="xp-fa"><button type="button" class="xp-c" onclick="rfXp.addToggle()">Cancel</button><button type="button" class="xp-c pri" onclick="rfXp.add()">Save expense</button></div><small>Pick an earlier date to record past expenses.</small></div></div></div></div>';
     if(tl) tl.insertAdjacentHTML('afterend',bar);
     /* Month by month and Entries panels removed */ lists(l); labelFix(pf,l,selKey(),firstKey(all,l)); }
@@ -83,8 +91,12 @@
     var list=all.map(function(e,i){ return {e:e,i:i}; }).filter(function(x){ return key===null||eKey(x.e)===key; }).sort(function(a,b){ return new Date(b.e.date||0)-new Date(a.e.date||0); }).slice(0,40);
     en.innerHTML='<div class="panel-head">Entries · '+E(pName(key))+'</div>'+(list.length?list.map(function(x){ var d=x.e.date?new Date(x.e.date):null; return '<div class="xp-e"><span class="xp-d">'+(d&&!isNaN(d)?d.getDate()+' '+MS[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''):'No date')+'</span><span class="xp-l">'+E(x.e.label)+(x.e.who&&x.e.by==='caretaker'?'<small>by '+E(x.e.who)+'</small>':'')+'</span><b>'+money(x.e.amount)+'</b><button type="button" class="xp-x" onclick="rfXp.del('+x.i+')" aria-label="Remove">×</button></div>'; }).join(''):'<div class="empty-note">Nothing recorded for this period.</div>'); }
   window.renderLandlordExpenses=function(id){
+//#if app
     var l=myL(id); if(['landlord','agent','finance'].indexOf(role())<0||typeof orig!=='function'||!l) return orig&&orig.apply(this,arguments);
     if(role()!=='landlord') expensesLandlordId=l.id;
+//#else
+    var l=myL(id); if(role()!=='landlord'||typeof orig!=='function'||!l) return orig&&orig.apply(this,arguments);
+//#endif
     ddClose(); st.mode='this'; st.key=null; st.add=false; runOrig(l,selKey()); shell(l); };
   /* ---- changing the period: update the panels in place, no page rebuild ---- */
   function swapIn(pf,sel,tmpPf,finder){ var o=finder?finder(pf):pf.querySelector(sel), n=finder?finder(tmpPf):tmpPf.querySelector(sel);
@@ -100,7 +112,11 @@
   window.rfXp={
     dd:function(){ dd?ddClose():ddOpen(); }, ddClose:ddClose, ddRender:ddRender, yr:ddYear,
     pick:function(k){ var cur=curKey(); if(k==='this'||k===cur){ st.mode='this'; st.key=null; } else if(k==='last'||k===lastKey()){ st.mode='last'; st.key=null; } else if(k==='all'){ st.mode='all'; st.key=null; } else { st.mode='month'; st.key=k; } ddClose(); refresh(myL()); },
+//#if app
     addToggle:function(){ var w=document.getElementById('xpFW'); if(!w) return; st.add=!st.add; w.classList.toggle('on',st.add); var b=document.getElementById('xpAddBtn'); if(b) b.textContent=st.add?'Close':'+ Add expense'; if(st.add) setTimeout(function(){ var i=document.getElementById('xpL'); if(i) i.focus({preventScroll:true}); },260); },
+//#else
+    addToggle:function(){ if(window.rfExpForm){ rfExpForm(); return; } var w=document.getElementById('xpFW'); if(!w) return; st.add=!st.add; w.classList.toggle('on',st.add); var b=document.getElementById('xpAddBtn'); if(b) b.textContent=st.add?'Close':'+ Add expense'; if(st.add) setTimeout(function(){ var i=document.getElementById('xpL'); if(i) i.focus({preventScroll:true}); },260); },
+//#endif
     add:function(){ var l=myL(), lb=document.getElementById('xpL').value.trim(), am=parseFloat(document.getElementById('xpA').value), dt=document.getElementById('xpD').value, er=document.getElementById('xpE');
       if(!lb||!(am>0)||!dt){ er.textContent='Add what it was for, the amount and the date.'; return; } var d=new Date(dt+'T12:00:00'); if(isNaN(d)||d>new Date()){ er.textContent='Pick a date that is not in the future.'; return; } er.textContent='';
       (l.expenses=l.expenses||[]).push({id:'ex'+Date.now(),label:lb,amount:am,date:d.toISOString(),by:'landlord',who:(session&&session.name)||''}); save();

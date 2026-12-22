@@ -5,6 +5,12 @@
   var SANDBOX={shortcode:'174379',passkey:'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'};
   async function call(fn,body){
     try{
+//#if portal
+      if(window.rsDirectOn&&window.rsDirectOn()){
+        if(fn==='mpesa-stk'){ var rr=await window.rsDirectPush(body.amount,body.phone,{acct:body.acct}); if(rr.data.error) return {err:rr.data.error}; return {data:{id:rr.data.cid,cid:rr.data.cid,direct:true}}; }
+        if(fn==='mpesa-config'&&body.action==='test'){ var tt=await window.rsDirectTest(); return tt.error?{err:tt.error}:{data:{ok:true,env:tt.env}}; }
+      }
+//#endif
       var sb=await rfSupabase(); if(!sb||!cx()) return {err:'Sign in with your cloud account first. M-Pesa prompts only work when you are connected.'};
       var r=await sb.functions.invoke(fn,{body:body});
       if(r.error){ var m=r.error.message||'Request failed'; try{ var j=await r.error.context.json(); if(j&&j.error) m=j.error; }catch(e){} if(/Failed to send|fetch/i.test(m)) m='Could not reach the M-Pesa function. Check that '+fn+' is deployed in Supabase.'; return {err:m}; }
@@ -122,10 +128,18 @@
   async function wait(o,t,amt,info){
     var b=document.getElementById('mpBody'); b.innerHTML='<div class="mp-wait"><div class="mp-spin"></div><b>Prompt sent to '+E(t.name)+'</b><div class="sub" style="margin-top:6px">Ask them to check their phone and enter their M-Pesa PIN for '+K(amt)+'.</div><div class="row"><button type="button" id="mpC">Close, keep waiting in background</button></div></div>';
     document.getElementById('mpC').onclick=function(){ o.remove(); };
+//#if app
     var sb=await rfSupabase(), t0=Date.now();
+//#else
+    var sb=(info&&info.direct)?null:await rfSupabase(), t0=Date.now();
+//#endif
     while(document.body.contains(o)&&Date.now()-t0<130000){
       await new Promise(function(r){ setTimeout(r,3000); });
+//#if app
       var r=await sb.from('mpesa_payments').select('*').eq('id',info.id).single(); var p=r.data; if(!p||p.status==='pending') continue;
+//#else
+      var p; if(info&&info.direct){ var ds=await window.rsDirectStatus(info.cid); p=ds.none?{status:'pending'}:{status:ds.status,amount:amt,receipt:ds.receipt,result_desc:ds.desc}; } else { var r=await sb.from('mpesa_payments').select('*').eq('id',info.id).single(); p=r.data; } if(!p||p.status==='pending') continue;
+//#endif
       if(document.body.contains(o)){
         if(p.status==='paid'){ b.innerHTML='<div class="mp-wait"><div class="mp-big">✓</div><b style="display:block;margin-top:8px">'+K(p.amount)+' received</b><div class="sub" style="margin-top:6px">Receipt '+E(p.receipt||'')+' · '+E(t.name)+'</div><div class="row"><button type="button" class="pri" id="mpD">Done</button></div></div>'; document.getElementById('mpD').onclick=function(){ o.remove(); }; }
         else { b.innerHTML='<div class="mp-wait"><div class="mp-big">✕</div><b style="display:block;margin-top:8px">'+(p.status==='cancelled'?'The tenant cancelled':'The payment did not go through')+'</b><div class="sub" style="margin-top:6px">'+E(p.result_desc||'')+'</div><div class="row"><button type="button" class="pri" id="mpD">Close</button></div></div>'; document.getElementById('mpD').onclick=function(){ o.remove(); }; }

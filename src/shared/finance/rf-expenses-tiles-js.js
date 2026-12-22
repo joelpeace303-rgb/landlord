@@ -64,7 +64,11 @@
 
   var o=window.renderLandlordExpenses;
   window.renderLandlordExpenses=function(){
+//#if app
     var landlord=typeof session!=='undefined'&&session&&['caretaker'].indexOf(session.role)<0;
+//#else
+    var landlord=typeof session!=='undefined'&&session&&['agent','finance','caretaker'].indexOf(session.role)<0;
+//#endif
     if(landlord) window.__rfExpOn=true;
     try{ return o.apply(this,arguments); }catch(e){ window.__rfExpOn=false; throw e; }
   };
