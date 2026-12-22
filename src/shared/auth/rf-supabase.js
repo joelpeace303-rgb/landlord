@@ -2,6 +2,13 @@
 (function(){
   var URL='https://sfzazesdhenglyrgciij.supabase.co', KEY='sb_publishable_nbbAR2e6Y4H3evU3BsGoew_IzdGliKx';
   window.RF_SUPABASE={url:URL,key:KEY};
+  /* AI endpoints live on the same site (worker/index.js); same shape as supabase functions.invoke */
+  window.rfApi=async function(name,body){
+    try{ var c=await window.rfSupabase(), ss=(await c.auth.getSession()).data.session;
+      var r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(ss?ss.access_token:'')},body:JSON.stringify(body||{})});
+      var d=null; try{ d=await r.json(); }catch(e){}
+      return r.ok?{data:d,error:null}:{data:null,error:new Error((d&&d.error)||('HTTP '+r.status))};
+    }catch(e){ return {data:null,error:e}; } };
 //#if portal
   var LOCAL=!!window.RF_LOCAL_AUTH;
 //#endif

@@ -17,7 +17,7 @@
   async function callGroq(text){
     var key=lsGet('rf_groq_key'), body={model:MODEL,temperature:0,response_format:{type:'json_object'},messages:[{role:'system',content:sysPrompt()},{role:'user',content:text}]}, j;
     if(key){ var r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body)}); if(!r.ok){ var t=''; try{ t=(await r.json()).error.message; }catch(e){} throw new Error(r.status===401?'Groq rejected the key. Check it and try again.':(t||'Groq error '+r.status)); } j=await r.json(); }
-    else if(window.rfSupabase){ var sb=await rfSupabase(), rr=await sb.functions.invoke('groq-extract',{body:{system:sysPrompt(),text:text,model:MODEL}}); if(rr.error) throw new Error('No Groq key is set and the groq-extract function is not available. Add your key below.'); j=rr.data; if(j&&j.json) return j.json; }
+    else if(window.rfSupabase){ var sb=await rfSupabase(), rr=await window.rfApi('groq-extract',{body:{system:sysPrompt(),text:text,model:MODEL}}); if(rr.error) throw new Error('No Groq key is set and the groq-extract function is not available. Add your key below.'); j=rr.data; if(j&&j.json) return j.json; }
     else throw new Error('Add your Groq key below first.');
     var c=((j.choices||[])[0]||{}).message; c=(c&&c.content)||''; c=c.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim(); return JSON.parse(c); }
   async function extract(text,progress){

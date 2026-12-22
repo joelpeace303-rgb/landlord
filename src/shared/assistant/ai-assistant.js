@@ -616,7 +616,7 @@
     let sample=null; try{ sample=window.claude&&claude.use?await claude.use('sample'):null; }catch(e){}
 //#if portal
     if(!sample&&session&&session.role==='caretaker'&&window.rfCtCan&&!rfCtCan('rent')) return {text:'I can help you record an expense. Ask your landlord if you need more.'};
-    if(!sample&&window.rfSupabase){ try{ const sb=await window.rfSupabase(); if(sb){ const g=await sb.functions.invoke('ai-chat',{body:{text:q,history:hist.slice(-6),context:snapshot()}}); if(!g.error&&g.data&&g.data.reply){ return {text:String(g.data.reply)}; } } }catch(e){} }
+    if(!sample&&window.rfSupabase){ try{ const sb=await window.rfSupabase(); if(sb){ const g=await window.rfApi('ai-chat',{body:{text:q,history:hist.slice(-6),context:snapshot()}}); if(!g.error&&g.data&&g.data.reply){ return {text:String(g.data.reply)}; } } }catch(e){} }
 //#endif
     if(!sample&&isAgent()&&window.rfSupabase){ try{ const sb=await window.rfSupabase(); if(sb){ const r=await sb.functions.invoke('extract-tenants',{body:{mode:'ask',text:q,history:hist.slice(-6),context:snapshot()}}); if(!r.error&&r.data&&r.data.reply) return {text:String(r.data.reply)}; } }catch(e){} }
     if(!sample) return {text:`I didn't catch that one. You can ask about collections, tenants, earnings, expenses or risk, or say "take me to" and one of: ${myTabs().join(', ')}.`};
