@@ -1,5 +1,10 @@
+//#if app
 /* Agency build: agent and finance open their own portals. Data saved by the landlord-only build has every commission rate at 0, so give those landlords the 10% default once. */
+//#else
+/* This is a landlord-only system. An account that was created earlier as "agent" or "finance" (on this device or in the online database) must open the landlord portal, not the agent portal. */
+//#endif
 (function(){
+//#if app
   /* Sample data only: the built-in history stops a few months back, so fill the months up to last month to keep Earnings charts complete. */
   function rfBackfillDemo(){
     var L=DATA.landlords||[]; if(!L.length||!L.every(function(l){ return /^l\d+$/.test(l.id); })) return;
@@ -12,16 +17,28 @@
       t.history=add.concat(h); changed=true; }); });
     if(changed){ try{ rfSaveData(); }catch(e){} }
   }
+//#endif
   var oe=window.enterApp; if(typeof oe!=='function') return;
   window.enterApp=function(){
+//#if app
     try{ rfBackfillDemo(); }catch(e){}
+//#endif
     try{
+//#if app
       if(session&&(session.role==='agent'||session.role==='finance')&&localStorage.getItem('rf_agency_rates')!=='1'){
         var L=DATA.landlords||[];
         if(L.length&&!L.some(function(l){ return +l.commissionRate>0; })){ L.forEach(function(l){ l.commissionRate=0.1; }); try{ rfSaveData(); }catch(e){} }
         localStorage.setItem('rf_agency_rates','1');
+//#else
+      if(typeof session!=='undefined'&&session&&(session.role==='agent'||session.role==='finance')){
+        session.role='landlord';
+        if(!session.landlordId){ var l=(typeof DATA!=='undefined'&&DATA.landlords||[])[0]; if(l) session.landlordId=l.id; }
+//#endif
       }
     }catch(e){}
     return oe.apply(this,arguments);
   };
 })();
+//#if portal
+
+//#endif

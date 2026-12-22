@@ -29,6 +29,9 @@
     if(Date.now()<cool){ msg('Please wait '+Math.ceil((cool-Date.now())/1000)+' seconds before trying again.'); return; }
     b.disabled=true; b.textContent='Sending…'; msg('');
     try{
+//#if portal
+      if(window.RF_LOCAL_AUTH){ msg('Sign-in is saved on this device, so there is no email link. Tap Register, use the same email and choose a new password to replace the old one.'); b.disabled=false; b.textContent='Send reset link'; return; }
+//#endif
       if(location.protocol==='file:'||location.origin==='null'){ msg('Open RentFlow from your Vercel link (not a file on your computer) to reset a password.'); b.disabled=false; b.textContent='Send reset link'; return; }
       var sb=await sbP(); if(!sb) throw new Error('offline');
       var r=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});

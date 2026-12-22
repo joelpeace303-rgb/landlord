@@ -40,8 +40,13 @@
   /* tenant: enter the code */
   var busy=false;
   async function open(code){
+//#if app
     var sb=await rfSupabase(); var r=await sb.functions.invoke('tenant-access',{body:{code:code}});
     if(r.error){ var m='Could not reach the server. Try again.'; try{ var j=await r.error.context.json(); if(j&&j.error) m=j.error; }catch(e){} throw new Error(m); }
+//#else
+    var sb=await rfSupabase(); var r=await sb.rpc('tenant_access',{p_code:code});
+    if(r.error){ throw new Error('Could not reach the server. Try again.'); }
+//#endif
     if(r.data&&r.data.error) throw new Error(r.data.error);
     return r.data;
   }
@@ -52,7 +57,11 @@
     try{ showAuthError(''); }catch(e){} enterApp();
   }
   window.rfTenantByCode=async function(c){ c=norm(c); if(c.length!==8) throw new Error('This link is not complete. Ask for a new one.'); var d=await open(c); enter(c,d); };
+//#if app
   window.RF_TEST_OPEN=true;   /* testing: Tenant opens at once (set false to ask for the tenant code) */
+//#else
+  window.RF_TEST_OPEN=false;   /* testing: Tenant opens at once (set false to ask for the tenant code) */
+//#endif
   window.rfTenantCode=function(){
     if(window.RF_TEST_OPEN!==false&&window.rfTenantDemo){ window.rfTenantDemo(''); return; }
     if(document.getElementById('tc-sheet')) return;

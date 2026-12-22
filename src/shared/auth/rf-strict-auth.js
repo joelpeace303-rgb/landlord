@@ -56,7 +56,9 @@
     var origAuth=window.doAuth;
     /* landlord-only: the first landlord claims one landlord record (their own plots and tenants); caretaker joins the same landlord */
   window.rfOwnerRecord=function(role,name){
+//#if app
     if(role==='agent'||role==='finance') return null;
+//#endif
     try{ var used=accounts.filter(function(a){return a.role==='landlord'&&a.landlordId;}).map(function(a){return a.landlordId;});
       if(role==='landlord'){ var l=DATA.landlords.find(function(x){return used.indexOf(x.id)<0;})||DATA.landlords[0]; if(name) l.name=name; return l.id; }
       if(role==='caretaker'){ var o=accounts.find(function(a){return a.role==='landlord'&&a.landlordId;}); return o?o.landlordId:DATA.landlords[0].id; }
@@ -132,7 +134,9 @@
   var busy=false;
   /* landlord-only: the first landlord claims one landlord record (their own plots and tenants); caretaker joins the same landlord */
   window.rfOwnerRecord=function(role,name){
+//#if app
     if(role==='agent'||role==='finance') return null;
+//#endif
     try{ var used=accounts.filter(function(a){return a.role==='landlord'&&a.landlordId;}).map(function(a){return a.landlordId;});
       if(role==='landlord'){ var l=DATA.landlords.find(function(x){return used.indexOf(x.id)<0;})||DATA.landlords[0]; if(name) l.name=name; return l.id; }
       if(role==='caretaker'){ var o=accounts.find(function(a){return a.role==='landlord'&&a.landlordId;}); return o?o.landlordId:DATA.landlords[0].id; }
@@ -149,20 +153,35 @@
         if(!pickedRole){ var sel=document.getElementById('roleSelect'); sel.classList.remove('role-error'); void sel.offsetWidth; sel.classList.add('role-error'); toggleRoleMenu(true); say('Choose a role to continue.'); return; }
         var pe=A.policy(pw,email); if(pe){ rfFieldErr('pass',pe); return; }
         if(accounts.some(function(a){ return String(a.email).toLowerCase()===email; })){ say('We could not create that account. If you already have one, sign in instead.'); return; }
+//#if app
         var hasAgent=accounts.some(function(a){ return a.role==='agent'&&a.status!=='pending'; });
         if(pickedRole==='agent'&&hasAgent){ say('This agency already has an agent. Ask the agent to create your login.'); return; }
         var name=document.getElementById('nameInput').value.trim().slice(0,60), h=await A.makeHash(pw), first=(pickedRole==='agent'&&!hasAgent);
         var acc={role:pickedRole,name:name||(pickedRole==='caretaker'?'Caretaker':pickedRole==='agent'?'Agent':pickedRole==='finance'?'Finance officer':'Landlord'),email:email,hash:h.hash,salt:h.salt,iter:h.iter,landlordId:rfOwnerRecord(pickedRole,name||''),created:Date.now()};
+//#else
+        var hasAgent=accounts.some(function(a){ return a.role==='landlord'&&a.status!=='pending'; });
+        if(pickedRole==='landlord'&&hasAgent){ say('This system already has a landlord. Ask the landlord to create your login.'); return; }
+        var name=document.getElementById('nameInput').value.trim().slice(0,60), h=await A.makeHash(pw), first=(pickedRole==='landlord'&&!hasAgent);
+        var acc={role:pickedRole,name:name||(pickedRole==='caretaker'?'Caretaker':'Landlord'),email:email,hash:h.hash,salt:h.salt,iter:h.iter,landlordId:rfOwnerRecord(pickedRole,name||''),created:Date.now()};
+//#endif
         if(!first) acc.status='pending';
         if(window.rfLinkCollect) Object.assign(acc,rfLinkCollect());
         accounts.push(acc); saveAccounts(); document.getElementById('passInput').value='';
         if(first){ session=stamp(acc); ls('rf_session',JSON.stringify(session)); enterApp(); }
+//#if app
         else { setAuthMode('signin'); say('Account created. The agent must approve it before you can sign in.'); }
+//#else
+        else { setAuthMode('signin'); say('Account created. The landlord must approve it before you can sign in.'); }
+//#endif
       } else {
         var acc2=accounts.find(function(a){ return String(a.email).toLowerCase()===email&&!a.google; });
         var ok=await A.verify(acc2,pw);
         if(!ok){ rfLock.fail(email); say('Wrong email or password.'); document.getElementById('passInput').value=''; return; }
+//#if app
         if(acc2.status==='pending'){ say('Your account is waiting for the agent to approve it.'); return; }
+//#else
+        if(acc2.status==='pending'){ say('Your account is waiting for the landlord to approve it.'); return; }
+//#endif
         rfLock.ok(email);
         if(acc2.autoCreds&&typeof acc2.password==='string'){ await forceChange(acc2); }
         else if(!acc2.hash&&typeof acc2.password==='string'){ var h2=await A.makeHash(pw); acc2.hash=h2.hash; acc2.salt=h2.salt; acc2.iter=h2.iter; delete acc2.password; saveAccounts(); }
@@ -175,15 +194,29 @@
   var _gf=window.googleFinish;
   window.googleFinish=function(u){
     var low=String(u.email||'').toLowerCase(), acc=accounts.find(function(a){ return String(a.email).toLowerCase()===low; });
+//#if app
     if(acc&&acc.status==='pending'){ say('Your account is waiting for the agent to approve it.'); return; }
+//#else
+    if(acc&&acc.status==='pending'){ say('Your account is waiting for the landlord to approve it.'); return; }
+//#endif
     if(!acc){
       if(authMode!=='signup'){ say('No RentFlow account for that email. Choose "Create an account" first.'); return; }
+//#if app
       var hasAgent=accounts.some(function(a){ return a.role==='agent'&&a.status!=='pending'; });
       if(pickedRole==='agent'&&hasAgent){ say('This agency already has an agent. Ask the agent to create your login.'); return; }
       var first=pickedRole==='agent'&&!hasAgent;
+//#else
+      var hasAgent=accounts.some(function(a){ return a.role==='landlord'&&a.status!=='pending'; });
+      if(pickedRole==='landlord'&&hasAgent){ say('This system already has a landlord. Ask the landlord to create your login.'); return; }
+      var first=pickedRole==='landlord'&&!hasAgent;
+//#endif
       acc={role:pickedRole,name:u.name||'New user',email:u.email,google:true,landlordId:rfOwnerRecord(pickedRole,u.name||''),created:Date.now()}; if(!first) acc.status='pending';
       accounts.push(acc); saveAccounts();
+//#if app
       if(!first){ say('Account created. The agent must approve it before you can sign in.'); return; }
+//#else
+      if(!first){ say('Account created. The landlord must approve it before you can sign in.'); return; }
+//#endif
     }
     session=stamp(acc); ls('rf_session',JSON.stringify(session)); enterApp();
   };

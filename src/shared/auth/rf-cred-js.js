@@ -21,7 +21,11 @@
     if(t.id==='rfaEmail') t.dataset.manual='1';
     if(t.id==='rfaName'){ const em=document.getElementById('rfaEmail'); if(em&&em.dataset.manual!=='1') em.value=t.value.trim()?rfGenEmail(t.value):''; }
   });
+//#if app
   const link=()=>location.origin&&location.origin!=='null'?location.origin+location.pathname:location.href.split('#')[0];
+//#else
+  const link=()=>parent.location.href.split('#')[0].split('?')[0];
+//#endif
   const text=(name,email,pass)=>'Hello '+name.split(' ')[0]+', your RentFlow login is ready.\nEmail: '+email+'\nPassword: '+pass+'\nSign in at: '+link()+'\nYou will only see your own properties.';
   window.rfCredCopy=function(email,pass,btn){
     const t='Email: '+email+'\nPassword: '+pass;
