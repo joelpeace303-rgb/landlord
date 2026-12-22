@@ -1,0 +1,10 @@
+#tc-sheet{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#tc-sheet .tc-card{width:100%;max-width:380px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#tc-sheet h3{margin:0 0 4px;font-size:19px}#tc-sheet p{margin:0 0 14px;font-size:14px;color:var(--ink-soft);line-height:1.45}
+#tc-in{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2,transparent);color:var(--ink);font:inherit;font-size:24px;font-weight:700;letter-spacing:.22em;text-align:center;text-transform:uppercase}
+#tc-msg{min-height:18px;margin:8px 0 0;font-size:13.5px;color:#E0473E;text-align:center}
+#tc-sheet .tc-row{display:flex;gap:8px;margin-top:14px}#tc-sheet .tc-row button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#tc-sheet .tc-row .pri{background:var(--teal);border-color:var(--teal);color:#fff}#tc-sheet button:disabled{opacity:.6}
+#tc-demo{display:block;margin:12px auto 0;background:none;border:0;color:var(--ink-soft);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.tc-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.tc-line b{font-size:22px;letter-spacing:.16em;font-family:ui-monospace,monospace}
+.tc-line button{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}

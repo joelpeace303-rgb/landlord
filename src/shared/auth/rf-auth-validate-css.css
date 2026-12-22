@@ -1,0 +1,4 @@
+@keyframes rfFieldShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}36%{transform:translateX(6px)}54%{transform:translateX(-4px)}72%{transform:translateX(3px)}}
+#auth .field.shake .fi,#auth .field.shake .field-err{animation:rfFieldShake .42s cubic-bezier(.36,.07,.19,.97)}
+#auth .field.shake .field-err{animation-delay:.05s}
+@media (prefers-reduced-motion:reduce){#auth .field.shake .fi,#auth .field.shake .field-err{animation:none}}

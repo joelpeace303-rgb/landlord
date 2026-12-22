@@ -1,0 +1,13 @@
+/* count-up numbers inside the gauges keep the full gauge number size */
+.rk-g-num b .count-up,.rk-hero .rk-g-num b .count-up,.ov-gc .rk-g-num b .count-up{font-size:inherit!important;font-weight:inherit!important;color:inherit!important;letter-spacing:inherit}
+@media (max-width:560px){
+  .ov-gcards{gap:10px}
+  .panel.ov-gc{padding:18px 10px 16px}
+  .ov-gc .rk-gauge{width:132px}
+  .ov-gc .rk-g-num{bottom:-2px}
+  .ov-gc .rk-g-num b{font-size:22px;letter-spacing:-.04em}
+  .ov-gc .rk-g-num span{font-size:11px;margin-top:2px;display:block}
+  .ov-gc-t{font-size:15px}
+  .ov-gc-v{font-size:19px}
+  .ov-gc-s{font-size:12.5px;line-height:1.35}
+}

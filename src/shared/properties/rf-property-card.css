@@ -1,0 +1,27 @@
+/* Properties page cards: new layout on the coloured textured card */
+.plot-grid:has(.pp){grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.plot-card.pc2.pp{padding:18px 18px 16px;cursor:default}
+.plot-card.pc2.pp:hover{transform:translateY(-3px)}
+.pp .pp-top{display:flex;align-items:flex-start;gap:12px}
+.pp .plot-ic{width:46px;height:46px;border-radius:14px}
+.pp .plot-ic svg{width:22px;height:22px}
+.pp .pc-id{flex:1;min-width:0}
+.pp .plot-name{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+.pp .plot-loc,.pp .plot-loc.add{margin-top:4px;flex-wrap:nowrap}
+.pp .plot-loc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp .pp-occ{flex:none;padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.2);color:#fff;font-variant-numeric:tabular-nums}
+.pp .pp-occ.full{background:rgba(255,255,255,.24)}
+.pp .pp-bar{height:7px;border-radius:99px;margin:16px 0 14px;background:rgba(255,255,255,.22);overflow:hidden}
+.pp .pp-bar i{display:block;height:100%;border-radius:99px;background:#fff}
+.pp .pp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pp .pp-stats>div{padding:10px 6px 9px;border-radius:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);text-align:center}
+.pp .pp-stats b{display:block;font-size:21px;font-weight:700;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.pp .pp-stats span{display:block;margin-top:1px;font-size:12px;font-weight:600;color:rgba(255,255,255,.78)}
+.pp .pp-stats .vac{background:rgba(255,255,255,.27);border-color:rgba(255,255,255,.3)}
+.pp .pp-stats .vac b{color:#FFE7B0}
+.pp .pp-acts{display:flex;gap:8px;margin-top:14px}
+.pp .pp-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;height:42px;margin:0!important;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:14px;font-weight:650;text-decoration:none!important;white-space:nowrap;transition:background .15s var(--ease),transform .15s var(--ease)}
+.pp .pp-btn:hover{background:rgba(255,255,255,.14)}
+.pp .pp-btn.pri{background:#fff;border-color:#fff;color:color-mix(in srgb,var(--pc) 62%,#000)}
+.pp .pp-btn.pri:hover{background:rgba(255,255,255,.9)}
+.pp .pp-btn:active{transform:scale(.98)}

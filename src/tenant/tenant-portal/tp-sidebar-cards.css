@@ -1,0 +1,15 @@
+/* tenant home cards use the sidebar's navy material */
+.tp-cols:not(.pay) .tp-c1>.panel,.tp-cols:not(.pay) .tp-c2>.panel,.tp-cols:not(.pay) .tp-tiles>*{
+  --ink:#EAF0FA;--ink-soft:rgba(234,240,250,.66);--line:rgba(255,255,255,.1);--panel:rgba(255,255,255,.06);--panel-2:rgba(255,255,255,.08);--teal-ink:#7FD1BE;
+  color:#EAF0FA;border:1px solid rgba(255,255,255,.08)!important;border-radius:24px;
+  background-color:transparent!important;
+  background-image:radial-gradient(120% 55% at 15% 0%,rgba(96,128,200,.2),rgba(0,0,0,0) 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 2px,rgba(0,0,0,0) 2px 4px),linear-gradient(#14213B 0%,#0D1730 100%)!important;
+  box-shadow:0 26px 50px -26px rgba(4,9,24,.7),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.tp-cols:not(.pay) .tp-tiles>*{border-radius:20px}
+.tp-cols:not(.pay) .tp-c2>.panel b,.tp-cols:not(.pay) .tp-c1>.panel b{color:#fff}
+.tp-cols:not(.pay) .tp-c2>.panel a,.tp-cols:not(.pay) .tp-c2>.panel .tp-link{color:#7FD1BE}
+.tp-cols:not(.pay) .tp-c2>.panel button:not(.tp-rp-btn){border-color:rgba(255,255,255,.14)}
+.tp-cols:not(.pay) .tp-tiles>* *{color:inherit}
+.tp-rp-btn:hover{background:rgba(255,255,255,.05)}
+.tp-cols:not(.pay) .tp-tiles span,.tp-cols:not(.pay) .tp-c2 .tp-ci{background:rgba(127,209,190,.16)!important;color:#7FD1BE!important}
+.tp-cols:not(.pay) .tp-tiles>*{transition:transform .15s,background-color .2s}

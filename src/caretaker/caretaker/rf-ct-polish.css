@@ -1,0 +1,14 @@
+/* Caretaker polish: balanced 2x2 numbers in the top card, payment bar on phone tiles, tidy bottom cards */
+body.role-caretaker .rk-hero .rk-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.role-caretaker .rk-hero .rk-tile{min-height:112px}
+@media(max-width:560px){
+  .cu-uc .uc-bar{display:block;align-self:stretch;width:100%;height:5px;margin-top:10px;border-radius:99px;overflow:hidden;background:rgba(127,127,127,.28)}
+  .cu-uc .uc-bar i{display:block;height:100%;border-radius:99px;background:#34C759}
+  .cu-uc.ow .uc-bar i{background:#FF3B30}.cu-uc.lv .uc-bar i{background:#FF9F0A}
+  .cu-uc .cu-tdep{margin-bottom:2px}
+  .cu-link{flex-direction:column;align-items:stretch;gap:12px}
+  .cu-link button,.cu-link .sh-b{width:100%}
+}
+.cu-link{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cu-link button,.cu-link .sh-b{flex:none;white-space:nowrap}
+.cu-link>div{min-width:0}

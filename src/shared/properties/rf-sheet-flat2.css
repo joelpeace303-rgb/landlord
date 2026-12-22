@@ -1,0 +1,7 @@
+.lh-tr,.lh-tr.s-partial,.lh-tr.s-overdue{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+.lh-tr{background-color:#2E6B62}.lh-tr.s-partial{background-color:#9A6B34}.lh-tr.s-overdue{background-color:#A6392F}
+.lh-av{width:48px;height:48px}.lh-av b{font-size:13px}
+.lh-tm{min-width:0}
+.lh-tr{column-gap:11px}
+.lh-ti small{gap:5px}
+@media (max-width:430px){.lh-go{display:none}.lh-tr{grid-template-columns:auto 1fr auto}}

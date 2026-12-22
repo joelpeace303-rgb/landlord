@@ -1,0 +1,23 @@
+    <!-- ========================================================= -->
+    <!-- REUSABLE MODAL OVERLAY (Bottom sheet on mobile)            -->
+    <!-- ========================================================= -->
+    <div id="modal-overlay" onclick="handleOverlayClick(event)" class="hidden fixed inset-0 bg-espresso/35 backdrop-blur-[4px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-[500px] bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl max-h-[92dvh] overflow-y-auto custom-scroll modal-sheet-anim pb-safe-modal sm:pb-0">
+            <!-- Mobile drag-handle indicator -->
+            <div class="sm:hidden pt-3 pb-1 flex justify-center">
+                <div class="w-10 h-1 rounded-full bg-black/15"></div>
+            </div>
+            <div id="modal-card" class="p-7 sm:p-8">
+                <!-- Injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-espresso text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
+        </svg>
+        <span id="toast-message">Action completed</span>
+    </div>
+

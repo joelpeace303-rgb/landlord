@@ -1,0 +1,31 @@
+.ll-actions{display:flex;gap:10px;flex-wrap:wrap}
+.rfa-add{border:none;cursor:pointer;font:inherit;font-weight:650;padding:11px 18px;border-radius:99px;background:linear-gradient(135deg,#2E6B62,#3C8577);color:#fff;box-shadow:0 8px 20px -10px rgba(46,107,98,.8);transition:transform .15s,opacity .15s}
+.rfa-add:hover{transform:translateY(-1px)}.rfa-add:active{transform:scale(.98)}
+.rfa-add.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#rfAdd{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;animation:rfaIn .2s ease}
+@keyframes rfaIn{from{opacity:0}to{opacity:1}}
+.rfa-card{width:min(560px,100%);max-height:92vh;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);animation:rfaUp .25s cubic-bezier(.22,1,.36,1)}
+@keyframes rfaUp{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.rfa-head{display:flex;justify-content:space-between;gap:14px;padding:22px 24px 8px}
+.rfa-head h3{margin:0;font-size:22px;letter-spacing:0}.rfa-head p{margin:5px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.4}
+.rfa-x{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none}
+.rfa-body{padding:12px 24px;overflow:auto}
+.rfa-body .field{margin-bottom:14px}
+.rfa-opt{font-weight:400;color:var(--ink-faint);font-size:12px;margin-left:4px}
+.rfa-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rfa-plot{display:grid;grid-template-columns:1fr 92px 34px;gap:8px;margin-bottom:8px}
+.rfa-rm{border:1px solid var(--line);background:var(--panel-2);color:var(--ink-soft);border-radius:10px;cursor:pointer}
+.rfa-link{border:none;background:none;color:var(--teal-ink,var(--teal));font:inherit;font-weight:650;cursor:pointer;padding:4px 0}
+.rfa-sec{margin:6px 0 2px;font-weight:700;font-size:15px}.rfa-hint{margin:0 0 12px;color:var(--ink-soft);font-size:13px;line-height:1.4}
+.rfa-err{min-height:20px;padding:0 24px;color:var(--red-ink,#FF7A6B);font-size:14px;font-weight:600}
+.rfa-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 22px}
+.rfa-cancel,.rfa-save{font:inherit;font-weight:650;padding:11px 20px;border-radius:99px;cursor:pointer}
+.rfa-cancel{border:1px solid var(--line);background:var(--panel-2);color:var(--ink)}
+.rfa-save{border:none;background:linear-gradient(135deg,#2E6B62,#3C8577);color:#fff}
+.rfa-team{margin-top:22px}
+.rfa-person{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.rfa-pi{flex:1;min-width:0}.rfa-pi b{display:block}.rfa-pi small{color:var(--ink-soft);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfa-role{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line)}
+.rfa-role.finance{color:var(--amber-ink,#F0B45A)}.rfa-role.landlord{color:var(--teal-ink,#5CC4B2)}
+.rfa-del{border:1px solid var(--line);background:none;color:var(--red-ink,#FF7A6B);font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer}
+@media(max-width:700px){#rfAdd{align-items:flex-end;padding:0}.rfa-card{border-radius:22px 22px 0 0;max-height:94vh}.rfa-two{grid-template-columns:1fr}.rfa-head,.rfa-body,.rfa-foot,.rfa-err{padding-left:18px;padding-right:18px}.ll-actions{width:100%}.ll-actions .rfa-add{flex:1}.rfa-person{flex-wrap:wrap}}

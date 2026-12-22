@@ -1,0 +1,5 @@
+/* warmer, more human type: a friendly humanist sans, looser tracking, slightly lighter headings */
+body{font-optical-sizing:auto;font-synthesis:none}
+h1,h2,h3,h4,.panel-head,.brand,.who{letter-spacing:0!important}
+h1{font-weight:760}
+.badge,.filter-chip,button{letter-spacing:.005em}

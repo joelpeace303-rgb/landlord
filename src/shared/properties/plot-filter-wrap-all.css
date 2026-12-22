@@ -1,0 +1,6 @@
+/* phones: every plot filter row wraps so no chip is cut off at the edge */
+@media (max-width:700px){
+  .plot-filter{flex-wrap:wrap!important;overflow:visible!important;gap:8px;padding:12px 14px;scroll-snap-type:none}
+  .plot-filter .filter-chip{flex:0 1 auto;max-width:100%;min-height:38px;padding:0 14px;white-space:nowrap}
+  .plot-filter .filter-chip:last-child{margin-right:0}
+}

@@ -1,0 +1,9 @@
+/* Collections tenants table: same soft textured surface as "Where your rent goes" */
+.page-fade:has(#collHero) .panel:has(>.table-wrap),
+.page-fade:has(#collHero) .panel:has(>.responsive-table){
+  background-color:color-mix(in srgb,var(--panel) 89%,#000)!important;
+  background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px)!important;
+  box-shadow:0 18px 40px -26px rgba(4,9,24,.28)!important}
+.page-fade:has(#collHero) .panel:has(>.table-wrap)>.panel-head{background:none!important;border-bottom-color:color-mix(in srgb,var(--ink) 9%,transparent)!important}
+.page-fade:has(#collHero) .panel:has(>.table-wrap) th{background:none!important}
+.page-fade:has(#collHero) .panel:has(>.table-wrap) tbody tr{background:transparent}

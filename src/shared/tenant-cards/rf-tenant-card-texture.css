@@ -1,0 +1,4 @@
+/* phones: tenant cards on the Collections page are plain (no status colours); the status shows in the badge and the progress bar */
+@media (max-width:700px){
+  #tenantsPanel .responsive-table tbody tr{background-color:color-mix(in srgb,var(--ink) 4%,transparent)!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;box-shadow:none!important}
+}

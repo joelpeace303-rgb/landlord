@@ -1,0 +1,3 @@
+.plot-filter .filter-chip{transition:color .35s ease,background-color .35s ease,border-color .35s ease,transform .18s ease!important}
+.plot-filter>.fn-ind{transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),height .3s ease,opacity .2s!important}
+@media(prefers-reduced-motion:reduce){.plot-filter .filter-chip,.plot-filter>.fn-ind{transition:none!important}}

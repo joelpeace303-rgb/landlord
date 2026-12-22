@@ -1,0 +1,8 @@
+html.rf-norent .cu-uc .uc-rent,html.rf-norent .cu-uc .uc-bar,html.rf-norent .cu-uc .uc-pc,html.rf-norent .cu-uc .uc-kv{display:none!important}
+html.rf-norent #main .cu-plot .cu-tile.cu-uc{min-height:0!important;padding:14px 16px!important;gap:10px}
+html.rf-norent .ctn-big,html.rf-norent .ctn-of,html.rf-norent .ctn-track,html.rf-norent .ctn-pct{display:none!important}
+html.rf-norent .ctn-card{padding-bottom:16px}
+html.rf-norent .ctn-top{margin-bottom:14px}
+html.rf-norent .ctn-stats>*:nth-child(2){display:none}
+html.rf-norent .cu-uc .uc-foot{margin-top:8px!important;padding-top:10px!important}
+html.rf-norent .cu-uc .uc-id{margin-top:10px!important}

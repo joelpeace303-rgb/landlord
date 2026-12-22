@@ -1,0 +1,20 @@
+/* phones: each tenant becomes a compact card (name + status on top, details below, payment progress at the bottom) */
+@media (max-width:700px){
+  #tenantsPanel .responsive-table tbody tr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:10px;row-gap:12px;padding:16px 16px 14px;margin:0 0 12px;border-radius:18px;cursor:pointer;position:relative;transition:transform .15s var(--ease),border-color .2s}
+  #tenantsPanel .responsive-table tbody tr:active{transform:scale(.985)}
+  #tenantsPanel .responsive-table tbody td{display:block;padding:0;border:none!important;text-align:left;min-width:0}
+  #tenantsPanel .responsive-table tbody td::before{display:block;margin-bottom:3px;font-size:12px}
+  #tenantsPanel .responsive-table tbody td[data-label="Tenant"]{grid-column:1/9;grid-row:1;order:-2;font-size:20px;font-weight:680;letter-spacing:-.01em;align-self:center}
+  #tenantsPanel .responsive-table tbody td[data-label="Status"]{grid-column:9/13;grid-row:1;order:-2;justify-self:end;align-self:center}
+  #tenantsPanel .responsive-table tbody td[data-label="Tenant"]::before,#tenantsPanel .responsive-table tbody td[data-label="Status"]::before{display:none!important}
+  #tenantsPanel .responsive-table tbody td[data-label="House"]{grid-column:span 3;order:-1;font-weight:620}
+  #tenantsPanel .responsive-table tbody td[data-label="Plot"]{grid-column:span 5}
+  #tenantsPanel .responsive-table tbody td[data-label="Account no."]{grid-column:span 4}
+  #tenantsPanel .responsive-table tbody td[data-label="Rent"],#tenantsPanel .responsive-table tbody td[data-label="Paid"],#tenantsPanel .responsive-table tbody td[data-label="Balance"]{grid-column:span 4;order:1;font-weight:650;font-size:15.5px;font-variant-numeric:tabular-nums;padding-top:12px;border-top:1px solid var(--line)!important}
+  #tenantsPanel .responsive-table tbody td[data-label="Due date"]{grid-column:1/-1;order:2;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:600}
+  #tenantsPanel .responsive-table tbody td[data-label="Due date"]::before{margin:0}
+  #tenantsPanel .responsive-table tbody td.owing{color:var(--red-ink)}
+  #tenantsPanel .responsive-table tbody tr::after{content:"";order:3;grid-column:1/-1;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--bar,var(--teal)) calc(var(--pct)*1%),var(--panel-2) 0);box-shadow:inset 0 0 0 1px var(--line)}
+  #tenantsPanel tbody tr[data-st="partial"]{--bar:var(--amber)}
+  #tenantsPanel tbody tr[data-st="overdue"]{--bar:var(--red)}
+}

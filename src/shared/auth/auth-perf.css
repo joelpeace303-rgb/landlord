@@ -1,0 +1,12 @@
+/* Desktop: #auth is a fixed-height scroller. The left panel is sticky, so the form growing
+   (Register adds two fields) no longer resizes, re-lays-out or repaints it or the page gradients. */
+@media (min-width:901px){
+  #auth{height:100dvh;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .auth-showcase{position:sticky;top:0;height:100dvh;align-self:start;contain:layout paint style;transform:translateZ(0)}
+}
+/* background motion rests while the form is changing, so the animation has the whole frame budget */
+#auth.auth-busy .auth-blob{animation-play-state:paused}
+.auth-card{contain:style}
+.field-collapse-inner{contain:paint}
+#roleField.settled .field-collapse-inner{contain:none}
+.mode-indicator{will-change:transform}

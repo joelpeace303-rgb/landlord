@@ -1,0 +1,8 @@
+@keyframes rfAppIn{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes rfSideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes rfAuthIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes rfRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.active{animation:rfAppIn .55s cubic-bezier(.22,1,.36,1) backwards}
+@media (min-width:901px){#app.active .sidebar{animation:rfSideIn .6s cubic-bezier(.22,1,.36,1) .05s backwards}}
+#auth{animation:rfAuthIn .45s ease backwards}
+@media (prefers-reduced-motion:reduce){#app.active,#app.active .sidebar,#auth{animation:none!important}}

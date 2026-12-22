@@ -1,0 +1,14 @@
+@media(min-width:901px){
+  #main .ov-gcards,#main .ov-gcards.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-bottom:16px!important}
+  #main .ov-gcards>*{min-height:132px}
+  #main .ovp{margin:0 0 22px;gap:16px}
+  #main .ovp-sum{gap:16px}
+  #main .ov-hero{margin-bottom:16px}
+}
+#main .ovp-c{padding:16px 18px 15px;gap:8px}
+#main .ovp-c .ovp-v{font-size:26px}
+#main .ovp-c .ovp-bar{height:6px;margin-top:2px}
+#main .ovp-c .ovp-row{margin-top:2px}
+/* the two cards read as a pair under the status row */
+#main .ovp-sum{align-items:stretch}
+#main .ovp-sum>.ovp-c{justify-content:space-between}

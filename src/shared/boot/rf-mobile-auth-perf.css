@@ -1,0 +1,5 @@
+.ov-tip{pointer-events:none}
+@media (max-width:900px){
+  #auth .auth-blob{animation:none!important;will-change:auto}
+}
+#auth.auth-busy .auth-blob{animation-play-state:paused}

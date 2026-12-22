@@ -1,0 +1,57 @@
+/* Overview hero: sidebar-style fine diagonal lines only, no lighting. Keeps status colour. */
+.panel.rk-hero{
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)!important;
+  border:none!important;
+  box-shadow:0 18px 40px -24px rgba(4,9,24,.4)!important;
+}
+.panel.rk-hero::before,.panel.rk-hero::after{display:none!important}
+.panel.rk-hero .rk-tile{background:rgba(0,0,0,.10)!important;border-color:rgba(255,255,255,.06)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.panel.rk-hero .rk-badge{background:rgba(0,0,0,.14)!important}
+.panel.rk-hero .rk-bar{background:rgba(0,0,0,.14)!important}
+.panel.rk-hero .rk-legend>span{background:rgba(0,0,0,.12)!important}
+.panel.rk-hero .rk-g-track{stroke:rgba(255,255,255,.14)}
+.panel.rk-hero .rk-dist{border-top-color:rgba(255,255,255,.10)}
+/* Paid / Partial / Overdue summary cards: same texture as the hero (fine diagonal lines, no lighting) */
+.panel.ov-gc{
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)!important;
+  border:none!important;
+  box-shadow:0 18px 40px -24px rgba(4,9,24,.4)!important;
+}
+.panel.ov-gc::before,.panel.ov-gc::after{display:none!important}
+.panel.ov-gc .ov-gc-ring .t{stroke:rgba(255,255,255,.16)}
+/* Plot cards: same texture as the hero and summary cards, each in its plot colour */
+.plot-card.pc2{
+  background-color:color-mix(in srgb,var(--pc) 84%,#000)!important;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)!important;
+  border:none!important;color:#fff;
+  box-shadow:0 18px 40px -24px rgba(4,9,24,.4)!important;
+}
+.plot-card.pc2::before{display:none!important}
+.plot-card.pc2:hover{box-shadow:0 22px 44px -22px rgba(4,9,24,.5)!important}
+.plot-card.pc2.on{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--pc)!important}
+.pc2 .plot-ic{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.pc2 .plot-name,.pc2 .plot-amt,.pc2 .pc-foot b{color:#fff}
+.pc2 .plot-sub,.pc2 .plot-amt span{color:rgba(255,255,255,.76)}
+.pc2 .plot-loc,.pc2 .plot-loc.add{color:rgba(255,255,255,.86)}
+.pc2 .plot-loc.edit:hover,.pc2 .plot-loc.add:hover{background:rgba(255,255,255,.14)}
+.pc2 .pc-pct,.pc2 .pc-pct.ok,.pc2 .pc-pct.warn,.pc2 .pc-pct.low{background:rgba(0,0,0,.18);color:#fff}
+.pc2 .pc-seg .p{background:#fff}.pc2 .pc-seg .a{background:#FFD98A}.pc2 .pc-seg .r{background:#FF9C92}.pc2 .pc-seg .v{background:rgba(255,255,255,.22)}
+.pc2 .ov-mix{color:rgba(255,255,255,.84)}
+.pc2 .ov-mix .d.paid{background:#fff}.pc2 .ov-mix .d.partial{background:#FFD98A}.pc2 .ov-mix .d.overdue{background:#FF9C92}
+.pc2 .ov-mix .d:not(.paid):not(.partial):not(.overdue){background:rgba(255,255,255,.4)!important}
+.pc2 .pc-foot{border-top-color:rgba(255,255,255,.22);color:rgba(255,255,255,.68)}
+.pc2 .pc-foot b.owing{color:#FFD3CE}
+/* Tenants panel: softer, dimmer surface (less glare) with the fine diagonal-line texture. */
+#tenantsPanel{
+  background-color:color-mix(in srgb,var(--panel) 89%,#000)!important;
+  background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px)!important;
+  box-shadow:0 18px 40px -26px rgba(4,9,24,.28)!important;
+}
+#tenantsPanel .panel-head{background:none!important}
+#tenantsPanel .plot-filter,#tenantsPanel .panel-head{border-bottom-color:color-mix(in srgb,var(--ink) 9%,transparent)!important}
+#tenantsPanel .filter-chip:not(.active){background:color-mix(in srgb,var(--ink) 4%,transparent)!important;box-shadow:none}
+#tenantsPanel .filter-chip em{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#tenantsPanel thead th{background:color-mix(in srgb,#000 6%,transparent)!important}
+#tenantsPanel tbody td{border-bottom-color:color-mix(in srgb,var(--ink) 9%,transparent)}
+#tenantsPanel tbody tr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#tenantsPanel .hs-chip,#tenantsPanel .acct-code,#tenantsPanel .plot-pill{background:color-mix(in srgb,var(--ink) 7%,transparent)!important}

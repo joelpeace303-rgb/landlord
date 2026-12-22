@@ -1,0 +1,18 @@
+.fn-seg{position:relative;isolation:isolate}
+.fn-seg button{position:relative;z-index:1;transition:color .35s ease!important;-webkit-tap-highlight-color:transparent}
+.fn-seg button.on{background:none!important;box-shadow:none!important;color:#fff}
+.fn-seg button:not(.on):hover{color:var(--ink)}
+.fn-seg button:active{transform:scale(.97)}
+.fn-seg button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.plot-filter{position:relative;isolation:isolate}
+.plot-filter .filter-chip{position:relative;z-index:1}
+.plot-filter .filter-chip.active,.plot-filter .filter-chip.active:hover{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.plot-filter .filter-chip:active{transform:scale(.97)}
+.plot-filter>.fn-ind{background:var(--teal);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--teal) 70%,transparent)}
+.cp-tabs{position:relative;isolation:isolate}
+.cp-tabs .cp-tab{position:relative;z-index:1}
+.cp-tabs .cp-tab.on,.cp-tabs .cp-tab.on:hover{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.cp-tabs .cp-tab:active{transform:scale(.97)}
+.cp-tabs>.fn-ind{top:0;background:#14213B;box-shadow:0 10px 22px -14px rgba(4,9,24,.7)}
+.fn-ind{position:absolute;left:0;top:0;z-index:0;border-radius:99px;pointer-events:none;background:linear-gradient(135deg,#1B5A51,#2E8472);box-shadow:0 8px 16px -10px rgba(27,90,81,.9);transition:transform .55s cubic-bezier(.34,1.25,.64,1),width .55s cubic-bezier(.34,1.25,.64,1),height .3s ease,opacity .2s}
+@media(prefers-reduced-motion:reduce){.fn-ind{transition:none!important}.fn-seg button{transition:none!important}}

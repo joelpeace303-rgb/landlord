@@ -1,0 +1,4 @@
+/* all payment cards share one teal material; status is shown by the capsule only */
+.tp-listp .tp-pr.s-Partpaid,.tp-listp .tp-pr.s-Unpaid{--a:#1B5A51;--b:#236B60;--c2:#2E8472;--glow:rgba(143,224,203,.22)}
+.tp-listp .tp-pr.s-Partpaid .tp-pa small,.tp-listp .tp-pr.s-Unpaid .tp-pa small{color:rgba(255,255,255,.8);font-weight:500}
+.tp-listp .tp-pr.s-Unpaid .tp-pa b{opacity:1}

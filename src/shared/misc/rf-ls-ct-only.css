@@ -1,0 +1,2 @@
+/* expenses are recorded by the caretaker, so the Finance page only shows them */
+[data-nx="e"],.f3-addx,[data-eform],[data-eadd]{display:none!important}

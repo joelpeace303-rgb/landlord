@@ -1,0 +1,20 @@
+/* Settings: textured profile card, clearer groups, spaced caretaker block */
+.pf.set-main .settings-hero-panel{position:relative;overflow:hidden;border:none!important;color:#fff;padding:26px 28px;box-shadow:0 16px 34px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)!important;
+ background:radial-gradient(460px 260px at 92% -25%,rgba(255,255,255,.22),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#1B5A51,#236B60 55%,#2E8472)!important}
+.pf.set-main .settings-hero-name{color:#fff!important;font-size:24px}
+.pf.set-main .settings-hero *{--ink:unset}
+.pf.set-main .settings-hero-avatar{background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
+.pf.set-main .settings-hero .ti-chip,.pf.set-main .settings-hero [class*=role],.pf.set-main .settings-hero-panel .settings-hero span{color:rgba(255,255,255,.9)!important}
+.pf.set-main .settings-hero [class*=role],.pf.set-main .settings-hero .settings-hero-role{background:rgba(0,0,0,.2)!important}
+.pf.set-main .settings-stat{background:rgba(0,0,0,.18)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff}
+.pf.set-main .settings-stat-value{color:#fff!important}.pf.set-main .settings-stat-label{color:rgba(255,255,255,.78)!important}
+.pf.set-main .set-edit{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+.pf.set-main .set-edit:hover{background:rgba(255,255,255,.26)!important}
+.set-sec .sg{border-radius:20px;overflow:hidden}
+.set-sec .sg-t{font-weight:750;letter-spacing:.09em}
+.set-sec .sg+.sg-t{margin-top:28px}
+.set-sec .jn-card{padding:18px 20px}
+.set-sec .sg-row{transition:background-color .15s}
+.set-sec .sg-ic{border-radius:13px}
+@media(min-width:900px){.set-cols{column-gap:26px}}
+@media(max-width:700px){.pf.set-main .settings-hero-panel{padding:20px 18px}}

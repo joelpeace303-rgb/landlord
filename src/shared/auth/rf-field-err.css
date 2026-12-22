@@ -1,0 +1,4 @@
+.field-err{display:none;color:var(--red-ink,#FF7A6B);font-size:13px;font-weight:620;line-height:1.35;margin:7px 2px 0}
+.field-err.show{display:block;animation:rfFe .2s ease}
+@keyframes rfFe{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+#auth .field.has-err .fi input{border-color:var(--red,#FF7A6B)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--red,#FF7A6B) 20%,transparent)!important}

@@ -1,0 +1,31 @@
+/* phones: tighter tenant popup so the key numbers fit on one screen (trend + history are below) */
+@media (max-width:700px){
+  #tenantModal .modal-head{padding:12px 14px 6px;column-gap:10px}
+  #tenantModal .modal-head .avatar.tm-av{width:42px;height:42px;font-size:15px}
+  #tenantModal .modal-head .info .name{font-size:18px}
+  #tenantModal .modal-head .info .meta{font-size:13px;margin-top:1px}
+  #tenantModal .tm-tags{margin-top:6px;gap:6px}
+  #tenantModal .tm-tags .tm-tag,#tenantModal .tm-tags .acct-code{padding:2px 10px;font-size:12.5px}
+  #tenantModal .pay-line{margin-top:6px;font-size:13px}
+  #tenantModal .mp-req{min-height:36px;margin:8px 0 0;font-size:14px;border-radius:12px}
+  #tenantModal .modal-body{padding:2px 14px 20px}
+  #tenantModal .tm-hero{padding:12px 14px 11px;margin-bottom:10px;border-radius:16px}
+  #tenantModal .tm-hero-l{font-size:12.5px}
+  #tenantModal .tm-hero-v{font-size:28px;line-height:1.1;margin-top:0}
+  #tenantModal .tm-hero-badge{font-size:12px;padding:3px 9px}
+  #tenantModal .tm-prog{margin:8px 0 7px}
+  #tenantModal .tm-hero-sub{font-size:13px}
+  #tenantModal .rf-tools{margin:0 0 10px;padding:10px 12px;border-radius:14px}
+  #tenantModal .rf-tl{gap:6px}
+  #tenantModal .rf-tl small{font-size:11.5px}
+  #tenantModal .rf-tl b{font-size:14.5px}
+  #tenantModal .rf-tools .rf-acts{margin-top:8px;gap:6px;flex-wrap:wrap}
+  #tenantModal .rf-tools .rf-acts>*{padding:6px 12px!important;font-size:13px!important;min-height:0!important;white-space:nowrap}
+  #tenantModal .tm-facts{gap:8px;margin-bottom:2px}
+  #tenantModal .tm-tile{min-height:0;padding:9px 12px;border-radius:13px}
+  #tenantModal .tm-tile .l{font-size:11.5px;margin-bottom:3px}
+  #tenantModal .tm-tile .v{font-size:16px}
+  #tenantModal .tm-tile .s{font-size:11.5px;margin-top:1px}
+  #tenantModal .tm-tile select{padding:4px 8px;font-size:13.5px}
+  #tenantModal .modal-subhead-row{margin-top:10px}
+}

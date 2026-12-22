@@ -1,0 +1,8 @@
+.sidebar .ct-theme{display:none;margin-top:auto;margin-bottom:12px;user-select:none}
+body.role-caretaker .sidebar .ct-theme{display:flex}
+body.role-caretaker .sidebar .ct-theme + .sidebar-foot{margin-top:0}
+.sidebar .ct-theme .nav-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sidebar .ct-theme .ct-sw{margin-left:auto;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:background .25s ease}
+.sidebar .ct-theme .ct-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+html[data-theme="dark"] .sidebar .ct-theme .ct-sw{background:var(--sb-accent,#6C9CFF)}
+html[data-theme="dark"] .sidebar .ct-theme .ct-sw::after{transform:translateX(16px)}

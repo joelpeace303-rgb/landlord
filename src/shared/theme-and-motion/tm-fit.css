@@ -1,0 +1,19 @@
+/* Tenant popup: compact enough that the balance, facts and payment trend fit in one view on phones and short windows */
+@media (max-width:560px),(max-height:860px){
+  #tenantModal .modal-head{padding:12px 16px 8px!important;gap:10px}
+  #tenantModal .modal-head .tm-av,#tenantModal .modal-head .avatar{width:44px!important;height:44px!important;font-size:15px!important}
+  #tenantModal .modal-head .info .name{font-size:17px}
+  .tm-tags{margin-top:5px;gap:5px}.tm-tag{font-size:12.5px;padding:2px 8px}
+  #tenantModal .modal-body{padding:0 16px 18px}
+  #tenantModal .modal-body>button:first-child,#tenantModal .modal-body .tm-req{min-height:38px!important;padding:6px 12px!important;margin-bottom:10px!important}
+  .tm-hero{padding:12px 14px 11px;margin-bottom:10px;border-radius:16px}
+  .tm-hero-v{font-size:27px;margin-top:0}.tm-hero-l{font-size:12.5px}
+  .tm-prog{margin:9px 0 7px;height:6px}.tm-hero-sub{font-size:13px}
+  .tm-facts{gap:8px}
+  .tm-tile{padding:8px 11px;border-radius:12px}.tm-tile .l{font-size:12px;margin-bottom:3px}.tm-tile .v{font-size:15px}.tm-tile .s{font-size:12px;margin-top:1px}
+  .tm-tile select{padding:4px 6px;font-size:13.5px}
+  #tenantModal .modal-subhead{padding:12px 0 0;font-size:15.5px}
+  #tenantModal .perf-stats{gap:6px;margin:10px 0 8px}
+  #tenantModal .perf-stat{padding:7px 4px;border-radius:11px}#tenantModal .perf-stat .n{font-size:15.5px}#tenantModal .perf-stat .l{font-size:11px;line-height:1.2}
+  .tm-chart{height:92px}
+}

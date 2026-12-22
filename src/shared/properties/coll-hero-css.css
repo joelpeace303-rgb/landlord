@@ -1,0 +1,12 @@
+.coll-hero{background:linear-gradient(130deg,#0B2A8A 0%,#2B7BFF 55%,#1A4FCF 100%)}
+.coll-hero .split-bar{gap:3px;height:14px;background:rgba(255,255,255,.14)}
+.coll-hero .split-seg{min-width:0;border-radius:99px;box-shadow:0 0 0 1px rgba(255,255,255,.4);cursor:pointer;transition:width .8s var(--ease-soft),opacity .2s,transform .2s,filter .2s}
+.coll-hero .split-seg:hover{filter:brightness(1.12);transform:scaleY(1.35)}
+.coll-hero .ch-pill{border:none;font:inherit;font-size:13.5px;color:#fff;cursor:pointer;transition:background-color .15s,transform .15s,opacity .2s,box-shadow .15s}
+.coll-hero .ch-pill:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+.coll-hero .ch-pill .dot{width:10px;height:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.coll-hero .ch-pill .amt{font-weight:640;margin-left:3px}
+.coll-hero:not([data-f="all"]) .ch-seg,.coll-hero:not([data-f="all"]) .ch-pill{opacity:.4}
+.coll-hero[data-f="paid"] [data-f="paid"],.coll-hero[data-f="partial"] [data-f="partial"],.coll-hero[data-f="overdue"] [data-f="overdue"]{opacity:1}
+.coll-hero:not([data-f="all"]) .ch-pill[data-f]{box-shadow:none}
+.coll-hero[data-f="paid"] .ch-pill[data-f="paid"],.coll-hero[data-f="partial"] .ch-pill[data-f="partial"],.coll-hero[data-f="overdue"] .ch-pill[data-f="overdue"]{box-shadow:0 0 0 2px #fff;background:rgba(255,255,255,.26)}

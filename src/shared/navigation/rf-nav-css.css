@@ -1,0 +1,12 @@
+#navItems{display:flex;flex-direction:column;gap:4px}
+.nav-item{position:relative;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;font-size:15.5px;font-weight:560;color:var(--ink-soft);cursor:pointer;transition:background-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
+.nav-item .nav-ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--panel-2);color:var(--ink-soft);transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.nav-item .nav-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item:hover{background:transparent;color:var(--ink);transform:translateX(3px)}
+.nav-item:hover .nav-ic{background:var(--teal-dim);color:var(--teal-ink)}
+.nav-item:active{transform:scale(.98)}
+.nav-item.active{background:linear-gradient(90deg,var(--teal-dim),transparent 120%);color:var(--teal-ink);font-weight:650;transform:none}
+.nav-item.active::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--teal);animation:navBar .35s var(--ease-soft)}
+.nav-item.active .nav-ic{background:linear-gradient(135deg,#3C8577,var(--teal));color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--teal) 80%,transparent)}
+@keyframes navBar{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:900px){.nav-item{padding:9px 12px 9px 9px;font-size:16px}.nav-item.active::before{left:-14px}}

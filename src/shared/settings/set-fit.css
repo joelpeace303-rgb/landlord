@@ -1,0 +1,18 @@
+/* Settings: use the full width so every group fits on one screen */
+.pf.set-main{max-width:1240px}
+.pf.set-main .s-title{margin-bottom:14px}
+.pf.set-main .settings-hero-panel{padding:18px 24px;margin-bottom:16px}
+.pf.set-main .settings-hero-avatar{width:54px;height:54px;border-radius:17px;font-size:20px}
+.pf.set-main .settings-stat{padding:9px 8px}
+@media(min-width:1180px){.set-cols{column-count:3!important;column-gap:20px}}
+.set-sec{margin-bottom:16px}
+.set-sec .sg-t{margin:0 6px 7px}
+.set-sec .sg-row{min-height:0!important;padding-top:10px;padding-bottom:10px}
+.set-sec .sg-row .sg-tx small{font-size:12.5px}
+.set-sec .jn-card{padding:14px 16px}
+.set-sec .jn-card p{font-size:13px;margin:0 0 10px}
+.set-sec .sg-row{gap:10px!important;padding-left:12px!important;padding-right:10px!important}
+.set-sec .sg-ic{width:34px!important;height:34px!important;flex:none}
+.set-sec .sg-row b{font-size:15px;white-space:nowrap}
+.set-sec .sg-val:not(.on):not(.warn),.set-sec .sg-val{padding:3px 9px!important;font-size:12px!important;white-space:nowrap}
+.set-sec .sg-row .sg-tx small{font-size:12px;line-height:1.3}

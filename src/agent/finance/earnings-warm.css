@@ -1,0 +1,4 @@
+/* Earnings uses the same warm red-to-amber material as Expenses (placed after the blue ov-redesign block so it wins) */
+.agent-hero{--warm:linear-gradient(130deg,#7A2E24 0%,#B5834A 55%,#8A5F2E 100%);background:linear-gradient(130deg,#7A2E24 0%,#B5834A 55%,#8A5F2E 100%)}
+.agent-hero::before{background:radial-gradient(380px 240px at 15% -10%,rgba(255,255,255,.25),transparent 60%),radial-gradient(420px 260px at 100% 120%,rgba(255,226,190,.18),transparent 62%)}
+.agent-hero .earn-split .split-seg{box-shadow:0 0 0 1px rgba(255,255,255,.4)}

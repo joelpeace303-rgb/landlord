@@ -1,0 +1,220 @@
+
+                <div id="payment-history-eyebrow" class="phx-eye"></div>
+                <div class="phx-card">
+                    <div class="phx-top">
+                        <div class="phx-t"><b>Payment History</b><span id="payment-history-count" class="phx-n">0</span></div>
+                        <div class="phx-f">
+                            <input id="payment-history-date-filter" type="date" onchange="renderPaymentHistory()" aria-label="Filter payment history by date" class="phx-date">
+                            <button type="button" id="payment-history-clear-date" onclick="clearPaymentHistoryDateFilter()" class="phx-clr hidden">Clear</button>
+                        </div>
+                    </div>
+                    <div class="phx-wrap">
+                        <table class="phx-tbl">
+                            <thead><tr><th>Period</th><th>Plot</th><th>Unit</th><th>Account</th><th>Due date</th><th>Rent</th><th>Paid</th><th class="phx-st">Status</th></tr></thead>
+                            <tbody id="payment-history-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== TAB: SUPPORT ===================== -->
+            <div id="tab-support" class="portal-tab hidden animate-fade-up space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+                    <!-- Request Form -->
+                    <div class="lg:col-span-7 bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04]">
+                        <h2 class="text-base sm:text-lg font-bold text-ink mb-1">Submit Maintenance Request</h2>
+                        <p class="text-xs sm:text-sm text-ink-muted mb-5">Your request goes directly to the caretaker.</p>
+                        <form id="support-ticket-form" onsubmit="handleSupportFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-ink-muted mb-1.5">Category</label>
+                                    <select id="support-category" class="w-full px-4 py-3.5 rounded-xl bg-surface text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                                        <option value="Plumbing">Plumbing / Water</option>
+                                        <option value="Electrical">Electrical / Lights</option>
+                                        <option value="Security / Locks">Security / Locks</option>
+                                        <option value="General">General Repair</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-ink-muted mb-1.5">Urgency</label>
+                                    <select id="support-priority" class="w-full px-4 py-3.5 rounded-xl bg-surface text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                                        <option value="Normal">Normal</option>
+                                        <option value="High">High</option>
+                                        <option value="Emergency">Emergency</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-ink-muted mb-1.5">Description</label>
+                                <textarea id="support-description" required rows="4" placeholder="Briefly describe the issue..." class="w-full px-4 py-3.5 rounded-xl bg-surface text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-espresso/15"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-espresso hover:bg-espresso-hover text-white text-sm font-semibold transition-all active:scale-[0.985]">
+                                Submit Ticket
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Caretaker Contact Card & Live Tickets -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04]">
+                            <h2 class="text-base sm:text-lg font-bold text-ink mb-4">Property Caretaker</h2>
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-surface flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6 text-ink-muted" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-base font-bold text-ink">__RS_CT__</div>
+                                    <div class="text-xs sm:text-sm text-ink-muted">__RS_CTP__</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="rsCall('call')" class="py-3 rounded-xl bg-espresso text-white text-xs font-semibold hover:bg-espresso-hover transition-all">Call Now</button>
+                                <button onclick="rsCall('sms')" class="py-3 rounded-xl bg-surface text-ink text-xs font-semibold hover:bg-[#EAE7E0] transition-all">Send SMS</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04]">
+                            <h2 class="text-base sm:text-lg font-bold text-ink mb-4">Your Open Tickets</h2>
+                            <div id="tickets-list" class="space-y-3.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shared Helper Contacts (synced live from Caretaker Portal) -->
+                <div class="bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04] space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-ink">Estate Helper Contacts</h2>
+                            <p class="text-xs sm:text-sm text-ink-muted mt-0.5">Trusted plumbers, electricians & service providers shared by your caretaker.</p>
+                        </div>
+                        <span class="self-start sm:self-auto text-[11px] font-semibold px-3 py-1 rounded-full bg-gold-soft text-[#8C6D23] shrink-0">Shared Directory</span>
+                    </div>
+                    <div id="tenant-helper-filters" class="flex items-center gap-2.5 overflow-x-auto custom-scroll pb-1">
+                        <!-- Populated via JS -->
+                    </div>
+                    <div id="tenant-helpers-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== TAB: SETTINGS ===================== -->
+            <div id="tab-settings" class="portal-tab hidden animate-fade-up">
+                <div class="max-w-3xl space-y-6">
+                    <div class="bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04]">
+                        <h2 class="text-base sm:text-lg font-bold text-ink mb-5">Tenant Profile</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-5 sm:p-6 rounded-2xl bg-surface">
+                                <div class="text-xs text-ink-subtle mb-0.5">Selected Unit</div>
+                                <div id="settings-unit" class="font-bold text-ink">Unit 3</div>
+                            </div>
+                            <div class="p-5 sm:p-6 rounded-2xl bg-surface">
+                                <div class="text-xs text-ink-subtle mb-0.5">Estate / Plot</div>
+                                <div id="settings-plot" class="font-bold text-ink">Ken Estate</div>
+                            </div>
+                            <div class="p-5 sm:p-6 rounded-2xl bg-surface">
+                                <div class="text-xs text-ink-subtle mb-0.5">Monthly Rent</div>
+                                <div id="settings-rent" class="font-bold text-ink">Ksh 18,500</div>
+                            </div>
+                            <div class="p-5 sm:p-6 rounded-2xl bg-surface">
+                                <div class="text-xs text-ink-subtle mb-0.5">Registered Phone & PIN</div>
+                                <div id="settings-phone" class="font-bold text-ink">0711 401 103 • PIN 1103</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[2rem] sm:rounded-[2.25rem] p-7 sm:p-9 shadow-soft border border-black/[0.04]">
+                        <h2 class="text-base sm:text-lg font-bold text-ink mb-5">Security & Notifications</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-sm font-semibold text-ink">Require Unit PIN Verification</div>
+                                    <div class="text-xs text-ink-muted">Ask for phone or 4-digit PIN when switching units</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input id="setting-pin-toggle" type="checkbox" checked class="sr-only peer" onchange="togglePinVerificationSetting(this.checked)">
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-espresso transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                                </label>
+                            </div>
+                            <div class="h-px bg-black/[0.05]"></div>
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-sm font-semibold text-ink">Rent Reminders</div>
+                                    <div class="text-xs text-ink-muted">SMS alert 3 days before due date</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input id="setting-notif-rent" type="checkbox" checked class="sr-only peer" onchange="toggleNotificationPref('rent', this.checked)">
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-espresso transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                                </label>
+                            </div>
+                            <div class="h-px bg-black/[0.05]"></div>
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-sm font-semibold text-ink">Estate Notices</div>
+                                    <div class="text-xs text-ink-muted">Water, power, and security updates</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input id="setting-notif-notices" type="checkbox" checked class="sr-only peer" onchange="toggleNotificationPref('notices', this.checked)">
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-espresso transition-colors after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button
+                            onclick="goToStep('plots')"
+                            class="px-5 py-3 rounded-2xl bg-red-50 hover:bg-red-100 text-red-700 text-sm font-semibold transition-all"
+                        >
+                            Switch Plot / Exit Portal
+                        </button>
+                        <button
+                            onclick="resetDemoState()"
+                            class="px-5 py-3 rounded-2xl bg-white border border-black/[0.06] hover:bg-surface text-ink-muted text-sm font-semibold transition-all"
+                        >
+                            Reset Demo Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (hidden on desktop) -->
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-lg border-t border-black/[0.06] px-2 pt-2 pb-safe-nav flex items-center justify-around z-30">
+            <button onclick="switchTab('home')" data-tab="home" class="mobile-nav-btn flex flex-col items-center gap-1 w-16 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Home</span>
+            </button>
+            <button onclick="switchTab('bills')" data-tab="bills" class="mobile-nav-btn flex flex-col items-center gap-1 w-16 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Bills</span>
+            </button>
+            <button onclick="switchTab('history')" data-tab="history" class="mobile-nav-btn flex flex-col items-center gap-1 w-16 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] font-semibold">History</span>
+            </button>
+            <button onclick="switchTab('support')" data-tab="support" class="mobile-nav-btn flex flex-col items-center gap-1 w-16 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Support</span>
+            </button>
+            <button onclick="switchTab('settings')" data-tab="settings" class="mobile-nav-btn flex flex-col items-center gap-1 w-16 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Settings</span>
+            </button>
+        </nav>
+    </section>
+

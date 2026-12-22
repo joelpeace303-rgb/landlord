@@ -1,0 +1,16 @@
+.rf-dd{display:none}
+@media(max-width:899px){
+  .rf-dd-on{display:block!important;overflow:visible!important}
+  .rf-dd-on>.filter-chip,.rf-dd-on>.cp-tab,.rf-dd-on>.fn-ind{display:none!important}
+  .rf-dd{display:block;position:relative;width:100%}
+  .rf-dd .fn-pb{width:100%;justify-content:space-between;border-radius:16px;padding:13px 16px}
+  .rf-dd .fn-pb>span{display:flex;align-items:center;gap:10px;flex:1;text-align:left}
+  .rf-dd .fn-pb em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-soft);background:color-mix(in srgb,var(--ink) 9%,transparent);padding:2px 9px;border-radius:99px;margin-left:auto}
+  .rfdd-menu{position:fixed;z-index:200;max-height:min(60vh,380px);overflow:auto;padding:6px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 44px -16px rgba(0,0,0,.5);animation:fnPop .22s cubic-bezier(.22,1,.36,1) both}
+  .rfdd-menu[hidden]{display:none}
+  .rfdd-menu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer}
+  .rfdd-menu button em{font-style:normal;margin-left:auto;font-size:12px;color:var(--ink-soft);background:color-mix(in srgb,var(--ink) 9%,transparent);padding:2px 9px;border-radius:99px}
+  .rfdd-menu button svg{width:16px;height:16px;color:var(--teal);opacity:0;flex:none}
+  .rfdd-menu button.on{background:color-mix(in srgb,var(--teal) 12%,transparent)}.rfdd-menu button.on svg{opacity:1}
+  .rfdd-menu button:hover{background:var(--panel-2)}
+}

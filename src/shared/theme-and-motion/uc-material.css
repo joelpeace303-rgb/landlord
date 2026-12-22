@@ -1,0 +1,15 @@
+/* Unit cards: textured teal / amber / red like the heroes */
+.cu-uc.oc,.cu-uc.lv,.cu-uc.ow{border:none!important;color:#fff!important;box-shadow:0 10px 26px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)!important;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .25s}
+.cu-uc.oc{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#1B5A51,#236B60 55%,#2E8472)!important}
+.cu-uc.lv{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#5A421C,#76562A 55%,#936C38)!important}
+.cu-uc.ow{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#5E211B,#7C2F26 55%,#9B4033)!important}
+.cu-uc:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.cu-uc,.cu-uc:hover{transition:none;transform:none}}
+.cu-uc .uc-unit,.cu-uc .uc-name,.cu-uc .uc-rent b,.cu-uc .uc-kv b{color:#fff!important}
+.cu-uc .uc-rl,.cu-uc .uc-pc,.cu-uc .uc-pc span,.cu-uc .uc-kv,.cu-uc .uc-kv span,.cu-uc .uc-foot,.cu-uc .uc-foot>span:first-child{color:rgba(255,255,255,.74)!important}
+.cu-uc .uc-st,.cu-uc .uc-st.ok,.cu-uc .uc-st.bad,.cu-uc .uc-st.warn{color:#fff!important;background:rgba(0,0,0,.2)!important;border-color:rgba(255,255,255,.28)!important}
+.cu-uc .uc-av{background:rgba(255,255,255,.18)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.cu-uc .uc-bar{background:rgba(0,0,0,.25)!important}
+.cu-uc .uc-bar i{background:#fff!important}
+.cu-uc .uc-kv,.cu-uc .uc-foot{border-color:rgba(255,255,255,.18)!important}
+.cu-uc .uc-view{color:#fff!important}

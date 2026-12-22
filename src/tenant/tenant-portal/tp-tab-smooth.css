@@ -1,0 +1,7 @@
+::view-transition-old(rf-tab),::view-transition-new(rf-tab){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1);mix-blend-mode:normal}
+::view-transition-old(rf-tab){animation-name:rfTabOut}::view-transition-new(rf-tab){animation-name:rfTabIn}
+@keyframes rfTabOut{to{opacity:0;transform:translateX(calc(var(--rf-dir,1)*-24px)) scale(.985)}}
+@keyframes rfTabIn{from{opacity:0;transform:translateX(calc(var(--rf-dir,1)*24px)) scale(.985)}}
+#main{view-transition-name:rf-tab}
+.page-fade{animation:none!important}
+@media(prefers-reduced-motion:reduce){::view-transition-old(rf-tab),::view-transition-new(rf-tab){animation:none}}

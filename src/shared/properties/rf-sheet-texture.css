@@ -1,0 +1,5 @@
+/* the same striped texture as the Tenants / Collections panels */
+.lh-sheet,html[data-theme="light"] .lh-sheet{background-color:color-mix(in srgb,var(--panel) 89%,#000);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px)}
+.lh-gh,html[data-theme="light"] .lh-gh{background-color:color-mix(in srgb,var(--panel) 89%,#000);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px);background-attachment:fixed}
+.lh-q,html[data-theme="light"] .lh-q{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lh-sh-head,.lh-prog,.lh-q{position:relative}

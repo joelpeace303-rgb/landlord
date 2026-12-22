@@ -1,0 +1,5 @@
+/* landlord page: the plot cards sit inside the Tenants & payment history panel */
+#collLLPlots.tp-plots{padding:0;margin:0 0 14px}#collLLPlots .plot-filter{padding:14px 0 0;border:0}
+.tp-plots .plot-card.pc2.on,.tp-plots .plot-card.pc2.sel{box-shadow:none!important;border-color:transparent!important}
+.tp-plots{padding:18px 20px 4px}.tp-plots .ov-sec-h{margin-top:0}
+@media(max-width:700px){.tp-plots{padding:14px 12px 2px}}

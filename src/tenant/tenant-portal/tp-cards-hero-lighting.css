@@ -1,0 +1,12 @@
+/* same lighting as the rent card: diagonal gradient, lighter toward the bottom-right, soft glow in the top-right corner */
+.tp-cols:not(.pay) .tp-c1>.panel,.tp-cols:not(.pay) .tp-c2>.panel,.tp-cols:not(.pay) .tp-tiles>*{
+  --a:#1B5A51;--b:#236B60;--c:#2E8472;--glow:rgba(143,224,203,.28);--acc:#9BE3D0;
+  background-image:radial-gradient(90% 120% at 100% 0%,var(--glow),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,rgba(0,0,0,0) 2px 4px),linear-gradient(135deg,var(--a) 0%,var(--b) 55%,var(--c) 120%)!important;
+  border-color:rgba(255,255,255,.08)!important;
+  box-shadow:0 22px 40px -26px rgba(4,20,16,.6)!important}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2){--a:#5A421C;--b:#76562A;--c:#936C38;--glow:rgba(240,190,114,.26);--acc:#F2CB8A}
+.tp-cols:not(.pay) .tp-tiles>*{--a:#1B5A51;--b:#236B60;--c:#2E8472}
+.tp-rp-chev{background:#fff;color:#1B5A51}
+.tp-cols:not(.pay) .tp-c2>.panel,.tp-cols:not(.pay) .tp-c1>.panel,.tp-cols:not(.pay) .tp-tiles>*{--ink-soft:rgba(255,255,255,.76);--line:rgba(255,255,255,.14)}
+.tp-rp-btn .ht-l small{color:rgba(255,255,255,.8)}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#FFE7BD}

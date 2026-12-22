@@ -1,0 +1,14 @@
+#rf-sh,#rf-land,#rf-tour{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#rf-land{background:var(--bg,#0f1412)}
+.sh-card{width:100%;max-width:420px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;max-height:94vh;overflow:auto}
+.sh-card h3{margin:0 0 8px;font-size:20px}.sh-card p{margin:0 0 12px;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+.sh-qr{background:#fff;border-radius:16px;padding:10px;margin:8px auto 12px;width:230px;max-width:100%;color:#333;text-align:center;font-size:13px;min-height:60px}.sh-qr svg{display:block;width:100%;height:auto}.sh-qr.off{padding:18px}
+.sh-url{font-size:12px;color:var(--ink-soft);word-break:break-all;text-align:center;margin-bottom:12px}
+.sh-row{display:flex;gap:8px;flex-wrap:wrap}.sh-row .sh-b{flex:1}.sh-n{font-size:13px;color:var(--teal);margin-top:8px;min-height:16px}
+.sh-b{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;cursor:pointer}.sh-b.pri{background:var(--teal);border-color:var(--teal);color:#fff}.sh-b:disabled{opacity:.6}
+.sh-card.lg ul{margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:14.5px;line-height:1.7}
+.sh-card input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg,transparent);color:var(--ink);font:inherit}
+.ld-badge{display:inline-block;background:rgba(45,140,130,.16);color:var(--teal);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.ld-m{min-height:18px;font-size:13.5px;color:var(--ink-soft);margin-bottom:8px}.ld-m.err{color:#E0473E}.ld-m.ok{color:#2da06e}
+.tr-dots{display:flex;gap:6px;margin-bottom:14px}.tr-dots i{width:8px;height:8px;border-radius:99px;background:rgba(127,127,127,.35)}.tr-dots i.on{background:var(--teal);width:22px}
+.sh-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center}.sh-foot p{margin:0 0 10px;font-size:13px;color:var(--ink-soft)}.sh-foot .sh-b{width:100%}.sh-rent{display:inline-block;margin:2px 0 8px;padding:5px 12px;border-radius:99px;background:rgba(45,160,110,.18);color:#2da06e;font-weight:700;font-size:13px}

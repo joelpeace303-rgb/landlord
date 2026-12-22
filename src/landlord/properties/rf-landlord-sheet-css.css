@@ -1,0 +1,18 @@
+.lh-st,.lh-plot{-webkit-tap-highlight-color:transparent}
+.lh-ov{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);transition:background .2s}
+.lh-ov.on{background:rgba(0,0,0,.55)}
+.lh-sheet{width:100%;max-width:520px;max-height:82vh;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;border-top:4px solid var(--c);padding:8px 16px 18px;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(0,0,0,.4)}
+.lh-ov.on .lh-sheet{transform:none}
+.lh-grab{width:42px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.lh-sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.lh-sh-t{font-size:20px;font-weight:720;color:var(--c)}.lh-sh-s{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.lh-x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.lh-list{overflow-y:auto;display:grid;gap:8px;padding-bottom:4px;overscroll-behavior:contain}
+.lh-tr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-left:4px solid var(--c)}
+.lh-tr:active{transform:scale(.985)}
+.lh-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:720;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.lh-ti{flex:1;min-width:0;display:grid}.lh-ti b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lh-ti small,.lh-tm small{font-size:12.5px;color:var(--ink-soft)}
+.lh-tm{display:grid;justify-items:end}.lh-tm b{font-size:15px;color:var(--c);font-variant-numeric:tabular-nums}
+.lh-more{margin-top:12px;min-height:44px;border-radius:99px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:680;cursor:pointer}
+.lh-empty{padding:22px;text-align:center;color:var(--ink-soft)}
+@media (min-width:701px){.lh-ov{align-items:center}.lh-sheet{border-radius:22px;border-bottom:1px solid var(--line);transform:translateY(20px) scale(.97);opacity:0;transition:transform .2s,opacity .2s}.lh-ov.on .lh-sheet{transform:none;opacity:1}}

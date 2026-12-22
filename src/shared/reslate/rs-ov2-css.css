@@ -1,0 +1,88 @@
+/* ===== Caretaker Overview v2 — layered surfaces, ring hero, calm lists ===== */
+:root{--o-card:var(--panel);--o-hair:color-mix(in srgb,var(--ink) 9%,transparent);--o-fill:color-mix(in srgb,var(--ink) 5%,transparent);--o-fill2:color-mix(in srgb,var(--ink) 9%,transparent);--o-green:#34C98B;--o-amber:#F2B04B;--o-red:#FF6B61;--o-blue:#6EA8FF}
+:root[data-theme="light"]{--o-green:#1F9D6B;--o-amber:#C98A1B;--o-red:#D93A31;--o-blue:#2F6FE0}
+:root[data-theme="dark"] body{background-image:radial-gradient(900px 520px at 8% -10%,rgba(52,201,139,.10),transparent 62%),radial-gradient(760px 460px at 100% 0%,rgba(110,168,255,.07),transparent 58%)!important;background-attachment:fixed!important}
+
+/* surfaces */
+html #ctab-overview>div.bg-white,html #ctab-overview>.grid>div.bg-white,html #ctab-overview>.space-y-5>div.bg-white,html #ctab-overview>.space-y-5>.grid>div.bg-white{
+  border:1px solid var(--o-hair)!important;border-radius:28px!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 4.5%,transparent),transparent 46%),var(--o-card)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 28px 52px -38px rgba(0,0,0,.85)!important}
+:root[data-theme="light"] #ctab-overview>div.bg-white,:root[data-theme="light"] #ctab-overview>.grid>div.bg-white,:root[data-theme="light"] #ctab-overview>.space-y-5>div.bg-white,:root[data-theme="light"] #ctab-overview>.space-y-5>.grid>div.bg-white{
+  background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -26px rgba(0,0,0,.2)!important}
+
+/* scope card header */
+#ctab-overview>div:first-child{padding:22px 24px 24px!important}
+#ctab-overview>div:first-child .text-ink-subtle{font-size:11px!important;letter-spacing:.14em!important;color:var(--ink-faint)!important}
+#overview-filter-hint{font-size:12.5px!important;color:var(--ink-faint)!important}
+
+/* hero */
+#caretaker-active-estate-banner{border-top:1px solid var(--o-hair)!important;padding-top:20px!important}
+.ovh{display:flex;align-items:center;gap:26px;width:100%;flex-wrap:wrap}
+.ovh-ring{position:relative;width:118px;height:118px;flex:none}
+.ovh-ring svg{width:100%;height:100%;display:block}
+.ovh-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ovh-ring .bg{stroke:var(--o-fill2)}
+.ovh-ring .fg{stroke:url(#ovg);transition:stroke-dasharray .9s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--o-green) 55%,transparent))}
+.ovh-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ovh-ring b{font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ovh-ring b i{font-style:normal;font-size:16px;font-weight:600;color:var(--ink-soft);margin-left:1px}
+.ovh-ring span{font-size:11.5px;color:var(--ink-faint);margin-top:5px;font-weight:600;letter-spacing:.02em}
+.ovh-main{flex:1 1 280px;min-width:0}
+.ovh-name{font-size:21px;font-weight:700;letter-spacing:-.026em;color:var(--ink);line-height:1.15}
+.ovh-amt{margin-top:7px;font-size:14px;color:var(--ink-soft)}
+.ovh-amt b{font-size:15px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.ovh-seg{display:flex;gap:3px;height:8px;margin-top:16px;max-width:460px;border-radius:99px;overflow:hidden}
+.ovh-seg i{display:block;min-width:6px;border-radius:99px}
+.ovh-seg .p,.ovh-leg .p{background:var(--o-green)}.ovh-seg .a,.ovh-leg .a{background:var(--o-amber)}.ovh-seg .v,.ovh-leg .v{background:var(--o-fill2)}
+.ovh-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:11px;font-size:12.5px;color:var(--ink-soft);font-weight:550}
+.ovh-leg span{display:inline-flex;align-items:center;gap:7px}.ovh-leg i{width:8px;height:8px;border-radius:50%}
+.ovh-share{align-self:center;flex:none;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--o-hair);background:var(--o-fill);color:var(--ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background-color .2s,transform .2s}
+.ovh-share:hover{background:var(--o-fill2)}.ovh-share:active{transform:scale(.97)}
+
+/* KPI strip */
+#ctab-overview>.grid{gap:16px!important}
+#ctab-overview>.grid>div.bg-white{position:relative;overflow:hidden;padding:20px 22px!important;--k:var(--o-green)}
+#ctab-overview>.grid>div.bg-white:nth-child(2){--k:var(--o-amber)}
+#ctab-overview>.grid>div.bg-white:nth-child(3){--k:var(--o-blue)}
+#ctab-overview>.grid>div.bg-white:nth-child(4){--k:var(--o-red)}
+#ctab-overview>.grid>div.bg-white::before{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--k) 22%,transparent),transparent 68%);pointer-events:none}
+#ctab-overview .grid>div .w-9.h-9{width:34px!important;height:34px!important;border-radius:50%!important;background:color-mix(in srgb,var(--k) 16%,transparent)!important;color:var(--k)!important}
+#ctab-overview .grid>div .w-9.h-9 svg{width:17px!important;height:17px!important}
+#ctab-overview .grid>div>div:first-child span{font-size:13px!important;font-weight:600!important;color:var(--ink-soft)!important}
+#kpi-collected,#kpi-pending,#kpi-expenses,#kpi-tickets{font-size:clamp(25px,2.3vw,33px)!important;font-weight:700!important;letter-spacing:-.04em!important;color:var(--ink)!important;margin-top:4px}
+#kpi-collected{color:var(--o-green)!important}
+#kpi-collected-sub,#kpi-pending-sub,#kpi-expenses-sub,#kpi-tickets-sub{font-size:12.5px!important;color:var(--ink-faint)!important;margin-top:6px!important}
+
+/* section cards */
+#ctab-overview h2{font-size:19px!important;font-weight:700!important;letter-spacing:-.025em;color:var(--ink)}
+#ctab-overview h2+p{color:var(--ink-faint)!important}
+#rent-attention-count,#maint-attention-count{min-width:28px;height:28px;padding:0 10px!important;display:inline-grid;place-items:center;font-size:12.5px!important}
+#rent-attention-count{background:color-mix(in srgb,var(--o-amber) 17%,transparent)!important;color:var(--o-amber)!important}
+#maint-attention-count{background:color-mix(in srgb,var(--o-red) 17%,transparent)!important;color:var(--o-red)!important}
+
+/* grouped lists */
+#caretaker-rent-attention-list,#caretaker-maint-attention-list,#caretaker-activity-list{background:var(--o-fill)!important;border:1px solid var(--o-hair);border-radius:22px!important}
+#caretaker-rent-attention-list>*,#caretaker-maint-attention-list>*,#caretaker-activity-list>*{padding:14px 18px!important;transition:background-color .18s}
+#caretaker-rent-attention-list>*:hover,#caretaker-maint-attention-list>*:hover,#caretaker-activity-list>*:hover{background:var(--o-fill)!important}
+#caretaker-rent-attention-list>*+*,#caretaker-maint-attention-list>*+*,#caretaker-activity-list>*+*{border-top:1px solid var(--o-hair)!important}
+#caretaker-rent-attention-list>*::before{background:var(--o-amber)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--o-amber) 18%,transparent)}
+#caretaker-maint-attention-list>*::before{background:var(--o-red)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--o-red) 18%,transparent)}
+#caretaker-activity-list>*::before{background:var(--o-green)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--o-green) 18%,transparent)}
+#caretaker-rent-attention-list button{background:color-mix(in srgb,var(--o-green) 18%,transparent)!important;color:var(--o-green)!important;border-radius:99px!important;padding:8px 16px!important;font-weight:680!important}
+#caretaker-maint-attention-list button{background:var(--o-fill2)!important;color:var(--ink)!important;border-radius:99px!important;padding:8px 16px!important}
+#caretaker-rent-attention-list button:hover,#caretaker-maint-attention-list button:hover{filter:brightness(1.18)}
+#ctab-overview button.bg-gold-soft,#ctab-overview button.bg-surface{border:1px solid var(--o-hair)}
+
+/* header buttons */
+:root[data-theme="dark"] main button.bg-white{background:var(--o-fill)!important;border-color:var(--o-hair)!important;color:var(--ink)!important;box-shadow:none!important}
+main button.bg-espresso{box-shadow:0 8px 22px -10px color-mix(in srgb,var(--teal) 80%,transparent)!important}
+
+/* estate performance tiles */
+#caretaker-estate-breakdown-list>button{border-radius:22px!important;border:1px solid var(--o-hair)!important;background:var(--o-fill)!important}
+#caretaker-estate-breakdown-list>button:hover{background:var(--o-fill2)!important;transform:translateY(-1px)}
+@media(max-width:600px){.ovh{gap:18px}.ovh-ring{width:96px;height:96px}.ovh-ring b{font-size:25px}.ovh-name{font-size:19px}.ovh-share{width:100%}#ctab-overview>div:first-child{padding:18px!important}}
+
+/* section dots: the dark-mode tint rule was greying them out */
+#ctab-overview .w-2\.5.h-2\.5.rounded-full.bg-amber-500{background:var(--o-amber)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--o-amber) 18%,transparent)}
+#ctab-overview .w-2\.5.h-2\.5.rounded-full.bg-red-500{background:var(--o-red)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--o-red) 18%,transparent)}

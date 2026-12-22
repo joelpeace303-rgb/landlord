@@ -1,0 +1,35 @@
+#tqa-fab{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#0c1117;display:none;place-items:center;cursor:pointer;padding:0;box-shadow:0 14px 30px -8px rgba(0,0,0,.6),0 0 0 6px color-mix(in srgb,var(--teal) 14%,transparent);transition:transform .25s var(--ease-liquid,ease)}
+body.role-tenant #tqa-fab{display:grid}#tqa-fab:hover{transform:scale(1.07)}#tqa-fab.open{transform:scale(.9)}
+#tqa-fab .ai-orb{font-size:54px}
+body.role-tenant #main{padding-bottom:100px}
+#tqa-panel{position:fixed;right:20px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;width:min(396px,calc(100vw - 24px));height:min(600px,calc(100vh - 130px));display:none;flex-direction:column;border-radius:26px;overflow:hidden;color:var(--ink);background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line);box-shadow:0 30px 70px -24px rgba(0,0,0,.45)}
+body.role-tenant #tqa-panel.on{display:flex;animation:aiIn .38s var(--ease-liquid,ease)}
+#tqa-panel header{display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px;color:#fff;background:linear-gradient(135deg,#151A22 0%,#23404A 55%,#2E6B62 100%)}
+#tqa-panel header .t{flex:1;min-width:0}#tqa-panel header b{display:block;font-size:16px;font-weight:650}#tqa-panel header small{font-size:12.5px;opacity:.75}
+#tqa-msgs{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+#tqa-msgs .ai-m b{font-weight:720}
+#tqa-chips{display:flex;gap:7px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}#tqa-chips::-webkit-scrollbar{display:none}
+#tqa-chips button{flex:none;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-soft);font:inherit;font-size:14px;padding:6px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}#tqa-chips button:hover{color:var(--ink);border-color:var(--teal)}
+#tqa-bar{display:flex;align-items:center;gap:8px;padding:10px 12px 14px}
+#tqa-in{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:15.5px;padding:11px 16px;border-radius:99px;outline:none}#tqa-in:focus{border-color:var(--teal)}
+#tqa-bar .ai-ib{width:40px;height:40px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line)}
+#tqa-send{background:linear-gradient(135deg,#2E6B62,#3C8577)!important;color:#fff!important;border:none!important}
+#tqa-bar .ai-ib.rec{background:var(--red)!important;color:#fff!important}
+.tqa-act{display:inline-block;margin:8px 6px 0 0;border:0;border-radius:99px;background:var(--teal);color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;cursor:pointer}
+.tqa-act.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.tqa-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:8px;font-size:14px}.tqa-kv span{color:var(--ink-soft)}.tqa-kv b{text-align:right}
+.tqa-dots{display:inline-flex;gap:4px}.tqa-dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-soft);animation:aiD 1s infinite}.tqa-dots i:nth-child(2){animation-delay:.15s}.tqa-dots i:nth-child(3){animation-delay:.3s}
+
+.tqc-tb{width:100%;border-collapse:collapse;font-size:clamp(15px,1.8vw,18px);font-variant-numeric:tabular-nums}
+.tqc-tb th{text-align:right;font-size:13px;font-weight:650;color:var(--ink-soft);padding:8px 10px;border-bottom:1px solid var(--line)}
+.tqc-tb th:first-child,.tqc-tb td:first-child{text-align:left}
+.tqc-tb td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}
+.tqc-tb td:first-child{font-weight:650}
+.tqc-tb td.dt{color:var(--ink-soft);white-space:nowrap}
+@media(max-width:520px){.tqc-tb th,.tqc-tb td{padding:11px 6px}.tqc-tb{font-size:14px}}
+.tqc-tb td.bad{color:#D93A31;font-weight:700}.tqc-tb td.more{color:#3A7BE0;font-weight:700}.tqc-tb td.ok{color:#2f9c76;font-weight:700}
+.tqc-tb tfoot td{font-weight:760;border-bottom:0;border-top:2px solid var(--line)}
+.tqc-n{font-size:13px;color:var(--ink-soft);margin-top:10px}
+@media(min-width:900px){body:has(#tqa-panel.on) .rfs-in{margin-right:450px;margin-left:24px}}
+@media(max-width:899px){body.rfs-on #tqa-panel{display:none!important}}
+@media(max-width:520px){#tqa-panel{right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:calc(100vh - 150px)}}

@@ -1,0 +1,3 @@
+/* less empty space under the last card on every page */
+.main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+.main .page-fade>:last-child{margin-bottom:0!important}

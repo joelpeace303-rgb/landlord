@@ -1,0 +1,66 @@
+/* ===== Plots cards ===== */
+.plot-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.plot-card.pc2{position:relative;padding:18px 20px 16px;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 7%,var(--panel)) 0,var(--panel) 64px)}
+.plot-card.pc2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc);opacity:.85}
+.plot-card.pc2:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.plot-card.pc2.on{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 22%,transparent)}
+.pc2 .plot-top{margin-bottom:6px;align-items:flex-start}
+.pc2 .plot-ic{width:42px;height:42px;border-radius:13px}
+.pc2 .plot-ic svg{width:20px;height:20px}
+.pc2 .pc-id{flex:1;min-width:0}
+.pc2 .plot-name{font-size:17px;font-weight:680}
+.pc-pct{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;font-variant-numeric:tabular-nums;flex:none}
+.pc-pct.ok{background:var(--teal-dim);color:var(--teal-ink)}
+.pc-pct.warn{background:var(--amber-dim);color:var(--amber-ink)}
+.pc-pct.low{background:var(--red-dim);color:var(--red-ink)}
+.pc2>.plot-loc{margin:0 0 4px 53px}
+.pc2>.plot-loc.edit,.pc2>.plot-loc.add{margin-left:47px}
+.pc2 .plot-amt{font-size:25px;font-weight:720;margin-top:6px}
+.pc2 .plot-amt span{display:block;margin:2px 0 0;font-size:12.5px}
+.pc-seg{display:flex;gap:3px;height:8px;margin:14px 0 10px}
+.pc-seg i{display:block;border-radius:99px;min-width:8px;animation:earnGrow .8s var(--ease-soft) both;transform-origin:left}
+.pc-seg .p{background:var(--teal)}.pc-seg .a{background:var(--amber)}.pc-seg .r{background:var(--red)}.pc-seg .v{background:color-mix(in srgb,var(--ink-faint) 40%,transparent)}
+.pc2 .ov-mix{margin-top:0}
+.pc-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;font-weight:620}
+.pc-foot span{display:flex;flex-direction:column;gap:2px}
+.pc-foot span:last-child{text-align:right}
+.pc-foot b{font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:680;font-variant-numeric:tabular-nums}
+.pc-foot b.owing{color:var(--red-ink)}
+
+/* ===== Tenants panel (filter chips: all sizes) ===== */
+.plot-filter{padding:14px 20px;gap:8px}
+.plot-filter .filter-chip{display:inline-flex;align-items:center;gap:8px}
+.plot-filter .filter-chip em{font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;background:var(--panel-2);color:var(--ink-soft);border:1px solid var(--line)}
+.plot-filter .filter-chip.active em{background:rgba(255,255,255,.22);color:#fff;border-color:transparent}
+
+/* ===== Tenants table (desktop / tablet) ===== */
+@media (min-width:701px){
+  #tenantsPanel{border-radius:22px;overflow:hidden}
+  #tenantsPanel thead th{font-size:11.5px;font-weight:680;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);background:var(--panel-2);padding:13px 18px;white-space:nowrap}
+  #tenantsPanel thead th:first-child,#tenantsPanel tbody td:first-child{padding-left:24px}
+  #tenantsPanel tbody td{padding:15px 18px;vertical-align:middle;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  #tenantsPanel tbody tr{cursor:pointer;transition:background-color .18s var(--ease)}
+  #tenantsPanel tbody tr:hover{background:color-mix(in srgb,var(--teal) 6%,var(--panel))}
+  #tenantsPanel tbody tr:last-child td{border-bottom:none}
+  #tenantsPanel td[data-label="Tenant"]{display:table-cell;white-space:nowrap}
+  #tenantsPanel .t-av{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:12px;vertical-align:middle;border-radius:50%;font-size:12.5px;font-weight:720;letter-spacing:.02em;
+    color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+  #tenantsPanel .t-nm{font-weight:620;font-size:15.5px;vertical-align:middle}
+  #tenantsPanel .hs-chip{display:inline-block;min-width:36px;text-align:center;padding:3px 9px;border-radius:8px;font-weight:700;font-size:13.5px;background:var(--panel-2);border:1px solid var(--line)}
+  #tenantsPanel td[data-label="Rent"]{color:var(--ink-soft)}
+  #tenantsPanel td[data-label="Paid"]{font-weight:640;min-width:130px}
+  #tenantsPanel td[data-label="Paid"]::after{content:"";display:block;height:5px;margin-top:7px;max-width:110px;border-radius:99px;
+    background:linear-gradient(90deg,var(--bar,var(--teal)) calc(var(--pct)*1%),color-mix(in srgb,var(--ink-faint) 22%,transparent) 0)}
+  #tenantsPanel tbody tr[data-st="partial"]{--bar:var(--amber)}
+  #tenantsPanel tbody tr[data-st="overdue"]{--bar:var(--red)}
+  #tenantsPanel td.owing{color:var(--red-ink);font-weight:660}
+  #tenantsPanel .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px}
+  #tenantsPanel .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+}
+/* phones keep the existing card layout: hide the extras */
+@media (max-width:700px){
+  #tenantsPanel .t-av{display:none}
+  .pc2>.plot-loc{margin-left:53px}
+  .pc2>.plot-loc.edit,.pc2>.plot-loc.add{margin-left:47px}
+}

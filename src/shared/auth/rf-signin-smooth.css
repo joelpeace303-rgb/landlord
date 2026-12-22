@@ -1,0 +1,9 @@
+/* Sign-in: the form fades away first, then the app glides in (no hard cut) */
+#auth{transition:opacity .28s cubic-bezier(.4,0,.2,1),transform .28s cubic-bezier(.4,0,.2,1),filter .28s ease}
+#auth.rf-leaving{opacity:0;transform:scale(.985) translate3d(0,-6px,0);filter:blur(2px);pointer-events:none}
+@keyframes rfAppIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.992)}to{opacity:1;transform:none}}
+#app.rf-stage-in{animation:rfAppIn .6s cubic-bezier(.16,1,.3,1) both!important}
+#app.rf-stage-in #main.rf-main-in{animation:none!important}
+#app.rf-stage-in .sidebar{animation:rfSideIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rfSideIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#auth{transition:none}#app.rf-stage-in,#app.rf-stage-in .sidebar{animation:none!important}}

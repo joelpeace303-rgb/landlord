@@ -1,0 +1,19 @@
+/* ---------- Larger sign-in card on tablet/desktop ---------- */
+@media (min-width:600px){
+  #auth .auth-card{max-width:480px;padding:48px 44px 42px;border-radius:30px}
+  #auth .auth-mark{width:56px;height:56px;border-radius:16px;font-size:22px;margin-bottom:30px}
+  #auth .mode-tabs{margin-bottom:30px}
+  #auth .mode-tab{padding:13px 8px;font-size:17px}
+  #auth .auth-card h1{font-size:34px;margin-bottom:8px}
+  #auth .auth-card p.sub{font-size:17.5px;margin-bottom:34px}
+  #auth .field{margin-bottom:18px}
+  #auth .field label{font-size:15.5px;margin-bottom:8px}
+  #auth .field input,#auth .select-wrap select{padding:16px 18px;font-size:18px;border-radius:14px}
+  #auth .primary-btn{padding:17px;font-size:18.5px;border-radius:14px;margin-top:12px}
+  #auth .auth-switch{font-size:16.5px;margin-top:26px}
+}
+@media (min-width:901px){
+  #auth .auth-card{max-width:520px;padding:56px 52px 48px;margin:32px 56px 32px 24px}
+  #auth .auth-card h1{font-size:37.5px}
+}
+

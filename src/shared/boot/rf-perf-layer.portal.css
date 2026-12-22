@@ -1,0 +1,13 @@
+/* ===== Smooth layer: cheaper drawing, same look =====
+   Blur-behind effects on small tiles/badges that sit on flat colour cost GPU time on every frame and show no difference. */
+.sidebar,.rk-hero .rk-tile,.exp-donut-hole,.lord-ring-hole,.earn-tile,.ov-kpi .ov-ic,.ov-kpi .ov-ic.amber,.ov-kpi .ov-ic.red,
+.tm-hero-badge,.lq-eq-tiles .t,.ah-spark,.ov-tp-stats>div,.lh-av b,.tp-listp .tp-pr .tp-chip.sm,.tp-listp .tp-pr .tp-rc,.tp2.tm .tm-tag{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* while the page is scrolling nothing underneath reacts to the pointer, so no hover/transition work is done per frame */
+html.rf-scrolling #main,html.rf-scrolling .main{pointer-events:none}
+/* fixed bars get their own layer so the page scrolling behind them doesn't repaint them */
+.sidebar,.mobile-topbar,#rfBN{transform:translateZ(0);backface-visibility:hidden}
+/* never animate layout-affecting properties on tap/hover for cards and rows */
+.panel,.plot-card,.cu-uc,.dc-tile,.lh-tr{-webkit-tap-highlight-color:transparent}
+/* respect users who ask for less motion */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}

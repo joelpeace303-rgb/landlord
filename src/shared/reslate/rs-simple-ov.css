@@ -1,0 +1,4 @@
+/* Caretaker Overview, kept simple: just rent to collect and issues to fix */
+html #ctab-overview>div.bg-white,html #ctab-overview>.grid,html #ctab-overview>.space-y-5>div.bg-white{display:none!important}
+html #ctab-overview{max-width:760px}
+html #ctab-overview>.space-y-5>.grid{grid-template-columns:minmax(0,1fr)!important}

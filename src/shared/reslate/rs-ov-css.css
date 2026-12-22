@@ -1,0 +1,45 @@
+/* Caretaker Overview: calm, Apple-style surfaces in both themes */
+#ctab-overview{--ov-fill:color-mix(in srgb,var(--ink) 4.5%,transparent);--ov-fill-2:color-mix(in srgb,var(--ink) 8%,transparent)}
+#ctab-overview>div.bg-white,#ctab-overview>.grid>div.bg-white,#ctab-overview>.space-y-5>div.bg-white,#ctab-overview>.space-y-5>.grid>div.bg-white{
+  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:28px!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 24px 48px -34px rgba(0,0,0,.6)!important}
+:root[data-theme="light"] #ctab-overview>div.bg-white,:root[data-theme="light"] #ctab-overview>.grid>div.bg-white,:root[data-theme="light"] #ctab-overview>.space-y-5>div.bg-white,:root[data-theme="light"] #ctab-overview>.space-y-5>.grid>div.bg-white{box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 36px -22px rgba(0,0,0,.16)!important}
+#ctab-overview h2{font-size:20px!important;font-weight:700!important;letter-spacing:-.022em}
+#ctab-overview>div:first-child .text-ink-subtle{letter-spacing:.12em}
+/* estate scope: iOS segmented control */
+#caretaker-overview-filters{display:inline-flex!important;width:auto;max-width:100%;padding:3px;gap:2px;border-radius:15px;background:var(--ov-fill-2)}
+#caretaker-overview-filters .cp-tab{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:12px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-soft)!important;transform:none!important}
+#caretaker-overview-filters .cp-tab em{background:transparent;color:var(--ink-faint);padding:0 0 0 2px;font-size:12px}
+#caretaker-overview-filters .cp-tab.on,#caretaker-overview-filters .cp-tab.on:hover{background:color-mix(in srgb,var(--ink) 15%,var(--panel))!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.35)!important}
+:root[data-theme="light"] #caretaker-overview-filters .cp-tab.on{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)!important}
+#caretaker-overview-filters .cp-tab.on em{color:var(--ink-soft);background:transparent}
+/* estate summary */
+#caretaker-active-estate-banner{border-color:var(--line)!important}
+#caretaker-active-estate-banner .rounded-full.bg-surface{background:var(--ov-fill-2)!important;height:6px!important}
+#caretaker-active-estate-banner .bg-emerald-600{background:linear-gradient(90deg,#2E8F6B,#5CC4B2)!important}
+#ctab-overview button.bg-gold-soft,#ctab-overview button.bg-surface{background:var(--ov-fill-2)!important;color:var(--ink)!important;font-weight:600!important}
+#ctab-overview button.bg-gold-soft:hover,#ctab-overview button.bg-surface:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)!important}
+/* KPI cards */
+#kpi-collected,#kpi-pending,#kpi-expenses,#kpi-tickets{font-size:clamp(26px,2.5vw,36px)!important;font-weight:700!important;letter-spacing:-.035em!important;line-height:1.1}
+#ctab-overview .grid>div>div:first-child span{font-size:13px;font-weight:600;letter-spacing:-.005em}
+#ctab-overview .grid>div .w-9.h-9{width:36px;height:36px;border-radius:12px}
+/* lists: grouped rows with hairlines instead of boxed cards */
+#caretaker-rent-attention-list,#caretaker-maint-attention-list,#caretaker-activity-list{display:block;background:var(--ov-fill);border-radius:22px;overflow:hidden}
+#caretaker-rent-attention-list>*,#caretaker-maint-attention-list>*,#caretaker-activity-list>*{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;padding:14px 18px!important;gap:14px!important}
+#caretaker-rent-attention-list>*+*,#caretaker-maint-attention-list>*+*,#caretaker-activity-list>*+*{border-top:1px solid var(--line)!important}
+#caretaker-rent-attention-list>*::before,#caretaker-maint-attention-list>*::before,#caretaker-activity-list>*::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;background:var(--dot,var(--teal-ink))}
+#caretaker-rent-attention-list>*{--dot:var(--amber-ink)}
+#caretaker-maint-attention-list>*{--dot:var(--red-ink)}
+#caretaker-rent-attention-list>*>div:first-of-type,#caretaker-maint-attention-list>*>div:first-of-type,#caretaker-activity-list>*>div:first-of-type{flex:1;min-width:0}
+#caretaker-rent-attention-list>*>div>div:first-child,#caretaker-maint-attention-list>*>div>div:first-child,#caretaker-activity-list>*>div>div:first-child{font-size:14.5px!important;font-weight:650!important;letter-spacing:-.012em}
+#caretaker-rent-attention-list>*>div>div:last-child,#caretaker-maint-attention-list>*>div>div:last-child,#caretaker-activity-list>*>div>div:last-child{font-size:12.5px!important;margin-top:2px}
+#caretaker-rent-attention-list button{background:color-mix(in srgb,var(--teal-ink) 17%,transparent)!important;color:var(--teal-ink)!important;border:0!important;font-size:12.5px!important;font-weight:650!important;padding:7px 15px!important}
+#caretaker-maint-attention-list button{background:var(--ov-fill-2)!important;color:var(--ink)!important;border:0!important;font-size:12.5px!important;font-weight:650!important;padding:7px 15px!important}
+#caretaker-rent-attention-list button:hover,#caretaker-maint-attention-list button:hover{filter:brightness(1.25)}
+#caretaker-activity-list>*{--dot:var(--teal-ink)}
+/* estate performance */
+#caretaker-estate-breakdown-list>button{background:var(--ov-fill)!important;border:1px solid var(--line)!important;border-radius:22px!important;padding:18px 20px!important}
+#caretaker-estate-breakdown-list>button:hover{background:var(--ov-fill-2)!important}
+#caretaker-estate-breakdown-list>button[class*="ring-"]{border-color:color-mix(in srgb,var(--teal-ink) 55%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal-ink) 15%,transparent)}
+#caretaker-estate-breakdown-list .rounded-full.bg-white{background:var(--ov-fill-2)!important;height:6px!important}
+#caretaker-estate-breakdown-list .bg-espresso{background:linear-gradient(90deg,#2E8F6B,#5CC4B2)!important}

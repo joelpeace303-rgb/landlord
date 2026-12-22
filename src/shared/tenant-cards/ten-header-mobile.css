@@ -1,0 +1,7 @@
+/* phones: "+ Add ..." sits on the title row (top right) instead of dropping under the subtitle */
+@media (max-width:700px){
+  #main .topline:has(> .rf-addbtn){position:relative;display:block;margin-bottom:18px}
+  #main .topline:has(> .rf-addbtn) > div{padding-right:0}
+  #main .topline:has(> .rf-addbtn) h1{padding-right:128px;line-height:40px;min-height:40px}
+  #main .topline > .rf-addbtn{position:absolute;top:0;right:0;margin:0;padding:0 16px;height:40px;font-size:14px;line-height:40px;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(4,9,24,.45)}
+}

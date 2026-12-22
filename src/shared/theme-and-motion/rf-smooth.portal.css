@@ -1,0 +1,26 @@
+/* ---------- one smoothness layer for desktop + mobile ---------- */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* tap feel: no grey flash, no double-tap delay, gentle press */
+a,button,[onclick],.nav-item,.filter-chip,.cp-tab,label,select,summary,input,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:not(:disabled),[role=button],.nav-item,.filter-chip,.cp-tab{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,opacity .22s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+button:not(:disabled):active,.filter-chip:active,.cp-tab:active,.nav-item:active{transform:scale(.97)}
+input,textarea,select{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+/* every screen eases in instead of snapping */
+#main>*{animation:rfEnter .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes rfEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#main>.page-fade{animation:rfEnter .38s cubic-bezier(.22,1,.36,1) both}
+/* phones: frosted blur on every card is the costly part of painting; keep it only on the top/bottom bars and menus */
+@media(max-width:899px){#main *,#main *::before,#main *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* lists and cards fade up in a soft cascade */
+#main .list-row,#main .exl-card,#main .plot-card,#main .stat-card{animation:rfRow .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes rfRow{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* lite devices keep motion (cheap opacity/transform) but drop the costly blur and shadows */
+html.rf-lite .page-fade,html.rf-lite #main>*{animation-duration:.25s!important}
+/* scrolling containers stay inside themselves (no page tug on drawers/menus) */
+.sidebar,.modal-card,.rfdd-menu,.fn-pm,.fn-nm,#ai-msgs{overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #main>*,#main .list-row,#main .exl-card,#main .plot-card,#main .stat-card{animation:none!important}
+  button,.nav-item,.filter-chip,.cp-tab{transition:none!important}
+}

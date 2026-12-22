@@ -1,0 +1,12 @@
+/* switching tabs: the current page eases out, the new one eases in (no blank flash) */
+#main.rf-main-in{animation:rfTabIn .2s cubic-bezier(.22,1,.36,1) both!important}
+#main.rf-main-in.rf-leave,#main.rf-leave{animation:none!important;opacity:0;transform:translate3d(0,-6px,0);transition:opacity .09s ease,transform .09s ease;pointer-events:none}
+/* quicker stagger for the cards inside the page */
+.page-fade>*,#ovArea>*{animation-duration:.32s!important}
+.page-fade>*:nth-child(2),#ovArea>*:nth-child(2){animation-delay:.03s!important}
+.page-fade>*:nth-child(3),#ovArea>*:nth-child(3){animation-delay:.06s!important}
+.page-fade>*:nth-child(4),#ovArea>*:nth-child(4){animation-delay:.09s!important}
+.page-fade>*:nth-child(5),#ovArea>*:nth-child(5){animation-delay:.12s!important}
+.page-fade>*:nth-child(n+6),#ovArea>*:nth-child(n+6){animation-delay:.15s!important}
+@keyframes rfTabIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#main.rf-leave{transition:none}#main.rf-main-in{animation:none!important}}

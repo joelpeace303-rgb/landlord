@@ -1,0 +1,11 @@
+/* Collections tenant cards on phones: this table calls the columns "Unit" and "Account", which the card layout did not cover, so they piled up on top of each other */
+@media (max-width:700px){
+  #tenantsPanel .responsive-table tbody td[data-label="Unit"],
+  #tenantsPanel .responsive-table tbody td[data-label="Account"]{align-self:start;font-size:15.5px;line-height:1.3;font-weight:620}
+  #tenantsPanel .responsive-table tbody td[data-label="Unit"]{grid-column:span 3;order:-1}
+  #tenantsPanel .responsive-table tbody td[data-label="Account"]{grid-column:span 4;order:-1}
+  #tenantsPanel .responsive-table tbody td[data-label="Plot"]{order:-1}
+  #tenantsPanel td[data-label="Account"] .acct-code{display:inline-block;padding:2px 8px;line-height:1.35;font-size:14px;white-space:nowrap}
+  #tenantsPanel .responsive-table tbody tr:has(td[data-label="Unit"]) td[data-label="Rent"],
+  #tenantsPanel .responsive-table tbody tr:has(td[data-label="Unit"]) td[data-label="Paid"]{grid-column:span 6}
+}

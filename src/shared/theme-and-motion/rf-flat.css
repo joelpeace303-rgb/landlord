@@ -1,0 +1,29 @@
+/* Flat design: solid colours, no decorative gradients */
+:root{--rf-teal:#2E6B62;--rf-ink:#1F3A40;--rf-amber:#9A6B34;--rf-red:#A6392F}
+body,html{background-image:none!important}
+body{background:var(--bg)!important}
+.auth-blob,.auth-showcase::before,.auth-showcase::after{display:none!important}
+#auth{background-image:none!important}
+/* hero / banner cards -> solid */
+.agent-hero,.lord-hero,.coll-hero,.net-hero{background:var(--rf-teal)!important;--warm:var(--rf-teal)!important}
+.exp-hero{background:var(--rf-amber)!important}
+.exp-hero.coll-hero,.panel.exp-hero.coll-hero{background:var(--rf-teal)!important}
+.coll-hero:hover{box-shadow:var(--shadow-lg)!important}
+.lq-banner,#chartModal .lq-banner,#chartModal .lq-total,.panel.rk-colp,.panel.rk-lbp,.panel.ov-tp,.ov-p-trend,.ov-kpi,#ai-panel header,#rfs-a,.auth-showcase{background:var(--rf-ink)!important}
+.panel.rk-hero,.panel.ov-gc,.tm-hero.paid{background:var(--rf-teal)!important}
+.panel.rk-hero.med,.panel.ov-gc.med,.tm-hero.partial{background:var(--rf-amber)!important}
+.panel.rk-hero.high,.panel.ov-gc.high,.tm-hero.overdue{background:var(--rf-red)!important}
+/* kill glow overlays */
+.agent-hero::before,.lord-hero::before,.coll-hero::before,.net-hero::before,.exp-hero::before,.lq-banner::before,.panel.rk-hero::before,.panel.rk-colp::before,.panel.rk-lbp::before,.panel.ov-gc::before,.panel.ov-tp::before,.ov-kpi::before,.ov-p-trend::before,.tm-hero::before,.ov-p-bars::after,.ov-p-follow::before{background:none!important}
+.ov-p-bars,.ov-p-status,.ov-p-follow,.ov-p-follow.ok{background:var(--panel)!important}
+.settings-hero{background-image:none!important}
+/* buttons, avatars, nav, chat -> solid */
+.primary-btn,#auth .primary-btn,.rfa-add,.rfa-save,#ai-send,#rfs-go,.ai-m.me,#rfKeep .rk-btn.main,.rf-prall{background:var(--rf-teal)!important}
+.auth-mark,.brand-mini .mark,.who-av,.settings-hero-avatar,#pm .pm-av,.pf-ava,.pm-av2,.tm-av,.exp-pick-av,.role-opt.on .ro-ic,.role-trigger.has .ro-ic,.nav-item.active .nav-ic{background:var(--rf-teal)!important}
+.ov-row .avatar{background:var(--teal-dim)!important}
+.nav-item.active{background:var(--teal-dim)!important}
+.ai-m.bot{background:var(--panel-2)!important}
+#chartModal .modal-head,#chartModal .lq-card{background-image:none!important}
+.perf-bar-fill.paid,#chartModal .lq-card .bar i{background-image:none!important}
+.perf-bar-fill.paid{background:var(--teal)!important}.perf-bar-fill.partial{background:var(--amber)!important}.perf-bar-fill.overdue{background:var(--red)!important}
+.earn-prog i,.tm-prog i{background:#fff!important}

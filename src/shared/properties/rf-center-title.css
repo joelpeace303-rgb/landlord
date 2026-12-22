@@ -1,0 +1,10 @@
+/* Page title centred in the top bar, on the same row as the theme toggle (set by .topline.tl-center[data-title]) */
+.tl-center h1{display:none}
+.tb-title,.dk-title{display:none}
+body.has-pg-title .tb-title{display:block;flex:1;min-width:0;text-align:center;font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.has-pg-title .mobile-topbar .brand-mini{display:none}
+@media (min-width:901px){
+  body.has-pg-title .tb-title{display:none}
+  body.has-pg-title .dk-title{display:block;position:fixed;top:20px;left:calc(50% + 130px);transform:translateX(-50%);height:46px;line-height:46px;z-index:49;pointer-events:none;
+    font-size:19px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;color:var(--ink)}
+}

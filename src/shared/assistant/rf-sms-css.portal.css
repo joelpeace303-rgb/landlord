@@ -1,0 +1,10 @@
+.sms-card{margin:14px 0;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.sms-card h3{margin:0 0 4px;font-size:15px}.sms-card p{margin:0 0 12px;color:var(--ink-soft);font-size:13px;line-height:1.45}
+.sms-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sms-sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px}
+.sms-sw i{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sms-sw i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.sms-sw.on i{background:var(--teal)}.sms-sw.on i:after{transform:translateX(18px)}
+.sms-card input{flex:1;min-width:150px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit}
+.sms-card button.sms-t{padding:10px 14px;border-radius:12px;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.sms-st{font-size:12.5px;margin-top:8px;color:var(--ink-soft)}

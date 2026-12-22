@@ -1,0 +1,55 @@
+    <!-- ========================================================= -->
+    <!-- STEP 2: UNIT SELECTION (Centered floating card)            -->
+    <!-- ========================================================= -->
+    <section id="view-units" class="hidden flex-1 flex-col items-center justify-center p-3 sm:p-6 lg:p-10 min-h-[100dvh]">
+        <div class="w-full max-w-[820px] bg-white rounded-[1.75rem] sm:rounded-[2.25rem] shadow-float border border-black/[0.04] overflow-hidden flex flex-col max-h-[92dvh] animate-fade-up">
+            <!-- Header with Back Button & Search -->
+            <div class="p-6 sm:p-8 border-b border-black/[0.04] bg-white">
+                <div class="flex items-center justify-between mb-4">
+                    <button
+                        onclick="goToStep('plots')"
+                        class="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-espresso transition-colors py-2 px-3 -ml-3 rounded-xl hover:bg-surface active:scale-95"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+                        </svg>
+                        Change Plot
+                    </button>
+                    <span class="text-[11px] font-medium text-ink-subtle bg-surface px-3 py-1 rounded-full">Step 2 of 2</span>
+                </div>
+
+                <div class="mb-5">
+                    <h2 id="selected-plot-title" class="text-2xl sm:text-[26px] font-bold tracking-tight text-ink">Ken Estate</h2>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                        <span id="selected-plot-landlord" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface text-xs font-medium text-ink">
+                            <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                            <span>Landlord: Kenneth Kamau</span>
+                        </span>
+                    </div>
+                    <p id="selected-plot-subtitle" class="text-sm text-ink-muted mt-1.5">Choose your unit / house number</p>
+                </div>
+
+                <!-- Live Search Bar -->
+                <div class="relative">
+                    <svg class="w-4 h-4 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                    <input
+                        id="unit-search-input"
+                        type="text"
+                        placeholder="Search unit (e.g. Unit 3, Ground Floor...)"
+                        oninput="filterUnits(this.value)"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-surface text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-espresso/15 transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Unit Cards Stack (responsive 2-col on tablet portrait, 1-col elsewhere) -->
+            <div id="units-list" class="flex-1 overflow-y-auto custom-scroll p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 bg-[#FAF9F7] content-start pb-safe">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+

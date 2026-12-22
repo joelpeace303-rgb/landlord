@@ -1,0 +1,15 @@
+.ag-earn .ae-row{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(90px,1fr) auto;gap:14px;align-items:center;padding:12px 22px;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.ag-earn .ae-row:first-of-type{border-top:0}.ag-earn .ae-row:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}.ag-earn .ae-row.me{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.ag-earn .ae-row b{font-weight:650}.ag-earn .ae-row small{display:block;font-size:12px;color:var(--ink-faint);font-weight:500}
+.ag-earn .ae-rate{font-size:12.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}.ag-earn .ae-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}.ag-earn .ae-bar i{display:block;height:100%;border-radius:99px;background:#F0B45A}
+.ag-earn .ae-am{font-variant-numeric:tabular-nums;text-align:right;min-width:92px}
+.ag-earn .ae-tot{display:flex;justify-content:space-between;padding:14px 22px;font-size:15px;border-top:1px solid var(--line);font-weight:700}
+.ag-earn .ae-chart{display:flex;align-items:flex-end;gap:12px;height:170px;padding:18px 22px 14px}
+.ag-earn .ae-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.ag-earn .ae-col i{display:block;width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:color-mix(in srgb,#F0B45A 55%,var(--panel));transition:height .6s cubic-bezier(.22,1,.36,1)}.ag-earn .ae-col.on i{background:#F0B45A}
+.ag-earn .ae-col span{font-size:11.5px;color:var(--ink-soft)}.ag-earn .ae-col em{font-style:normal;font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.ag-earn .ae-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.ag-earn .ae-bar{grid-column:1/-1;order:3}.ag-earn .ae-rate{display:none}.ag-earn .ae-chart{gap:6px;padding:14px 12px}}
+.bd-pickrow{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.rt-card .rt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line);font-size:15px}
+.rt-card .rt-row:first-of-type{border-top:0}
+.rt-card .rate-field{display:flex;align-items:center;gap:6px}.rt-card .rate-input{width:84px;text-align:right}

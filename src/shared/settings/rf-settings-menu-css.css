@@ -1,0 +1,42 @@
+/* Settings menu: coloured icon tiles, live values, clearer groups */
+.sg-t{margin:0 8px 9px;font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.sg-row{min-height:66px;transition:background .18s var(--ease),transform .18s var(--ease)}
+.sg-row:active:not(.dis){transform:scale(.992)}
+.sg-ic{--tone:var(--teal);width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--tone) 16%,transparent);color:color-mix(in srgb,var(--tone) 80%,var(--ink))}
+.sg-ic.tn-teal{--tone:var(--teal)}.sg-ic.tn-amber{--tone:var(--amber)}.sg-ic.tn-rose{--tone:var(--red)}
+.sg-ic.tn-blue{--tone:#4F7BD9}.sg-ic.tn-violet{--tone:#8A6FD1}.sg-ic.tn-slate{--tone:#7A8794}
+.sg-ic svg{width:19px;height:19px}
+.sg-row .sg-tx{flex:1}
+.sg-val{margin-left:auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink-faint)}
+.sg-val.on{color:var(--teal-ink)}
+.sg-val.warn{padding:3px 10px;border-radius:99px;background:var(--amber-dim);color:var(--amber-ink);font-size:13px}
+.sg-val+.sg-chev{margin-left:4px}
+.sg-sub{font-size:13.5px;font-weight:450;color:var(--ink-soft)}
+/* reminders + team pages */
+.rm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.rm-tile{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.rm-tile b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rm-tile small{font-size:13px;color:var(--ink-soft)}
+.rm-tile.red b{color:var(--red-ink)}.rm-tile.amber b{color:var(--amber-ink)}
+.rm-row{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.sg>.rm-row:first-child{border-top:0}
+.rm-i{flex:1;min-width:0}
+.rm-i b{display:block;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm-i small{display:block;margin-top:1px;font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+.rm-chip{flex:none;padding:3px 9px;border-radius:99px;font-size:12.5px;font-weight:650}
+.rm-chip.over{background:var(--red-dim);color:var(--red-ink)}.rm-chip.soon{background:var(--amber-dim);color:var(--amber-ink)}
+.rm-btn{flex:none;height:34px;padding:0 15px;border:0;border-radius:99px;background:var(--teal);color:#fff;font:inherit;font-size:14px;font-weight:620;cursor:pointer;transition:transform .15s var(--ease),opacity .15s}
+.rm-btn:hover{opacity:.92}.rm-btn:active{transform:scale(.97)}
+.rm-btn.ghost{background:var(--panel-2);color:var(--ink)}
+.rm-btn.danger{background:var(--red-dim);color:var(--red-ink)}
+.rm-sel{flex:none;max-width:150px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);font:inherit;font-size:14px}
+.rm-ta{display:block;width:100%;box-sizing:border-box;min-height:104px;padding:14px 16px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15.5px;line-height:1.5;resize:vertical;outline:none}
+.rm-ta:focus{background:color-mix(in srgb,var(--teal) 6%,var(--panel))}
+.rm-tok{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid var(--line)}
+.rm-tok button{border:1px solid var(--line);background:var(--panel-2);color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;cursor:pointer}
+.rm-tok button:hover{border-color:var(--teal);color:var(--ink)}
+.rm-prev{padding:12px 16px;border-top:1px solid var(--line);background:var(--panel-2);font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.rm-prev i{display:block;margin-bottom:4px;font-style:normal;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.tm-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--teal),#1E4A44);color:#fff;font-size:14px;font-weight:650}
+.tm-av.off{background:var(--panel-2);color:var(--ink-faint);border:1px dashed var(--line)}
+@media(max-width:560px){.rm-row{flex-wrap:wrap}.rm-row .rm-i{flex:1 1 55%}.rm-sel{max-width:none;flex:1}}

@@ -1,0 +1,2 @@
+/* Google / Gmail sign-in is switched off: email + password only */
+#auth .auth-or,#auth #googleBtn{display:none!important}

@@ -1,0 +1,20 @@
+/* 12-month chart on phones: all twelve months fit on one screen, no sideways scrolling */
+.ov-tp-pct em{font-style:normal}
+@media (max-width:560px){
+  .ov-tp-plot.dense{gap:3px;padding:0}
+  .ov-tp-plot.dense .ov-tp-col{padding:0;min-width:0;border-radius:8px}
+  .ov-tp-plot.dense .ov-tp-bar{gap:6px}
+  .ov-tp-plot.dense .ov-tp-track{max-width:17px;border-radius:9px}
+  .ov-tp-plot.dense .ov-tp-fill{border-radius:8px}
+  .ov-tp-plot.dense .ov-tp-pct{font-size:11.5px;letter-spacing:-.03em}
+  .ov-tp-plot.dense .ov-tp-pct em{display:none}
+  .ov-tp-plot.dense .ov-tp-x{font-size:10.5px;letter-spacing:-.025em;white-space:nowrap;padding:9px 0 7px}
+  .ov-tp-plot.dense .ov-tp-x small{font-size:9.5px;letter-spacing:-.04em;color:rgba(255,255,255,.72)}
+}
+@media (max-width:360px){
+  .ov-tp-plot.dense{gap:2px}
+  .ov-tp-plot.dense .ov-tp-track{max-width:15px}
+  .ov-tp-plot.dense .ov-tp-pct{font-size:10.5px}
+  .ov-tp-plot.dense .ov-tp-x{font-size:9.5px}
+  .ov-tp-plot.dense .ov-tp-x small{font-size:8.5px}
+}

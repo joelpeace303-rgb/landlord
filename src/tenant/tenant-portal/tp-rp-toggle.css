@@ -1,0 +1,11 @@
+.tp-rp-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .15s}
+.tp-rp-btn:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tp-rp-btn .ht-l{display:grid;gap:3px}.tp-rp-btn .ht-l b{font-size:16px;font-weight:700}.tp-rp-btn .ht-l small{font-size:13px;color:var(--ink-soft)}
+.tp-rp-chev{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:21px;line-height:1;background:var(--teal);color:#fff;transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.tp-rp-btn[aria-expanded="true"] .tp-rp-chev{transform:rotate(90deg)}
+.tp-rp-btn:active{transform:scale(.99)}
+.tp-rp-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.32,.72,0,1)}
+.tp-rp-wrap.open{grid-template-rows:1fr}
+.tp-rp-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .3s}
+.tp-rp-wrap.open .tp-rp-in{opacity:1}
+.tp-rp-all{display:block;padding:14px 18px;text-align:center;font-weight:700;font-size:14px;color:var(--teal);text-decoration:none;border-top:1px solid var(--line)}

@@ -1,0 +1,1 @@
+xcDefaultDate(); renderStagedExpenses();

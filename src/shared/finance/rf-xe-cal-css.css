@@ -1,0 +1,21 @@
+.xe-calb{position:fixed;inset:0;z-index:10070;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.xe-calb.on{opacity:1}
+.xe-cal{width:100%;max-width:420px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:16px 16px 20px;transform:translateY(24px);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.xe-calb.on .xe-cal{transform:none}
+@media(min-width:700px){.xe-calb{align-items:center}.xe-cal{border-radius:26px}}
+.xe-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.xe-calh b{font-size:17px}
+.xe-cn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.xe-cn:disabled{opacity:.35;cursor:default}
+.xe-qk{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.xe-qk::-webkit-scrollbar{display:none}
+.xe-qk button{flex:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.xe-cw,.xe-cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.xe-cw span{font-size:11px;font-weight:700;color:var(--ink-soft);padding:4px 0}
+.xe-cd{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.xe-cd:disabled{opacity:.28;cursor:default}
+.xe-cd.t{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.xe-cd.h::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--amber,#E0A04A)}
+.xe-cd.in{background:color-mix(in srgb,var(--teal) 20%,transparent);border-radius:0}
+.xe-cd.s,.xe-cd.e{background:var(--teal);color:#fff;border-radius:12px}
+.xe-cd.in.s{border-radius:12px 0 0 12px}.xe-cd.in.e{border-radius:0 12px 12px 0}.xe-cd.s.e{border-radius:12px}
+.xe-cs{margin:12px 2px 10px;font-size:13.5px;font-weight:650;color:var(--ink-soft);text-align:center;min-height:20px}
+.xe-ca{display:flex;gap:10px}.xe-ca button{flex:1;height:46px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+.xe-ca .pri{background:linear-gradient(135deg,var(--teal),color-mix(in srgb,var(--teal) 72%,#000));color:#fff;border-color:transparent}.xe-ca .pri:disabled{opacity:.45}

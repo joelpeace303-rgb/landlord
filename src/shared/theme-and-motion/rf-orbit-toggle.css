@@ -1,0 +1,13 @@
+/* Theme toggle: the sun and moon ride a wheel. The sun sets on the left while the moon rises on the right. */
+.theme-switch{--w:92px!important;--h:40px!important;--p:5px!important}
+.theme-switch::after{display:block!important;content:'';position:absolute;z-index:0;pointer-events:none;
+  left:calc(var(--w)/2 - 38px);top:calc(var(--h)/2 + 27.7px - 38px);width:76px;height:76px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.5);transform:rotate(0deg);transition:transform .9s cubic-bezier(.34,1.25,.5,1),border-color .4s ease}
+.theme-switch.dark::after{transform:rotate(-93.7deg);border-color:rgba(190,205,255,.4)}
+.theme-switch .theme-switch-thumb{left:calc(var(--w)/2)!important;top:calc(var(--h)/2 + 27.7px)!important;width:0!important;height:0!important;border-radius:0!important;
+  transform:rotate(0deg)!important;transition:transform .9s cubic-bezier(.34,1.25,.5,1)!important}
+.theme-switch.dark .theme-switch-thumb{transform:rotate(-93.7deg)!important}
+.theme-switch .theme-switch-thumb .ic{inset:auto!important;left:calc(var(--t)/-2)!important;top:calc(var(--t)/-2)!important;width:var(--t)!important;height:var(--t)!important;opacity:1!important;transition:none!important}
+.theme-switch .theme-switch-thumb .ic-sun{transform:rotate(-43.2deg) translateY(-38px)!important}
+.theme-switch .theme-switch-thumb .ic-moon{transform:rotate(136.8deg) translateY(-38px)!important}
+@media (prefers-reduced-motion:reduce){.theme-switch .theme-switch-thumb,.theme-switch::after{transition-duration:.01s!important}}

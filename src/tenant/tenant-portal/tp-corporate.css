@@ -1,0 +1,57 @@
+/* TENANT PORTAL, corporate look: flat surfaces, hairline borders, one solid teal accent, no textures or glows */
+.tp2{--corp-r:14px;--corp-sh:0 1px 2px rgba(15,23,42,.06),0 1px 1px rgba(15,23,42,.04)}
+html[data-theme="dark"] .tp2{--corp-sh:0 1px 2px rgba(0,0,0,.4)}
+.tp2 .tp-cols:not(.pay) .tp-c1>.panel,.tp2 .tp-cols:not(.pay) .tp-c2>.panel,.tp2 .tp-cols:not(.pay) .tp-tiles>*{
+  --ink:unset;--ink-soft:unset;--line:unset;--panel:unset;--panel-2:unset;--teal-ink:unset;--acc:var(--teal);
+  color:var(--ink)!important;background:var(--panel)!important;background-image:none!important;
+  border:1px solid var(--line)!important;border-radius:var(--corp-r)!important;box-shadow:var(--corp-sh)!important}
+.tp2 .tp-cols:not(.pay) .tp-tiles>*{border-radius:12px!important}
+.tp2 .tp-cols:not(.pay) .tp-tiles>*:hover{background:var(--panel-2)!important}
+.tp2 .tp-cols:not(.pay) .tp-c2>.panel b,.tp2 .tp-cols:not(.pay) .tp-c1>.panel b,.tp2 .tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) .tp-ct b,.tp2 .tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) .tp-amt{color:var(--ink)!important}
+.tp2 .tp-cols:not(.pay) .tp-c2>.panel a,.tp2 .tp-cols:not(.pay) .tp-c2>.panel .tp-link{color:var(--teal-ink)!important}
+.tp2 .tp-cols:not(.pay) .tp-tiles span,.tp2 .tp-cols:not(.pay) .tp-c2 .tp-ci{background:var(--teal-dim)!important;color:var(--teal-ink)!important}
+.tp2 .tp-cols:not(.pay) .tp-tiles>* *{color:inherit}
+.tp2 .tp-cols:not(.pay) .tp-c2>.panel button,.tp2 .tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) button{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none}
+.tp2 .tp-cols:not(.pay) .tp-c2>.panel button:hover{background:var(--panel-2)!important}
+.tp2 .tp-cols:not(.pay) .tp-c2>.panel .tp-chip,.tp2 .tp-cols:not(.pay) .tp-c2>.panel [class*="held"]{background:var(--teal-dim)!important;color:var(--teal-ink)!important;border:0}
+.tp2 .tp-rp-btn .ht-l small{color:var(--ink-soft)!important}.tp2 .tp-rp-btn:hover{background:var(--panel-2)}
+.tp2 .tp-rp-chev{background:var(--teal)!important;color:#fff!important}
+/* rent card: flat solid deep teal */
+.tp2 .tp-hero2{background:#134A42!important;background-image:none!important;border:1px solid #0E3B35!important;border-radius:var(--corp-r)!important;box-shadow:var(--corp-sh)!important}
+/* payments list: plain rows */
+.tp2 .tp-listp .tp-pr{color:var(--ink);background:var(--panel)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:12px;box-shadow:none!important;filter:none!important}
+.tp2 .tp-listp .tp-pr::before,.tp2 .tp-listp .tp-pr::after{display:none!important}
+.tp2 .tp-listp .tp-pr:hover{transform:none;background:var(--panel-2)!important;border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+.tp2 .tp-listp .tp-mt::before{background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}
+.tp2 .tp-listp .tp-mt::after{background:var(--panel);box-shadow:none}
+.tp2 .tp-listp .tp-mt b{color:var(--ink)}.tp2 .tp-listp .tp-mt small{color:var(--ink-soft);opacity:1}
+.tp2 .tp-listp .tp-pr .tp-chip.sm{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tp2 .tp-listp .tp-pr .tp-chip.sm:before{box-shadow:none}
+.tp2 .tp-listp .tp-pr.s-Paid{--dot:#2E9E7C}.tp2 .tp-listp .tp-pr.s-Partpaid{--dot:#C98A2B}.tp2 .tp-listp .tp-pr.s-Unpaid{--dot:#D0503F}
+.tp2 .tp-listp .tp-pr .tp-pm small,.tp2 .tp-listp .tp-pr .tp-pa small,.tp2 .tp-listp .tp-pr.s-Partpaid .tp-pa small,.tp2 .tp-listp .tp-pr.s-Unpaid .tp-pa small{color:var(--ink-soft)!important;font-weight:500}
+.tp2 .tp-listp .tp-pr .tp-pa b{color:var(--ink)}
+.tp2 .tp-listp .tp-pr .tp-rc{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tp2 .tp-listp .tp-pr .tp-rc:hover{background:var(--panel);color:var(--teal-ink);border-color:var(--teal)}
+.tp2 .tp-listp .tp-fl button{background:var(--panel)!important;box-shadow:none!important;border-radius:10px!important}
+.tp2 .tp-listp .tp-fl button.on{background:var(--teal)!important;background-image:none!important;border-color:var(--teal)!important;color:#fff!important}
+.tp2 .tp-listp .tp-yd i.g{background:#2E9E7C}.tp2 .tp-listp .tp-yd i.a{background:#C98A2B}.tp2 .tp-listp .tp-yd i.r{background:#D0503F}
+.tp2 .tp-listp .tp-yh{background:var(--panel)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tp2 .tp-listp .tp-yh b{font-size:18px!important}
+.tp2 .panel.tp-card,.tp2 .panel.tp-toolp,.tp2 .tm-card{border-radius:var(--corp-r)!important;box-shadow:var(--corp-sh)!important}
+/* messages */
+.tp2.tm .tm-top{background:var(--panel)!important;background-image:none!important;border-bottom:1px solid var(--line);padding:12px 14px}
+.tp2.tm .tm-seg{background:var(--panel-2);border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:12px}
+.tp2.tm .tm-seg button{color:var(--ink);border-radius:9px}.tp2.tm .tm-seg small{color:var(--ink-soft)}
+.tp2.tm .tm-seg button.on{background:var(--panel);color:var(--ink);box-shadow:var(--corp-sh);outline:1px solid var(--line)}
+.tp2.tm .tm-seg button.on small{color:var(--ink-soft)}
+.tp2.tm .tm-seg .tm-av,.tp2.tm .tm-seg button.on .tm-av{background:var(--teal);border:0;color:#fff}.tp2.tm .tm-seg .tm-av.c,.tp2.tm .tm-seg button.on .tm-av.c{background:#8A6A3B}
+.tp2.tm .tm-thread{background:var(--bg)}
+.tp2.tm .tm-b{background:var(--teal)!important;background-image:none!important;box-shadow:none;border-radius:14px 14px 3px 14px}
+.tp2.tm .tm-tag{background:rgba(255,255,255,.2);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tp2.tm .tm-ei{background:var(--teal-dim);background-image:none;color:var(--teal-ink);border:0;box-shadow:none;border-radius:50%;width:56px;height:56px}
+.tp2.tm .tm-comp{background:var(--panel)}
+.tp2.tm .tm-cats button{border-radius:8px!important;background:var(--panel)!important;box-shadow:none!important}
+.tp2.tm .tm-cats button.on{background:var(--teal)!important;background-image:none!important;border-color:var(--teal)!important;color:#fff!important}
+.tp2.tm .tm-row textarea{border-radius:10px!important;box-shadow:none!important;background:var(--panel)!important}
+.tp2.tm .tm-send{border-radius:10px;background:var(--teal);background-image:none;box-shadow:none}
+.tp2.tm .tm-card{border-radius:var(--corp-r)!important}

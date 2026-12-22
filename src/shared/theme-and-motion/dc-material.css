@@ -1,0 +1,15 @@
+/* Deposit cards: textured teal / amber / red like the heroes */
+.dc-tile{border:none!important;color:#fff!important;box-shadow:0 10px 26px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)!important;overflow:hidden}
+.dc-tile:hover{box-shadow:0 16px 32px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.dc-tile.held{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#1B5A51,#236B60 55%,#2E8472)!important}
+.dc-tile.done{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#1B5A51,#236B60 55%,#2E8472)!important;opacity:.78}
+.dc-tile.none,.dc-tile.leave{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#5A421C,#76562A 55%,#936C38)!important}
+.dc-tile.evac{background:radial-gradient(260px 160px at 90% -10%,rgba(255,255,255,.2),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px),linear-gradient(135deg,#5E211B,#7C2F26 55%,#9B4033)!important}
+.dc-tile .dc-u,.dc-tile .dc-n,.dc-tile .dc-a,.dc-tile .dc-kv b,.dc-tile .dc-add b,.dc-tile .dc-go{color:#fff!important}
+.dc-tile .dc-lab,.dc-tile .dc-kv,.dc-tile .dc-kv span,.dc-tile .dc-foot,.dc-tile .dc-foot>span:first-child,.dc-tile .dc-add small{color:rgba(255,255,255,.76)!important}
+.dc-tile.none .dc-u{opacity:1!important}
+.dc-tile .dc-st{color:#fff!important;background:rgba(0,0,0,.2)!important;border:1px solid rgba(255,255,255,.28)!important}
+.dc-tile .dc-av,.dc-tile .dc-add i{background:rgba(255,255,255,.18)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.dc-tile .dc-meter{background:rgba(0,0,0,.25)!important}
+.dc-tile .dc-meter i{background:#fff!important}
+.dc-tile .dc-foot{border-color:rgba(255,255,255,.18)!important}

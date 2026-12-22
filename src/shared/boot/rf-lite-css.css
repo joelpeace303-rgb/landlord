@@ -1,0 +1,6 @@
+html.rf-lite *,html.rf-lite *::before,html.rf-lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.rf-lite [class*="ts-"] *,html.rf-lite [class*="ts-"]{animation:none!important}
+html.rf-lite #ai-fab:not(.ai-live):not(.ai-listen):not(.ai-conv),html.rf-lite #ai-fab:not(.ai-live):not(.ai-listen):not(.ai-conv) *,html.rf-lite .f-e,html.rf-lite .fl-con::after,html.rf-lite .sp-pulse,html.rf-lite .as-float{animation:none!important}
+html.rf-lite .page-fade,html.rf-lite .exl-card,html.rf-lite #app.active,html.rf-lite #app.active .sidebar{animation-duration:.01s!important;animation-delay:0s!important}
+html.rf-lite .panel,html.rf-lite .stat-card,html.rf-lite .exl-card,html.rf-lite .plot-card{box-shadow:none!important}
+html.rf-lite *{scroll-behavior:auto!important}

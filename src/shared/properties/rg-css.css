@@ -1,0 +1,17 @@
+.rg-body{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:20px;align-items:center}
+.rg-donut{width:210px;height:210px;border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative}
+.rg-in{width:150px;height:150px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 1px var(--line)}
+.rg-in small{font-size:12px;color:var(--ink-soft)}
+.rg-in b{font-size:21px;font-weight:720;letter-spacing:-.02em;color:var(--teal-ink);font-variant-numeric:tabular-nums;margin:2px 0}
+.rg-in span{font-size:11.5px;color:var(--ink-faint);max-width:120px;line-height:1.25}
+.rg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rg-card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic tx am" "bar bar bar";gap:10px 12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel-2);opacity:0;animation:rowIn .45s var(--ease-soft) forwards}
+.rg-card.pay{background:color-mix(in srgb,var(--c) 12%,var(--panel));border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.rg-ic{grid-area:ic;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.rg-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rg-tx{grid-area:tx;min-width:0}.rg-tx b{display:block;font-size:14.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-tx small,.rg-am small{display:block;font-size:12px;color:var(--ink-soft);margin-top:1px}
+.rg-am{grid-area:am;text-align:right}.rg-am b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--red-ink)}
+.rg-card.pay .rg-am b{color:var(--teal-ink)}
+.rg-bar{grid-area:bar;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.rg-bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+@media (max-width:860px){.rg-body{grid-template-columns:1fr;padding:16px}.rg-list{grid-template-columns:1fr}.rg-donut{width:190px;height:190px}.rg-in{width:136px;height:136px}}

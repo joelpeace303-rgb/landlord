@@ -1,0 +1,8 @@
+/* tenant risk cards: half-circle gauge instead of the bar */
+.rkc-mid{justify-content:center;padding:6px 0 0}
+.rkc .rk-gauge{width:156px}
+.rkc .rk-gauge path{stroke-width:11}
+.rkc .rk-g-track{stroke:color-mix(in srgb,var(--ink) 11%,transparent)}
+.rkc .rk-g-num b{font-size:30px;color:var(--ac)}
+.rkc .rk-g-num span{font-size:12px;color:var(--ink-faint);display:block;margin-top:2px}
+.rkc-foot{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);padding-top:10px}

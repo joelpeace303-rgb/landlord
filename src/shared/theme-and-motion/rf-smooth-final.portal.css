@@ -1,0 +1,55 @@
+/* ============ AI ASSISTANT IN THE CARETAKER AND TENANT SCREENS ============
+   Those screens are drawn full-screen by the portal layer (#rs-root) which sits above everything, so the assistant button
+   and its chat window were hidden underneath it. Lift them above it: same button, same chat as the landlord's. */
+body.rs-on #ai-fab,body.rs-on #tqa-fab{z-index:2147483200!important}
+body.rs-on #ai-panel,body.rs-on #tqa-panel,body.rs-on #ai-cap{z-index:2147483190!important}
+@media(max-width:899px){
+  /* keep the button clear of the portal's bottom menu */
+  body.rs-on #ai-fab,body.rs-on #tqa-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+  body.rs-on #ai-panel,body.rs-on #tqa-panel{bottom:calc(158px + env(safe-area-inset-bottom,0px))!important}
+}
+/* ============ SMOOTHNESS (fewer expensive paints) ============ */
+/* blur behind the sidebar / bars / floating panels is repainted on every scroll frame: use a solid soft surface instead */
+.sidebar,.mobile-topbar,#ai-panel,#lv,#tqa-panel,#pm,#rfs-ask,#rfBN{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.mobile-topbar,#rfBN{background:color-mix(in srgb,var(--panel) 96%,transparent)!important}
+/* full-screen dim layers: keep the dim, drop the blur (blurring the whole screen is what makes popups stutter) */
+.modal-overlay,#rf-dlg,#rfAdd,#ptView,#tenInfo,#rfExpPop,#rf-imp,#rf-care,#mf-pop,#mf-pop.on,.lh-ov,.lh-ov.on,#rfKeep{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.modal-overlay,#rf-dlg,#rfAdd,#ptView,#tenInfo,#rf-imp,#rf-care,#rfKeep{background-color:rgba(0,0,0,.58)}
+/* while the page is scrolling: no hover work, no running decorations */
+html.rf-scrolling #main{pointer-events:none}
+html.rf-scrolling #main *,html.rf-scrolling #main *::before,html.rf-scrolling #main *::after{animation-play-state:paused!important}
+/* the glide-in should only play once per page, and only transform/opacity (GPU) */
+#main .page-fade>*,#main #ovArea>*{will-change:auto}
+/* cheaper hover everywhere in the tables/cards */
+#tenantsPanel tbody tr,.panel.rg .rg-card,.bd-row{transition:background-color .14s ease,border-color .14s ease}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:auto} }
+
+/* ============ LANDLORD COLLECTIONS: same textured material as "Where your rent goes" ============ */
+html #tenantsPanel{
+  background-color:color-mix(in srgb,var(--panel) 89%,#000)!important;
+  background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px)!important;
+  border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;
+  box-shadow:0 18px 40px -26px rgba(4,9,24,.28)!important;
+}
+:root[data-theme="dark"] #tenantsPanel{box-shadow:0 18px 40px -26px rgba(0,0,0,.6)!important}
+html #tenantsPanel .panel-head{background:none!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+html #tenantsPanel .ov-count{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+html #tenantsPanel thead th{background:color-mix(in srgb,#000 5%,transparent)!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+html #tenantsPanel tbody td{border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+html #tenantsPanel tbody tr:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+html #tenantsPanel .acct-code,html #tenantsPanel .hs-chip,html #tenantsPanel .plot-pill{background:color-mix(in srgb,var(--ink) 8%,transparent)!important}
+html #tenantsPanel .filter-chip:not(.active),html #tenantsPanel .plot-filter .filter-chip:not(.active){background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+html #tenantsPanel #tenQ{background-color:color-mix(in srgb,var(--ink) 5%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 10%,transparent)!important}
+/* phones: every tenant card is a small textured tile like the tiles in "Where your rent goes" */
+@media (max-width:700px){
+  html #tenantsPanel .responsive-table tbody tr,html #tenantsPanel .ten-m tbody tr.ten-row{
+    background-color:color-mix(in srgb,var(--ink) 4%,transparent)!important;
+    background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3%,transparent) 0 2px,transparent 2px 4px)!important;
+    border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important;
+    box-shadow:none!important;
+  }
+}

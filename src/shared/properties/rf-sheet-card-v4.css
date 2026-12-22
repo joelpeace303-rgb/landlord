@@ -1,0 +1,20 @@
+/* same material as the Overview cards: coloured gradient, soft highlights, white ring and text */
+.lh-tr{color:#fff;border:none;overflow:hidden;box-shadow:0 12px 26px -16px rgba(0,0,0,.7);background:linear-gradient(135deg,#1E4A44 0%,#2E6B62 40%,#3C8577 75%,#5DA895 100%)}
+.lh-tr.s-partial{background:linear-gradient(130deg,#6B4A1E 0%,#B5834A 55%,#8A5F2E 100%)}
+.lh-tr.s-overdue{background:linear-gradient(130deg,#5E1F1A 0%,#9B3A2E 55%,#B5834A 130%)}
+.lh-tr::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px 150px at 90% -30%,rgba(255,255,255,.24),transparent 60%),radial-gradient(200px 140px at -10% 130%,rgba(255,255,255,.12),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)}
+.lh-tr>*{position:relative}
+.lh-av{background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0)}
+.lh-av b{background:rgba(20,30,28,.55);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lh-s-paid .lh-av b{}
+.lh-ti>b{color:#fff}
+.lh-ti small{color:rgba(255,255,255,.82)}
+.lh-unit{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.16)}
+.lh-pb{background:rgba(255,255,255,.25)}.lh-pb i{background:#fff}
+.lh-tm>b{color:#fff}
+.lh-tm small{color:rgba(255,255,255,.82)}
+.lh-rem{color:#fff;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.16)}
+.lh-rem:hover{background:rgba(255,255,255,.28)}
+.lh-go{color:#fff;opacity:.8}
+.lh-tr:focus-visible{outline-color:#fff}
+.lh-tr:active{filter:brightness(1.08)}

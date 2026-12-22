@@ -1,0 +1,7 @@
+/* Theme toggle: calmer sun and sky, less glare */
+.theme-switch{background:linear-gradient(160deg,#6c9fc9 0%,#98bfdc 62%,#bfd7e8 100%)}
+.theme-switch-thumb .ic-sun{
+  background:radial-gradient(circle at 36% 30%,#fdf0c8 0%,#efcf84 55%,#dba04a 100%);
+  box-shadow:0 0 0 calc(var(--t)*.05) rgba(226,176,84,.16), 0 0 calc(var(--t)*.22) rgba(219,160,74,.32)
+}
+.ts-day .cl{opacity:.8}.ts-day .cl.sm{opacity:.55}

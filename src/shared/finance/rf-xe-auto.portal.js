@@ -1,0 +1,1 @@
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#navItems,.bottom-nav,#bnav,[class*=bnav]")) window.__xeNoAuto=false; },true);

@@ -1,0 +1,23 @@
+/* phones: Tenants page cards, cleaner surface, clear header, tidy details grid */
+@media (max-width:700px){
+  #tenantsPanel .ten-m tbody tr.ten-row{padding:18px 18px 16px!important;margin:0 0 14px!important;border-radius:24px!important;border:1px solid var(--line)!important;
+    background-color:var(--panel)!important;background-image:linear-gradient(90deg,#1B5A51,#2E8472)!important;background-repeat:no-repeat!important;background-size:100% 4px!important;background-position:top!important;
+    box-shadow:0 18px 34px -24px rgba(0,0,0,.55)!important;column-gap:16px!important;row-gap:0!important;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .25s}
+  #tenantsPanel .ten-m tbody tr.ten-row:hover{transform:translateY(-2px)}
+  #tenantsPanel .ten-m tbody tr.ten-row:active{transform:scale(.985)}
+  #tenantsPanel .ten-m tbody td[data-label="Tenant"]{padding-right:78px!important;gap:14px}
+  #tenantsPanel .ten-m .t-av{flex:0 0 48px;width:48px;height:48px;font-size:15px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+  #tenantsPanel .ten-m .t-nm{font-size:19px;font-weight:720;letter-spacing:-.01em}
+  #tenantsPanel .ten-m tbody td[data-label="House"]{top:20px;right:18px}
+  #tenantsPanel .ten-m .hs-chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:99px;border:0!important;font-size:13px;font-weight:700;color:var(--teal-ink,var(--teal))!important;background:color-mix(in srgb,var(--teal) 16%,transparent)!important}
+  #tenantsPanel .ten-m .hs-chip::before{content:"Unit ";font-weight:600;opacity:.75;margin-right:3px}
+  #tenantsPanel .ten-m tbody td[data-label="Plot"]{margin:12px 0 4px}
+  #tenantsPanel .ten-m tbody td[data-label="Plot"]::before{display:none}
+  #tenantsPanel .ten-m td[data-label="Plot"] .plot-pill{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:650;background:var(--panel-2)!important;border:1px solid var(--line)!important}
+  #tenantsPanel .ten-m tbody td[data-label="Phone"],#tenantsPanel .ten-m tbody td[data-label="Moved in"],
+  #tenantsPanel .ten-m tbody td[data-label="Deposit"],#tenantsPanel .ten-m tbody td[data-label="Deposit paid on"]{padding:13px 0 0!important;margin-top:13px;border-top:1px solid var(--line)!important;font-size:15.5px;font-weight:650}
+  #tenantsPanel .ten-m tbody td[data-label="Deposit"],#tenantsPanel .ten-m tbody td[data-label="Deposit paid on"]{margin-top:2px;border-top:1px dashed var(--line)!important}
+  #tenantsPanel .ten-m tbody td[data-label="Phone"],#tenantsPanel .ten-m tbody td[data-label="Moved in"]{margin-top:12px}
+  #tenantsPanel .ten-m tbody tr.ten-row td::before{font-size:10.5px!important;letter-spacing:.1em!important;margin-bottom:4px!important}
+}
+@media(prefers-reduced-motion:reduce){#tenantsPanel .ten-m tbody tr.ten-row{transition:none}}

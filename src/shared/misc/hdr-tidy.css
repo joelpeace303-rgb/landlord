@@ -1,0 +1,8 @@
+/* header: one tidy row (theme toggle + avatar). Sign out lives in the avatar menu. */
+.signout-btn,.desktop-signout,.desktop-signout-btn{display:none!important}
+.mobile-topbar .topbar-theme{margin-left:auto}
+@media (min-width:901px){
+  .desktop-theme-switch{top:20px!important;right:82px!important}
+  .desktop-av{top:20px!important;right:24px!important;width:46px!important;height:46px!important;font-size:16.5px!important}
+}
+#pm button[data-m=out]{color:var(--red-ink)}

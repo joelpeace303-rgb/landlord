@@ -1,0 +1,7 @@
+/* phones: tighter space above the page title and between the title and the first card */
+@media (max-width:700px){
+  #main{padding-top:10px!important}
+  #main .page-fade>.topline:first-child{margin-bottom:14px}
+  #main .topline .ov-sub{margin-top:3px;line-height:1.35}
+  #main .topline:has(> .rf-addbtn){margin-bottom:14px}
+}

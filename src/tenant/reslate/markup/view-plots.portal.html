@@ -1,0 +1,44 @@
+    <!-- ========================================================= -->
+    <!-- STEP 1: PLOT SELECTION (Centered floating card)            -->
+    <!-- ========================================================= -->
+    <section id="view-plots" class="flex-1 flex flex-col items-center justify-center p-3 sm:p-6 lg:p-10 min-h-[100dvh]">
+        <div class="w-full max-w-[820px] bg-white rounded-[1.75rem] sm:rounded-[2.25rem] shadow-float border border-black/[0.04] overflow-hidden flex flex-col max-h-[92dvh] animate-fade-up">
+            <!-- Header -->
+            <div class="p-6 sm:p-8 border-b border-black/[0.04] bg-white">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-soft text-[#8C6D23] text-[11px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        RentFlow Access
+                    </div>
+                    <button
+                        onclick="openCaretakerPortal()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface hover:bg-espresso hover:text-white text-ink text-xs font-semibold transition-all duration-200 active:scale-95"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/>
+                        </svg>
+                        Caretaker Portal
+                    </button>
+                </div>
+                <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-ink">Tenant Access</h1>
+                <p class="text-sm text-ink-muted mt-1">Select your estate or plot to access your portal</p>
+            </div>
+
+            <!-- Plot Cards Stack -->
+            <div id="plots-list" class="flex-1 overflow-y-auto custom-scroll p-6 sm:p-8 space-y-5 bg-[#FAF9F7]">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 sm:px-8 py-4 sm:py-5 bg-white border-t border-black/[0.04] flex items-center justify-between text-xs text-ink-subtle pb-safe">
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                    </svg>
+                    Caretaker Universal Link
+                </span>
+                <span>Step 1 of 2</span>
+            </div>
+        </div>
+    </section>
+

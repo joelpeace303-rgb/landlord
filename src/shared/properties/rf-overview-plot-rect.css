@@ -1,0 +1,16 @@
+/* Overview plot cards: wide rectangles, one per row */
+.plot-grid:not(:has(.pp)){grid-template-columns:1fr;gap:14px}
+.plot-card.pc2:not(.pp){display:grid;grid-template-columns:minmax(210px,.9fr) minmax(250px,1.5fr) auto;grid-template-areas:"top amt foot" "loc seg foot" "loc mix foot";align-items:center;column-gap:34px;row-gap:0;padding:20px 26px;border-radius:18px}
+.plot-card.pc2:not(.pp)>.plot-top{grid-area:top;margin:0}
+.plot-card.pc2:not(.pp)>.plot-loc{grid-area:loc;align-self:start;margin:8px 0 0 53px}
+.plot-card.pc2:not(.pp)>.plot-loc.edit,.plot-card.pc2:not(.pp)>.plot-loc.add{margin-left:47px}
+.plot-card.pc2:not(.pp)>.plot-amt{grid-area:amt;margin:0}
+.plot-card.pc2:not(.pp)>.pc-seg{grid-area:seg;margin-top:10px}
+.plot-card.pc2:not(.pp)>.ov-mix{grid-area:mix;margin-top:9px}
+.plot-card.pc2:not(.pp)>.pc-foot{grid-area:foot;flex-direction:column;justify-content:center;gap:16px;margin:0;padding:0 0 0 30px;border-top:0;border-left:1px dashed rgba(255,255,255,.28);min-width:150px;align-self:stretch}
+.plot-card.pc2:not(.pp)>.pc-foot span:last-child{text-align:left}
+@media(max-width:760px){
+  .plot-card.pc2:not(.pp){grid-template-columns:1fr;grid-template-areas:"top" "loc" "amt" "seg" "mix" "foot";padding:18px}
+  .plot-card.pc2:not(.pp)>.plot-amt{margin-top:12px}
+  .plot-card.pc2:not(.pp)>.pc-foot{flex-direction:row;justify-content:space-between;padding:12px 0 0;margin-top:14px;border-left:0;border-top:1px dashed rgba(255,255,255,.28);min-width:0}
+}

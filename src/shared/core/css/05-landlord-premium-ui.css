@@ -1,0 +1,58 @@
+/* ---------- Landlord premium UI ---------- */
+.page-fade{animation:pageFade .5s var(--ease-soft)}
+@keyframes pageFade{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+.lord-hero{
+  position:relative; overflow:hidden; border-radius:var(--radius-lg); padding:28px 30px;
+  margin-bottom:22px; color:#fff; box-shadow:var(--shadow-lg);
+  background:linear-gradient(135deg,#1E4A44 0%,#2E6B62 40%,#3C8577 75%,#5DA895 100%);
+}
+@keyframes heroShift{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+.lord-hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(420px 260px at 85% -20%, rgba(255,255,255,.28), transparent 60%),
+             radial-gradient(320px 220px at -10% 120%, rgba(255,255,255,.14), transparent 60%);
+}
+.lord-hero-row{position:relative; display:flex; align-items:center; gap:26px; flex-wrap:wrap}
+.lord-ring{width:112px;height:112px;border-radius:50%;flex-shrink:0;position:relative}
+.lord-ring-hole{
+  position:absolute; inset:14px; border-radius:50%;
+  background:rgba(20,40,36,.35); backdrop-filter:blur(6px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.lord-ring-pct{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.lord-ring-sub{font-size:12px;opacity:.8;margin-top:1px;letter-spacing:.01em}
+.lord-hero-main{flex:1; min-width:180px}
+.lord-hero-label{font-size:14px;opacity:.82;font-weight:520;margin-bottom:4px}
+.lord-hero-value{font-size:37.5px;font-weight:700;letter-spacing:-.03em}
+.lord-hero-stats{display:flex; gap:28px; margin-top:16px; flex-wrap:wrap}
+.lord-hero-stat .n{font-size:18.5px;font-weight:660;letter-spacing:-.01em}
+.lord-hero-stat .l{font-size:13px;opacity:.78;margin-top:2px}
+
+.net-hero{
+  position:relative; overflow:hidden; border-radius:var(--radius-lg); padding:30px 32px;
+  margin-bottom:22px; color:#fff; box-shadow:var(--shadow-lg); text-align:center;
+  background:linear-gradient(135deg,#B5834A 0%,#8A5F2E 45%,#2E6B62 100%);
+}
+.net-hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(380px 240px at 15% -10%, rgba(255,255,255,.25), transparent 60%);
+}
+.net-hero-label{position:relative;font-size:14.5px;opacity:.85;font-weight:540;letter-spacing:.01em}
+.net-hero-value{position:relative;font-size:40px;font-weight:720;letter-spacing:-.03em;margin-top:6px}
+.net-hero-sub{position:relative;font-size:13.5px;opacity:.78;margin-top:6px}
+.agent-hero{
+  position:relative; overflow:hidden; border-radius:var(--radius-lg); padding:28px 30px;
+  margin-bottom:22px; color:#fff; box-shadow:var(--shadow-lg);
+  background:linear-gradient(125deg,#151A22 0%,#23404A 35%,#2E6B62 68%,#B5834A 130%);
+}
+.agent-hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(420px 260px at 88% -18%, rgba(255,255,255,.22), transparent 60%),
+             radial-gradient(320px 220px at -10% 120%, rgba(255,255,255,.12), transparent 60%);
+}
+.split-bar{display:flex;height:10px;border-radius:100px;overflow:hidden;margin-top:18px;position:relative;background:rgba(255,255,255,.18)}
+.split-seg{height:100%}
+.split-legend{position:relative;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;opacity:.92}
+.split-legend span{display:inline-flex;align-items:center;gap:5px}
+.split-legend .dot{width:7px;height:7px;border-radius:50%}
+

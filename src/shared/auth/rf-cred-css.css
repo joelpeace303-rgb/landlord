@@ -1,0 +1,7 @@
+.rf-cred{display:grid;gap:10px;margin:2px 0 4px}
+.rf-cred-box{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2)}
+.rf-cred-box small{display:block;font-size:12px;color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase}
+.rf-cred-box b{display:block;font-size:16px;font-weight:620;word-break:break-all;font-variant-ligatures:none;user-select:all}
+.rf-cred-box>div{flex:1;min-width:0}
+.rf-cred-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rf-cred-acts .rm-btn{height:38px}

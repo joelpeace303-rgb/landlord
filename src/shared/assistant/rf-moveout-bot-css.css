@@ -1,0 +1,3 @@
+.mb-card{margin:8px 0 4px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:left}
+.mb-r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}.mb-r:last-child{border-bottom:0}.mb-r span:first-child{color:var(--ink-soft)}.mb-r span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.mb-r b.g{color:var(--teal-ink);font-size:15px}.mb-r b.r{color:var(--red-ink);font-size:15px}

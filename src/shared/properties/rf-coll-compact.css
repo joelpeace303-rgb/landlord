@@ -1,0 +1,10 @@
+/* Rent collection hero: smaller, tighter */
+#collHero.coll-hero{padding:16px 22px 14px!important;border-radius:20px!important}
+#collHero .net-hero-label{font-size:12.5px;margin:0}
+#collHero .net-hero-value{font-size:28px!important;margin-top:2px;line-height:1.15}
+#collHero .net-hero-sub{font-size:12px;margin-top:3px}
+#collHero .split-bar{height:8px!important;margin-top:10px!important;gap:2px!important}
+#collHero .exp-legend{gap:6px;margin-top:10px}
+#collHero .exp-legend-item{font-size:12px;padding:4px 10px;gap:6px}
+#collHero .ch-pill .dot{width:8px!important;height:8px!important}
+@media (max-width:560px){#collHero.coll-hero{padding:14px 14px 12px!important}#collHero .net-hero-value{font-size:25px!important}}

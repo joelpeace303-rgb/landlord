@@ -1,0 +1,13 @@
+/* tenant portal polish */
+@media(max-width:899px){
+  body.role-tenant #tqa-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;width:56px;height:56px;right:14px}
+  body.role-tenant #tqa-fab .ai-orb{font-size:44px}
+  body.role-tenant #tqa-panel{left:8px!important;right:8px!important;width:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;height:min(76dvh,640px)!important;background:var(--panel)!important;backdrop-filter:none!important}
+  body.role-tenant #main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+body.role-tenant #tqa-panel{background:var(--panel)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.role-tenant .tp-hero2 .tp-pay{box-shadow:0 14px 28px -14px rgba(0,0,0,.55);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+body.role-tenant .tp-hero2 .tp-pay:active{transform:scale(.98)}
+body.role-tenant .tp-card,body.role-tenant .tp-tiles>*{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){body.role-tenant .tp-tiles>*:hover{transform:translate3d(0,-2px,0)}}
+body.role-tenant .tp-tiles>*:active{transform:scale(.97)}

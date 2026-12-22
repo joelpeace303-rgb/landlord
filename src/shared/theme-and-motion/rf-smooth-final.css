@@ -1,0 +1,12 @@
+@keyframes rfStageIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes rfMainIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+#app.rf-stage-in,#auth.rf-stage-in{animation:rfStageIn .5s cubic-bezier(.22,.61,.36,1) both}
+#main.rf-main-in{animation:rfMainIn .32s cubic-bezier(.22,.61,.36,1) both}
+.nav-item,.btn,button,.list-row,.filter-chip,.theme-switch{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease,opacity .2s ease}
+.btn:active,button:active{transform:scale(.98)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (prefers-reduced-motion:reduce){
+  #app.rf-stage-in,#auth.rf-stage-in,#main.rf-main-in{animation:none!important}
+  html.rf-pre-go body{transition:none}html{scroll-behavior:auto}
+}

@@ -1,0 +1,39 @@
+/* one calm entrance per page: the children stagger in, so the wrapper itself no longer animates (it used to stack three animations) */
+.page-fade{animation:none!important}
+#main.rf-main-in{animation:rfMainFade .22s ease both!important}
+@keyframes rfMainFade{from{opacity:.0}to{opacity:1}}
+/* dialogs: fade the backdrop, pop the card, slide up as a sheet on phones */
+@keyframes rfFade{from{opacity:0}to{opacity:1}}
+@keyframes rfPop{from{opacity:0;transform:translate3d(0,14px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rfSheet{from{opacity:.6;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+@keyframes rfOutBack{to{opacity:0}}
+@keyframes rfOutCard{to{opacity:0;transform:translate3d(0,10px,0) scale(.98)}}
+#rf-dlg{animation:rfFade .2s ease both;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overscroll-behavior:contain}
+#rf-dlg .rf-card{animation:rfPop .3s cubic-bezier(.2,.9,.3,1.1) both}
+#rfAdd .rfa-card{animation:rfPop .3s cubic-bezier(.2,.9,.3,1.1) both}
+.rf-ghost{pointer-events:none;animation:rfOutBack .18s ease both!important}
+.rf-ghost .rf-card,.rf-ghost .rfa-card{animation:rfOutCard .18s ease both!important}
+@media (max-width:600px){
+  #rf-dlg{align-items:flex-end;padding:0}
+  #rf-dlg .rf-card{width:100%;max-height:90vh;border-radius:22px 22px 0 0;animation:rfSheet .34s cubic-bezier(.2,.9,.3,1) both;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  #rfAdd .rfa-card{animation:rfSheet .34s cubic-bezier(.2,.9,.3,1) both}
+}
+/* press and focus feel */
+.nav-item,.filter-chip,.rf-btn,.ai-act,.primary-btn,.exp-add-btn,.list-row,.theme-switch,.exp-quick-chip{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+.nav-item:active,.filter-chip:active,.rf-btn:active,.ai-act:active,.primary-btn:active,.exp-quick-chip:active{transform:scale(.97)}
+input,select,textarea{transition:border-color .2s ease,box-shadow .25s ease,background-color .2s ease}
+@media (hover:hover){.rf-btn:hover,.ai-act:hover{transform:translateY(-1px)}}
+/* sign-in button spinner */
+#authBtn{position:relative}
+#authBtn.rf-busy{color:transparent!important;pointer-events:none}
+#authBtn.rf-busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rfSpin .7s linear infinite}
+@keyframes rfSpin{to{transform:rotate(360deg)}}
+/* chat: messages glide in, lists scroll without dragging the page */
+#ai-msgs{overscroll-behavior:contain;scroll-behavior:smooth}
+.ai-imp-scroll,.rf-list,.exp-dd-list{overscroll-behavior:contain}
+/* long tables stay cheap to draw */
+#main tbody tr{content-visibility:auto;contain-intrinsic-size:auto 56px}
+@media (prefers-reduced-motion:reduce){
+  #rf-dlg,#rf-dlg .rf-card,#rfAdd .rfa-card,.rf-ghost,.rf-ghost .rf-card,.rf-ghost .rfa-card,#authBtn.rf-busy::after{animation-duration:.01ms!important}
+  .nav-item:active,.filter-chip:active,.rf-btn:active,.ai-act:active{transform:none}
+}

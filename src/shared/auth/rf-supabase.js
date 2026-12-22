@@ -1,0 +1,257 @@
+/* Supabase backend: sign-in, sign-up, session, and cloud save/load of all data */
+(function(){
+  var URL='https://vasqdmfbrihjofefmbhs.supabase.co', KEY='sb_publishable_Rw6RH5jlQxljsNkjn6nQ6g_HgWI-cEj';
+  window.RF_SUPABASE={url:URL,key:KEY};
+  var recoveryBack=/type=recovery/.test(location.hash), oauthBack=!recoveryBack&&/[?&]code=|access_token=|error_description=/.test(location.search+location.hash), sb=null, ctx=null, ready=false, busy=false, last={}, lastAll='', lastSet='', failUntil=0, libP=null;
+  function omit(o,keys){ var r={}; for(var k in o) if(keys.indexOf(k)<0) r[k]=o[k]; return r; }
+  function $(id){ return document.getElementById(id); }
+  function lsSet(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+
+  libP=new Promise(function(res,rej){
+    if(window.supabase&&window.supabase.createClient) return res();
+    var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+    s.onload=res; s.onerror=function(){ rej(new Error('lib')); }; document.head.appendChild(s);
+  }).then(function(){
+    sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  });
+
+  /* ---------- app data <-> database rows ---------- */
+  function toRows(L,li){
+    var pre=ctx.pre, K=function(x){ return pre+x; }, ag=ctx.agency, lid=K(L.id), used={};
+    var landlord={id:lid,agency_id:ag,name:L.name,commission_rate:L.commissionRate,caretaker_rate:L.caretakerRate,
+      extra:Object.assign(omit(L,['id','name','plots','commissionRate','caretakerRate','expenses','tenants']),{_i:li})};
+    var plots=(L.plots||[]).map(function(p,i){ return {id:K(p.id),agency_id:ag,landlord_id:lid,name:p.name,houses:p.houses||0,extra:Object.assign(omit(p,['id','name','houses']),{_i:i})}; });
+    var tenants=(L.tenants||[]).map(function(t,i){
+      var id=K(L.id+':'+(t.id||t.acct||t.unit||('t'+i))); if(used[id]) id+='#'+i; used[id]=1;
+      return {id:id,agency_id:ag,landlord_id:lid,plot_id:t.plot?K(t.plot):null,name:t.name,unit:t.unit,acct:t.acct==null?null:String(t.acct),rent:Number(t.rent)||0,
+        extra:Object.assign(omit(t,['name','unit','acct','rent','plot']),{_i:i})};
+    });
+    var expenses=(L.expenses||[]).map(function(e,i){ return {id:K(e.id||(L.id+':e'+i)),agency_id:ag,landlord_id:lid,label:e.label,amount:Number(e.amount)||0,extra:Object.assign(omit(e,['id','label','amount','photo']),{_i:i})}; });
+    return {landlord:landlord,plots:plots,tenants:tenants,expenses:expenses};
+  }
+  function fromRows(lr,pr,tr,er){
+    var pre=ctx.pre, s=function(x){ return x==null?x:String(x).slice(pre.length); };
+    var byI=function(a,b){ return ((a.extra||{})._i||0)-((b.extra||{})._i||0); };
+    var out=lr.slice().sort(byI).map(function(r){
+      var L={id:s(r.id),name:r.name,plots:[],commissionRate:(Number(r.commission_rate)>0?Number(r.commission_rate):0.1),caretakerRate:Number(r.caretaker_rate),expenses:[],tenants:[]};
+      Object.assign(L,omit(r.extra||{},['_i'])); L.plots=[]; L.expenses=[]; L.tenants=[]; return L;
+    });
+    var map={}; out.forEach(function(L){ map[L.id]=L; });
+    pr.slice().sort(byI).forEach(function(r){ var L=map[s(r.landlord_id)]; if(L) L.plots.push(Object.assign({id:s(r.id),name:r.name,houses:r.houses||0},omit(r.extra||{},['_i']))); });
+    tr.slice().sort(byI).forEach(function(r){ var L=map[s(r.landlord_id)]; if(!L) return;
+      var t={name:r.name,unit:r.unit,rent:Number(r.rent)}; if(r.acct!=null) t.acct=r.acct; if(r.plot_id!=null) t.plot=s(r.plot_id);
+      L.tenants.push(Object.assign(t,omit(r.extra||{},['_i']))); });
+    er.slice().sort(byI).forEach(function(r){ var L=map[s(r.landlord_id)]; if(L) L.expenses.push(Object.assign({id:s(r.id),label:r.label,amount:Number(r.amount)},omit(r.extra||{},['_i']))); });
+    return out;
+  }
+  async function fetchAll(t){
+    var all=[], from=0;
+    for(;;){
+      var r=await sb.from(t).select('*').order('id').range(from,from+999);
+      if(r.error) throw r.error; all=all.concat(r.data||[]); if(!r.data||r.data.length<1000) break; from+=1000;
+    }
+    return all;
+  }
+  function idsOf(rows){ return {plots:rows.plots.map(function(x){return x.id;}),tenants:rows.tenants.map(function(x){return x.id;}),expenses:rows.expenses.map(function(x){return x.id;})}; }
+  function snapshotLast(){
+    last={}; DATA.landlords.forEach(function(L,i){ var rows=toRows(L,i); last[L.id]={sig:JSON.stringify(rows),ids:idsOf(rows)}; });
+    lastAll=JSON.stringify(DATA.landlords); lastSet=JSON.stringify(SET);
+  }
+
+  /* ---------- load everything for the signed-in user ---------- */
+  async function loadCloud(uid){
+    var p=await sb.from('profiles').select('*').eq('id',uid).single(); if(p.error) throw p.error;
+    var prof=p.data;
+    if(!prof.agency_id) return {err:'Your account is waiting for access. Ask your agent to add you.'};
+    if(prof.role==='tenant'){
+      var tp=await sb.rpc('tenant_portal'); if(tp.error) throw tp.error;
+      if(!tp.data) return {err:'Your tenant account is not linked to a unit yet. Ask your agent.'};
+      ctx={uid:uid,agency:prof.agency_id,role:'tenant',pre:String(prof.agency_id).slice(0,8)+':',name:prof.name,agencyName:(tp.data.agency||{}).name||''};
+      return {tenant:true,prof:prof,portal:tp.data};
+    }
+    var a=await sb.from('agencies').select('*').eq('id',prof.agency_id).single(); if(a.error) throw a.error;
+    ctx={uid:uid,agency:prof.agency_id,role:prof.role,pre:String(prof.agency_id).slice(0,8)+':',name:prof.name,agencyName:a.data.name,landlord:prof.landlord_id};
+    var res=await Promise.all([fetchAll('landlords'),fetchAll('plots'),fetchAll('tenants'),fetchAll('expenses')]);
+    return {prof:prof,agency:a.data,data:fromRows(res[0],res[1],res[2],res[3])};
+  }
+  function applyData(r){
+    var seed=false;
+    if(r.data.length){ DATA.landlords=r.data; }
+    else if(ctx.role==='agent'){ DATA.landlords=JSON.parse(window.__RF_DEMO||'[]'); seed=true; }
+    else return false;
+    var st=(r.agency&&r.agency.settings)||{};
+    try{ for(var k in SET_DEF){ if(st[k]) Object.assign(SET[k],st[k]); } setSave(); }catch(e){}
+    if(seed){ last={}; lastAll=''; lastSet=''; } else snapshotLast();
+    lastSet=seed?'':JSON.stringify(SET);
+    try{ rfSaveData(); }catch(e){}
+    return true;
+  }
+  function rerender(){ var a=document.querySelector('#navItems .nav-item.active'); if(a) a.click(); else if(session) enterApp(); }
+  function buildSession(){
+    var L=ctx.landlord?String(ctx.landlord).slice(ctx.pre.length):null;
+    return {role:ctx.role,name:ctx.name,email:ctx.email||'',phone:'',agencyName:ctx.agencyName||'',landlordId:L,cloud:true};
+  }
+
+  window.rfSupabase=function(){ return libP.then(function(){ return sb; }); };
+  window.rfCtx=function(){ return ctx; };
+
+  /* ---------- sign in / register ---------- */
+  function setBusy(on){
+    var b=$('authBtn'); if(!b) return; b.disabled=!!on; b.style.opacity=on?'.7':''; 
+    setT(b,on?'Please wait…':(authMode==='signup'?'Register':'Sign in'));
+  }
+  function friendly(e){
+    var m=String((e&&e.message)||e||'');
+    if(/invalid login/i.test(m)) return 'Wrong email or password.';
+    if(/already registered|already exists/i.test(m)) return 'An account with that email already exists. Sign in instead.';
+    if(/password/i.test(m)&&/(least|short|weak)/i.test(m)) return 'Use a stronger password (at least 8 characters).';
+    if(/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a minute and try again.';
+    if(/fetch|network|lib|failed/i.test(m)) return 'Could not reach the server. Check your connection and try again.';
+    return m||'Something went wrong. Try again.';
+  }
+  async function finishLogin(user,email,fromBoot){
+    var r=await loadCloud(user.id);
+    if(r.err){ try{ await sb.auth.signOut(); }catch(e){} ctx=null; showAuthError(r.err); return false; }
+    ctx.email=email;
+    if(r.tenant){
+      if(window.rfPortalSet) window.rfPortalSet(r.portal);
+      session={role:'tenant',name:ctx.name,email:email,phone:'',agencyName:ctx.agencyName||'',landlordId:null,cloud:true};
+      lsSet('rf_session',JSON.stringify(session)); ready=false;
+      try{ enterApp(); }catch(e){ console.warn(e); }
+      return true;
+    }
+    var before=fromBoot?JSON.stringify(DATA.landlords):'';
+    if(!applyData(r)){ try{ await sb.auth.signOut(); }catch(e){} ctx=null; showAuthError('Your agent has not added any landlords yet. Try again later.'); return false; }
+    session=buildSession(); lsSet('rf_session',JSON.stringify(session));
+    ready=true;
+    if(fromBoot){
+      if(JSON.stringify(DATA.landlords)!==before||document.getElementById('whoName').textContent!==session.name){ try{ enterApp(); }catch(e){} rerender(); }
+    } else enterApp();
+    return true;
+  }
+  /* landlord-only: the first landlord claims one landlord record (their own plots and tenants); caretaker joins the same landlord */
+  window.rfOwnerRecord=function(role,name){
+    if(role==='agent'||role==='finance') return null;
+    try{ var used=accounts.filter(function(a){return a.role==='landlord'&&a.landlordId;}).map(function(a){return a.landlordId;});
+      if(role==='landlord'){ var l=DATA.landlords.find(function(x){return used.indexOf(x.id)<0;})||DATA.landlords[0]; if(name) l.name=name; return l.id; }
+      if(role==='caretaker'){ var o=accounts.find(function(a){return a.role==='landlord'&&a.landlordId;}); return o?o.landlordId:DATA.landlords[0].id; }
+    }catch(e){} return null;
+  };
+  window.doAuth=async function(){
+    var email=($('phoneInput').value||'').trim().toLowerCase(), pw=$('passInput').value||'', signup=(authMode==='signup');
+    showAuthError('');
+    if(!email||!pw){ showAuthError(signup?'Enter an email and password to register.':'Enter your email and password.'); return; }
+    if(signup&&pw.length<8){ showAuthError('Use a password with at least 8 characters.'); return; }
+    setBusy(true);
+    try{
+      await libP;
+      var name=($('nameInput').value||'').trim(), r;
+      if(signup){
+        r=await sb.auth.signUp({email:email,password:pw,options:{data:{name:name||email.split('@')[0],agency:name?name+"'s agency":'My agency',account_type:(window.__rfAcctType==='landlord'||window.__rfAcctType==='caretaker'?window.__rfAcctType:'agent')}}});
+        if(r.error) throw r.error;
+        if(!r.data.session){ showAuthError('Check your email to confirm your account, then sign in.'); return; }
+      } else {
+        r=await sb.auth.signInWithPassword({email:email,password:pw});
+        if(r.error) throw r.error;
+      }
+      await finishLogin(r.data.user,email,false);
+    }catch(e){ showAuthError(friendly(e)); }
+    finally{ setBusy(false); }
+  };
+
+  window.googleSignIn=async function(){
+    showAuthError('');
+    try{
+      await libP;
+      var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+      if(r&&r.error) throw r.error;
+    }catch(e){ showAuthError(/provider is not enabled|unsupported provider/i.test(String(e&&e.message))?'Google sign-in is not switched on in Supabase yet.':friendly(e)); }
+  };
+
+  /* ---------- sign out: wipe local copy so the next login starts clean ---------- */
+  var so=window.signOut;
+  window.signOut=function(){
+    var r=so.apply(this,arguments);
+    try{ if(sb) sb.auth.signOut(); }catch(e){}
+    ctx=null; ready=false; last={}; lastAll=''; lastSet='';
+    try{ DATA.landlords=JSON.parse(window.__RF_DEMO||'[]'); for(var k in SET_DEF) SET[k]=JSON.parse(JSON.stringify(SET_DEF[k])); }catch(e){}
+    try{ expensesLandlordId=null; financeLandlordId=null; }catch(e){}
+    lsSet('rf_data',null); lsSet('rf_settings',null); lsSet('rf_portal',null);
+    return r;
+  };
+
+  /* ---------- save changes to the cloud ---------- */
+  async function up(t,rows){
+    for(var i=0;i<rows.length;i+=400){ var r=await sb.from(t).upsert(rows.slice(i,i+400),{onConflict:'id'}); if(r.error) throw r.error; }
+  }
+  async function pushLandlord(L,rows){
+    var r=await sb.from('landlords').upsert(rows.landlord,{onConflict:'id'}); if(r.error) throw r.error;
+    await up('plots',rows.plots); await up('tenants',rows.tenants); await up('expenses',rows.expenses);
+    var prev=(last[L.id]&&last[L.id].ids)||{plots:[],tenants:[],expenses:[]}, now=idsOf(rows);
+    for(var t in now){
+      var gone=prev[t].filter(function(x){ return now[t].indexOf(x)<0; });
+      for(var i=0;i<gone.length;i+=200){ var d=await sb.from(t).delete().in('id',gone.slice(i,i+200)); if(d.error) throw d.error; }
+    }
+  }
+  async function tick(){
+    if(!ready||busy||!ctx||Date.now()<failUntil) return;
+    var cur=JSON.stringify(DATA.landlords), setNow=JSON.stringify(SET);
+    if(cur===lastAll&&setNow===lastSet) return;
+    busy=true;
+    try{
+      if(cur!==lastAll){
+        var seen={};
+        for(var i=0;i<DATA.landlords.length;i++){
+          var L=DATA.landlords[i], rows=toRows(L,i), sig=JSON.stringify(rows); seen[L.id]=1;
+          if(last[L.id]&&last[L.id].sig===sig) continue;
+          await pushLandlord(L,rows); last[L.id]={sig:sig,ids:idsOf(rows)};
+        }
+        for(var id in last){ if(!seen[id]){
+          if(ctx.role==='agent'){ var d=await sb.from('landlords').delete().eq('id',ctx.pre+id); if(d.error) throw d.error; }
+          delete last[id]; } }
+        lastAll=cur; try{ rfSaveData(); }catch(e){}
+      }
+      if(setNow!==lastSet){
+        if(ctx.role==='agent'){ var u=await sb.from('agencies').update({settings:JSON.parse(setNow)}).eq('id',ctx.agency); if(u.error) throw u.error; }
+        lastSet=setNow;
+      }
+    }catch(e){ console.warn('RentFlow sync failed, will retry',e); failUntil=Date.now()+6000; }
+    busy=false;
+  }
+  setInterval(tick,3500);
+  /* used by the agency data transfer: save right now, and read another space's rows with that space's id prefix */
+  window.rfSyncNow=async function(){ for(var n=0;n<60&&busy;n++) await new Promise(function(r){ setTimeout(r,150); }); failUntil=0; await tick(); return JSON.stringify(DATA.landlords)===lastAll; };
+  window.rfFromRows=function(pre,lr,pr,tr,er){ var keep=ctx&&ctx.pre; if(ctx) ctx.pre=pre; try{ return fromRows(lr,pr,tr,er); } finally{ if(ctx) ctx.pre=keep; } };
+  addEventListener('pagehide',function(){ try{ tick(); }catch(e){} });
+  addEventListener('online',function(){ failUntil=0; });
+
+  /* ---------- on page load: check the saved session, refresh data quietly ---------- */
+  async function init(){
+    try{ await libP; }catch(e){ return; }                       /* offline: keep working from the saved copy */
+    if(recoveryBack){ window.__rfRecovery=true; return; }          /* reset-password link: the forgot-password block handles it */
+    try{
+      var r=await sb.auth.getSession(), s=r.data&&r.data.session;
+      if(!s){ if(oauthBack){ var em=(/error_description=([^&]+)/.exec(location.search+location.hash)||[])[1]; try{ history.replaceState(null,'',location.pathname); }catch(e){} showAuthError(em?decodeURIComponent(em.replace(/\+/g,' ')):'Google sign-in did not finish. Try again.'); return; }
+        if(session){ session=null; signOut(); showAuthError('Please sign in again.'); } return; }
+      if(!session){                                             /* not signed in locally: only continue when returning from Google */
+        if(oauthBack){ try{ history.replaceState(null,'',location.pathname); }catch(e){} setBusy(true); try{ await finishLogin(s.user,s.user.email,false); }finally{ setBusy(false); } }
+        return;
+      }
+      await finishLogin(s.user,s.user.email,true);
+    }catch(e){ console.warn('RentFlow: could not refresh from the cloud',e); }
+  }
+  init();
+  async function pullNow(){
+    if(!ready||busy||!ctx) return;
+    if(JSON.stringify(DATA.landlords)!==lastAll||JSON.stringify(SET)!==lastSet) return;   /* unsaved changes: do not overwrite */
+    try{
+      var r=await loadCloud(ctx.uid), before=JSON.stringify(DATA.landlords);
+      if(!r.data.length||JSON.stringify(r.data)===before) return;
+      var ae=document.activeElement; if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
+      DATA.landlords=r.data; snapshotLast(); try{ rfSaveData(); }catch(e){} rerender();
+    }catch(e){}
+  }
+  window.rfPullNow=pullNow;
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) pullNow(); });
+  setInterval(function(){ if(!document.hidden&&ctx&&ctx.role!=='caretaker') pullNow(); },20000);
+})();

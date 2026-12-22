@@ -1,0 +1,28 @@
+/* ===== Caretaker portal: light/dark fixes (built to match the landlord portal) ===== */
+/* 1. surfaces that were hard-coded light */
+[class*="FAF9F7"]{background-color:var(--panel-2)!important}
+.bg-white\/90{background-color:color-mix(in srgb,var(--panel) 90%,transparent)!important}
+.bg-white\/80{background-color:color-mix(in srgb,var(--panel) 80%,transparent)!important}
+:root[data-theme="dark"] .bg-gray-200{background-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+:root[data-theme="dark"] .bg-black\/\[0\.05\],:root[data-theme="dark"] .bg-black\/\[0\.06\]{background-color:var(--line)!important}
+:root[data-theme="dark"] .bg-black\/15{background-color:color-mix(in srgb,var(--ink) 24%,transparent)!important}
+:root[data-theme="dark"] .border-red-100,:root[data-theme="dark"] .border-amber-100,:root[data-theme="dark"] .border-black{border-color:var(--line)!important}
+:root[data-theme="dark"] .bg-red-100{background-color:color-mix(in srgb,var(--red-ink) 22%,transparent)!important}
+:root[data-theme="dark"] .hover\:bg-red-100:hover{background-color:color-mix(in srgb,var(--red-ink) 30%,transparent)!important}
+/* the bottom bar and top bar blur whatever is behind them, in either theme */
+nav.fixed.bottom-0,header.sticky{-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+:root[data-theme="dark"] nav.fixed.bottom-0{border-top-color:var(--line)!important}
+:root[data-theme="dark"] #modal-overlay{background-color:rgba(0,0,0,.58)!important}
+/* 2. form controls follow the theme (date pickers, number spinners, native dropdown lists) */
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"] select option{background:#1C1C1E;color:#F5F5F7}
+input::placeholder,textarea::placeholder{color:var(--ink-faint)!important;opacity:1}
+/* 3. same smooth cross-fade the landlord portal uses */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.85s;animation-timing-function:cubic-bezier(.4,0,.2,1);mix-blend-mode:normal}
+.theme-vt .theme-switch{view-transition-name:rf-toggle}
+::view-transition-group(rf-toggle){animation-duration:0s}
+::view-transition-old(rf-toggle){display:none}
+::view-transition-new(rf-toggle){animation:none;opacity:1}
+/* 4. keyboard focus is visible in both themes */
+:focus-visible{outline:2px solid color-mix(in srgb,var(--teal-ink) 80%,transparent);outline-offset:2px}

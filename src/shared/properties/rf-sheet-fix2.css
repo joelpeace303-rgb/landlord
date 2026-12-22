@@ -1,0 +1,8 @@
+/* solid avatar centre so the progress ring reads as a clean ring */
+.lh-av{width:46px;height:46px;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.lh-av b{width:38px;height:38px;background:#16312d;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;font-size:13px}
+.lh-tr.s-partial .lh-av b{background:#4a3517}
+.lh-tr.s-overdue .lh-av b{background:#431815}
+.lh-tr{padding:13px 12px 13px 12px;column-gap:12px}
+.lh-tm{min-width:92px}
+.lh-go{width:14px;text-align:center}

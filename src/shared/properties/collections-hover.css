@@ -1,0 +1,14 @@
+/* Collections: hover effects */
+#collBody tr{transition:background-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+#collBody tr td{transition:color .2s var(--ease)}
+#collBody tr:hover{background:color-mix(in srgb,var(--teal) 8%,var(--panel));box-shadow:inset 3px 0 0 var(--teal)}
+#collBody tr:hover td:first-child{color:var(--teal-ink)}
+#collBody tr:active{transform:scale(.995)}
+#collBody .badge{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+#collBody tr:hover .badge{transform:scale(1.08);box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+#collBody .acct-code{transition:background-color .2s var(--ease),color .2s var(--ease)}
+#collBody tr:hover .acct-code{background:var(--teal);color:#fff}
+.coll-hero{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.coll-hero:hover{transform:translateY(-2px);box-shadow:0 22px 44px -16px rgba(11,42,138,.55)}
+.coll-hero .exp-legend-item.ch-pill:hover .amt{text-decoration:underline}
+@media (hover:none){#collBody tr:hover{box-shadow:none}.coll-hero:hover{transform:none}}

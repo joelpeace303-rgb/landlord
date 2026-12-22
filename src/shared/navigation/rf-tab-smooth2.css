@@ -1,0 +1,30 @@
+/* ===== Smoother tab changes ===== */
+/* page: slower, softer fade out, then fade in with a gentle rise on the cards */
+#main.rf-leave{transition:opacity .15s ease,transform .15s ease!important;opacity:0;transform:translate3d(0,-4px,0)}
+#main.rf-main-in{animation:rfTabIn2 .38s cubic-bezier(.22,1,.36,1) both!important}
+@keyframes rfTabIn2{from{opacity:0}to{opacity:1}}
+.page-fade>*,#ovArea>*{animation-duration:.55s!important;animation-timing-function:cubic-bezier(.22,1,.36,1)!important}
+.page-fade>*:nth-child(2),#ovArea>*:nth-child(2){animation-delay:.04s!important}
+.page-fade>*:nth-child(3),#ovArea>*:nth-child(3){animation-delay:.08s!important}
+.page-fade>*:nth-child(4),#ovArea>*:nth-child(4){animation-delay:.12s!important}
+.page-fade>*:nth-child(5),#ovArea>*:nth-child(5){animation-delay:.16s!important}
+.page-fade>*:nth-child(n+6),#ovArea>*:nth-child(n+6){animation-delay:.2s!important}
+#main{will-change:opacity}
+
+/* sidebar: one highlight pill glides from tab to tab */
+#navItems{position:relative}
+.sidebar .nav-item{transition:color .3s ease,background-color .3s ease,border-color .3s ease,transform .2s ease!important}
+.sidebar .nav-item .nav-ic{transition:color .3s ease!important}
+#navItems .nav-glide{
+  position:absolute;left:0;top:0;width:100%;height:44px;z-index:0;pointer-events:none;
+  border-radius:16px;border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));
+  box-shadow:0 10px 22px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);
+  transform:translate3d(0,0,0);opacity:0;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),height .3s ease,opacity .2s ease;
+}
+#navItems .nav-glide.on{opacity:1}
+#navItems .nav-glide.snap{transition:none}
+#navItems.has-glide .nav-item.active{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#navItems .nav-item{z-index:1}
+@media (prefers-reduced-motion:reduce){#navItems .nav-glide{transition:none}}

@@ -1,0 +1,75 @@
+/* ===== RentFlow · Apple-style tables (rent, tenants) ===== */
+:root{--ap-fill:color-mix(in srgb,var(--ink) 5%,transparent);--ap-fill2:color-mix(in srgb,var(--ink) 9%,transparent);--ap-hair:color-mix(in srgb,var(--ink) 9%,transparent);--ap-paid:#34C98B;--ap-part:#F2B04B;--ap-over:#FF6B61}
+:root[data-theme="light"]{--ap-paid:#1F9D6B;--ap-part:#C98A1B;--ap-over:#D93A31}
+
+/* search + filter row */
+html .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+html .toolbar .search-input{flex:1 1 280px;min-width:220px;height:44px;border-radius:14px;border:1px solid var(--ap-hair);background-color:var(--ap-fill);padding:0 14px 0 42px;font-size:15px;color:var(--ink);box-shadow:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px 50%;background-size:18px}
+html .toolbar .search-input:focus{outline:none;border-color:color-mix(in srgb,var(--teal-ink) 60%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal-ink) 16%,transparent)}
+html .toolbar .filter-chip{height:36px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:620;background:var(--ap-fill)!important;border:1px solid transparent!important;color:var(--ink-soft)!important;box-shadow:none!important;transform:none!important}
+html .toolbar .filter-chip:hover{color:var(--ink)!important;background:var(--ap-fill2)!important}
+html .toolbar .filter-chip.active{background:var(--ink)!important;color:var(--bg)!important}
+html .cp-tabs .cp-tab,html #tenPlots .filter-chip{height:36px;padding:0 14px;border-radius:99px;background:var(--ap-fill)!important;border:1px solid transparent!important;color:var(--ink-soft)!important;box-shadow:none!important;font-weight:620;transform:none!important}
+html .cp-tabs .cp-tab:hover,html #tenPlots .filter-chip:hover{background:var(--ap-fill2)!important;color:var(--ink)!important}
+html .cp-tabs .cp-tab.on,html .cp-tabs .cp-tab.on:hover,html #tenPlots .filter-chip.active{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
+html .cp-tabs .cp-tab.on em,html #tenPlots .filter-chip.active em{background:color-mix(in srgb,var(--bg) 16%,transparent)!important;color:var(--bg)!important}
+html #tenPlots .filter-chip em{background:color-mix(in srgb,var(--ink) 9%,transparent)!important}
+
+/* the panel: clean surface, no texture */
+html #tenantsPanel{background:var(--panel)!important;background-image:none!important;border:1px solid var(--ap-hair)!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 22px 44px -30px rgba(0,0,0,.35)!important}
+:root[data-theme="dark"] #tenantsPanel{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 54px -36px #000!important}
+html #tenantsPanel .panel-head{background:none!important;border-bottom:1px solid var(--ap-hair)!important;padding:18px 22px!important;font-size:17px;font-weight:700;letter-spacing:-.02em}
+html #tenantsPanel .ov-count{min-width:28px;height:26px;padding:0 9px;border-radius:99px;display:inline-grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--ap-fill2)!important;color:var(--ink-soft)!important}
+
+/* tenant cell */
+.rr-ten{display:flex;align-items:center;gap:12px;min-width:0}
+.rr-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--c,var(--ink-soft));background:color-mix(in srgb,var(--c,var(--ink)) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--ink)) 26%,transparent)}
+.rr-nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.rr-nm b{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-.012em}
+.rr-nm small{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:1px}
+tr[data-st="paid"]{--c:var(--ap-paid)}tr[data-st="partial"]{--c:var(--ap-part)}tr[data-st="overdue"]{--c:var(--ap-over)}
+.ten-sub{display:block;font-size:12px;font-weight:500;color:var(--ink-faint);margin-top:2px}
+.ten-none{color:var(--ink-faint);font-weight:500}
+.ten-dep{display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.ten-dep::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ap-paid)}
+.ten-nodep{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:99px;background:var(--ap-fill);color:var(--ink-soft);font-size:13px;font-weight:600}
+
+@media (min-width:721px){
+  html #tenantsPanel .table-wrap,html #tenantsPanel .responsive-table{overflow:visible!important}
+  html #tenantsPanel table{min-width:0!important;width:100%;table-layout:auto}
+  html #tenantsPanel thead th{background:transparent!important;font-size:11px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)!important;padding:13px 18px 11px!important;border-bottom:1px solid var(--ap-hair)!important;white-space:nowrap;text-align:left}
+  html #tenantsPanel tbody td{padding:14px 18px!important;border-bottom:1px solid var(--ap-hair)!important;font-size:14.5px;vertical-align:middle;white-space:nowrap;color:var(--ink)}
+  html #tenantsPanel tbody tr:last-child td{border-bottom:0!important}
+  html #tenantsPanel tbody tr{transition:background-color .18s ease}
+  html #tenantsPanel tbody tr:hover{background:var(--ap-fill)!important;box-shadow:none!important}
+  html #tenantsPanel tbody tr:hover td:first-child{color:var(--ink)}
+  html #tenantsPanel .rr-hide{display:none!important}
+  html #tenantsPanel td[data-label="Rent"]{color:var(--ink-soft)}
+  html #tenantsPanel td[data-label="Paid"]{min-width:150px;font-weight:680;font-variant-numeric:tabular-nums}
+  html #tenantsPanel td[data-label="Paid"]::after{content:"";display:block;height:5px;margin-top:8px;max-width:120px;border-radius:99px;background:linear-gradient(90deg,var(--c,var(--ap-paid)) calc(var(--pct,0)*1%),var(--ap-fill2) 0)}
+  html #tenantsPanel td[data-label="Due date"]{color:var(--ink-soft)}
+  html #tenantsPanel .acct-code{font-size:12.5px;font-weight:650;letter-spacing:.04em;padding:5px 10px;border-radius:9px;background:var(--ap-fill);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  html #tenantsPanel .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:650;background:color-mix(in srgb,var(--c,var(--ink)) 15%,transparent);color:var(--c,var(--ink-soft))}
+  html #tenantsPanel .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  html #tenantsPanel .hs-chip{display:inline-block;min-width:38px;text-align:center;padding:4px 10px;border-radius:9px;font-weight:700;font-size:13px;background:var(--ap-fill2);color:var(--ink)}
+  /* tenants page: chips and search share one row */
+  html #tenantsPanel:has(#tenRows){display:flex;flex-wrap:wrap;align-items:center}
+  html #tenantsPanel:has(#tenRows)>.panel-head{flex:0 0 100%}
+  html #tenantsPanel:has(#tenRows)>.plot-filter{flex:1 1 auto;border:0!important;padding:14px 22px 6px!important}
+  html #tenantsPanel:has(#tenRows)>div[style*="padding:12px 18px 0"]{flex:0 0 300px;padding:14px 22px 6px 0!important}
+  html #tenantsPanel:has(#tenRows)>.table-wrap{flex:0 0 100%;margin-top:6px}
+  html #tenantsPanel #tenQ{max-width:none!important;width:100%!important;height:40px;border-radius:12px!important;border:1px solid var(--ap-hair)!important;background-color:var(--ap-fill)!important;padding:0 14px 0 38px!important;font-size:14.5px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%;background-size:16px}
+}
+@media (max-width:720px){
+  .rr-nm small,.ten-sub{display:none}
+  .rr-av{width:34px;height:34px;font-size:12px}
+}
+
+html .cp-tabs{padding:4px 2px 12px!important}
+@media (min-width:721px){
+  html #tenantsPanel #tenQ{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:12px 50%!important;background-size:16px!important;padding-left:38px!important}
+  html #tenantsPanel .t-av{width:38px;height:38px;color:color-mix(in srgb,var(--c) 62%,var(--ink))!important;background:color-mix(in srgb,var(--c) 18%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);font-weight:700}
+  html #tenantsPanel .t-nm{font-weight:650;letter-spacing:-.012em}
+}

@@ -1,0 +1,3 @@
+.xp-ll{display:flex;flex-direction:column;justify-content:center;gap:2px;height:62px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);min-width:190px}
+.xp-ll small{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-faint)}
+.xp-ll select{border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;outline:none;padding:0;cursor:pointer;width:100%}

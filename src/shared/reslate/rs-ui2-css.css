@@ -1,0 +1,22 @@
+.rs-tsw{position:fixed;top:20px;right:24px;z-index:60;--w:108px;--h:36px;--p:4px}
+.rs-tsw.in-hdr{position:static;margin-left:auto;margin-right:10px;flex:none}
+.rs-tsw.low{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}
+@media(min-width:1024px){
+main>div[class*="lg:flex"][class*="mb-6"]{padding-right:130px}
+#view-portal>aside{background:#0F1A31!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:28px;width:262px!important;margin:12px 0 12px 12px;height:calc(100vh - 24px)!important;top:12px!important;padding:22px 14px 14px!important;color:#F2F5FB;box-shadow:none}
+#view-portal>aside>div:first-child{flex:1;overflow-y:auto;scrollbar-width:none}
+#view-portal>aside nav{display:flex;flex-direction:column;gap:6px}
+#view-portal>aside nav>*{margin-top:0!important}
+#view-portal .sidebar-nav-btn{padding:11px 14px 11px 12px!important;gap:14px!important;border-radius:16px!important;font-size:15px!important;font-weight:550!important;color:rgba(226,232,246,.74)!important;background:transparent!important;box-shadow:none!important}
+#view-portal .sidebar-nav-btn:hover{background:rgba(255,255,255,.055)!important;color:#F2F5FB!important}
+#view-portal .sidebar-nav-btn.bg-espresso{background:rgba(255,255,255,.07)!important;color:#fff!important;font-weight:600!important}
+#view-portal .sidebar-nav-btn.bg-espresso svg{color:#6C9CFF}
+#view-portal .sidebar-nav-btn svg{width:20px;height:20px;stroke-width:1.6}
+#view-portal>aside .bg-surface.rounded-2xl{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.07)!important;margin-bottom:18px!important}
+#view-portal>aside #sidebar-unit-name{color:#fff!important}
+#view-portal>aside #sidebar-plot-name{color:rgba(226,232,246,.6)!important}
+#view-portal>aside .text-emerald-700{color:#5ED3A8!important}
+#view-portal>aside>div:nth-child(2){border-top:1px solid rgba(255,255,255,.09)!important;margin-top:8px}
+#view-portal>aside>div:nth-child(2) button{background:rgba(255,255,255,.06)!important;color:rgba(226,232,246,.74)!important}
+#view-portal>aside>div:nth-child(2) button:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+}

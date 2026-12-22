@@ -1,0 +1,11 @@
+/* Payment trend: hidden until pressed */
+.trend-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.32,.72,0,1)}
+.trend-wrap.open{grid-template-rows:1fr}
+.trend-wrap>.trend-in{overflow:hidden;min-height:0;opacity:0;transition:opacity .3s ease}
+.trend-wrap.open>.trend-in{opacity:1;padding-top:12px}
+.trend-toggle{margin-top:14px}
+.cu-trend-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:2px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cu-trend-btn .ht-l b{font-size:17px;font-weight:700}.cu-trend-btn .ht-l small{font-size:13px;color:var(--ink-soft)}
+.cu-trend-btn[aria-expanded="true"] .ht-chev{transform:rotate(90deg)}
+.cu-trend-btn:active{transform:scale(.99)}
+.trend-toggle[aria-expanded="true"] .ht-l small,.cu-trend-btn[aria-expanded="true"] .ht-l small{display:none}

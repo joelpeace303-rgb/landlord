@@ -1,0 +1,10 @@
+#rfKeep .rfa-card{max-width:440px}
+#rfKeep .rk-pick{display:grid;gap:10px;margin-top:6px}
+#rfKeep .rk-btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:16px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:16px;font-weight:650;cursor:pointer;transition:transform .15s,opacity .15s}
+#rfKeep .rk-btn.main{background:linear-gradient(135deg,#2E6B62,#3C8577);color:#fff;border:0}
+#rfKeep .rk-btn:active{transform:scale(.98)}
+#rfKeep .rk-box{padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);margin-bottom:8px}
+#rfKeep .rk-box small{display:block;font-size:12px;color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase}
+#rfKeep .rk-box b{display:block;font-size:16px;font-weight:620;word-break:break-all}
+#rfKeep .rk-err{min-height:18px;margin:6px 2px 0;color:var(--red-ink);font-size:13.5px}
+#rfKeep .field{margin-bottom:12px}

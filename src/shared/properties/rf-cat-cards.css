@@ -1,0 +1,18 @@
+/* Expenses "By category": cards instead of a list */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:18px 20px}
+.cat-card{position:relative;overflow:hidden;padding:16px 18px 16px;border-radius:20px;
+  background-color:color-mix(in srgb,var(--c) 11%,color-mix(in srgb,var(--panel) 92%,#000));
+  background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px);
+  border:1px solid color-mix(in srgb,var(--c) 26%,var(--line));
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);animation:ovRise .5s var(--ease-soft) both}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(4,9,24,.4)}
+.cat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cat-dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.cat-pct{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.cat-name{font-size:16.5px;font-weight:650;letter-spacing:-.01em}
+.cat-sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.cat-photo{border:none;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--teal-ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cat-amt{margin-top:14px;font-size:22px;font-weight:720;letter-spacing:-.02em;color:var(--red-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat-bar{height:6px;margin-top:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.cat-bar i{display:block;height:100%;border-radius:99px;background:var(--c);animation:earnGrow .9s var(--ease-soft) both;transform-origin:left}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr 1fr;gap:10px;padding:14px}.cat-card{padding:14px}.cat-amt{font-size:18px}}

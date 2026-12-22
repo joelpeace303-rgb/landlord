@@ -1,0 +1,6 @@
+@media (max-width:700px){
+  .cp-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+  .cp-tabs .cp-tab{display:flex;align-items:center;gap:8px;width:100%;max-width:none;min-height:44px;padding:0 14px;border-radius:14px;justify-content:flex-start;overflow:hidden;white-space:nowrap}
+  .cp-tabs .cp-tab:first-child{grid-column:1/-1}
+  .cp-tabs .cp-tab em,.cp-tabs .cp-tab .cp-n,.cp-tabs .cp-tab b:last-child{margin-left:auto;flex:none}
+}

@@ -1,0 +1,32 @@
+/* ---------- Edit profile ---------- */
+.pf{max-width:520px;margin:0 auto;padding-bottom:28px}
+.pf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pf-top{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;margin-bottom:24px}
+.pf-top h1{margin:0;text-align:center;font-size:18.5px;font-weight:650;letter-spacing:-.02em}
+.pf-back{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm)}
+.pf-ava-wrap{position:relative;width:104px;height:104px;margin:0 auto 14px}
+.pf-ava{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,var(--teal),#1E4A44) center/cover;color:#fff;display:grid;place-items:center;font-size:37.5px;font-weight:650;box-shadow:0 0 0 4px var(--panel),0 14px 30px -12px color-mix(in srgb,var(--teal) 60%,transparent)}
+.pf-pen{position:absolute;right:-2px;bottom:2px;width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm)}
+.pf-pen svg{width:15px;height:15px}
+.pf-who{text-align:center;margin-bottom:24px}
+.pf-who b{display:block;font-size:22px;font-weight:680;letter-spacing:-.03em;margin-bottom:8px}
+.pf-item{margin-bottom:12px}
+.pf-row{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.pf-row.editing,.pf-row:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
+.pf-main{flex:1;min-width:0}
+.pf-lab{font-size:13.5px;font-weight:520;color:var(--ink-faint);margin-bottom:3px}
+.pf-val{font-size:17.5px;font-weight:540;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-empty{color:var(--ink-faint);font-weight:480}
+.pf-in{display:none;width:100%;padding:0;border:0;background:transparent;color:var(--ink);font-size:17.5px;font-weight:540;outline:none}
+.pf-in.pf-show,.pf-row.editing .pf-in{display:block}
+.pf-row.editing .pf-val{display:none}
+.pf-edit{flex:none;min-width:64px;height:34px;padding:0 14px;border:0;border-radius:11px;background:var(--teal-dim);color:var(--teal-ink);font-size:14.5px;font-weight:620;cursor:pointer}
+.pf-row.editing .pf-edit{background:var(--teal);color:#fff}
+.pf-eye{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-faint);display:grid;place-items:center;cursor:pointer}
+.pf-msg{margin:7px 8px 0;font-size:14px;font-weight:580;color:var(--red-ink)}
+.pf-msg:empty{display:none}
+.pf-msg.ok{color:var(--teal-ink)}
+.pf-h{margin:30px 4px 12px;font-size:16.5px;font-weight:660;letter-spacing:-.01em}
+.pf-save{width:100%;height:52px;margin-top:14px;border:0;border-radius:16px;background:var(--teal);color:#fff;font-size:17px;font-weight:620;cursor:pointer}
+.pf-save:hover{background:color-mix(in srgb,var(--teal) 86%,#000)}
+

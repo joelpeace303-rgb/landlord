@@ -1,0 +1,11 @@
+/* caretaker rent screen */
+#collBody .rr-ten{display:flex!important;align-items:center;gap:12px}
+#collBody .rr-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--teal,#2E6B62) 16%,transparent);color:var(--ink)}
+#collBody .rr-nm{display:flex!important;flex-direction:column;line-height:1.3;min-width:0}
+#collBody .rr-nm b{font-size:15px}
+#collBody .rr-nm small{font-size:12.5px;color:var(--ink-soft)}
+/* plain surface instead of the grey stripes */
+html .panel:has(#collBody),html .panel:has(#collBody) :is(.panel-head,.table-wrap,table,thead,tbody,th){background:var(--panel)!important;background-image:none!important}
+html #collBody tr,html #collBody td{background-image:none!important}
+/* tabs were cut off at the top */
+html .cp-tabs{overflow-y:visible;padding:8px 4px 12px!important;margin-top:4px}

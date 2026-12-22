@@ -1,0 +1,7 @@
+/* Landlord drop-down: avatar button + searchable menu (bottom sheet on phones), same family as the Payout period picker */
+.exp-pick.ll-pick{width:auto;min-width:240px;max-width:360px;flex:0 1 auto;height:62px;padding:8px 14px 8px 10px;gap:12px}
+.ll-pick .exp-pick-tx small{font-size:10.5px;letter-spacing:.08em}
+.ll-pick .exp-pick-tx b{font-size:16.5px}
+.exp-pick-av.all,.exp-dd-av.all{font-size:12px;letter-spacing:.02em}
+.ll-dd .exp-dd-amt{font-size:13px;font-weight:650;color:var(--teal-ink)}
+@media (max-width:600px){.exp-pick.ll-pick{width:100%;max-width:none;flex:1 1 100%}}

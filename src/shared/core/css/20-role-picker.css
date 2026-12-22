@@ -1,0 +1,45 @@
+/* ---------- Role picker (dropdown) ---------- */
+.role-dd{position:relative}
+.role-trigger{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px 8px 8px;border-radius:var(--radius-sm);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel-2) 80%,transparent);color:var(--ink);font:inherit;cursor:pointer;min-height:54px;
+  transition:border-color .1s linear}
+.role-trigger:hover{border-color:color-mix(in srgb,var(--teal) 40%,var(--line))}
+.role-trigger:focus-visible,.role-dd.open .role-trigger{border-color:var(--teal);background:var(--panel);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 14%,transparent);outline:none}
+.role-trigger .ph{font-weight:500;font-size:16.5px;color:var(--ink-soft)}
+.role-trigger .ro-tx small{display:none}
+.role-trigger.has .ro-tx small{display:block}
+.rt-chev{margin-left:auto;display:flex;color:var(--ink-soft);transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+.rt-chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.role-dd.open .rt-chev{transform:rotate(180deg)}
+.role-dd.role-error .role-trigger{border-color:var(--red);animation:roleShake .38s var(--ease)}
+.role-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 30px -10px rgba(20,30,28,.28);
+  opacity:0;transform:translate3d(0,-4px,0);visibility:hidden;pointer-events:none;will-change:transform,opacity;contain:layout paint;
+  transition:opacity .1s linear,transform .14s cubic-bezier(.2,.8,.2,1),visibility 0s linear .14s}
+.role-dd.open .role-menu{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition-delay:0s}
+.role-menu-in{display:flex;flex-direction:column;gap:8px;padding:8px}
+/* the menu floats (no layout change), so let it escape the form's collapse clipping once the field has opened */
+#roleField{position:relative;z-index:5}
+#roleField.settled .field-collapse-inner{overflow:visible}
+/* keep the page calm while the menu is open: pause the background blobs */
+#auth.role-open .auth-blob{animation-play-state:paused}
+.role-opt{position:relative;display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--panel);cursor:pointer;font:inherit;color:inherit;
+  transition:none}
+.role-opt:hover{border-color:color-mix(in srgb,var(--teal) 45%,var(--line));background:color-mix(in srgb,var(--teal) 4%,var(--panel))}
+.role-opt:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+.ro-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:var(--panel-2);color:var(--ink-soft);border:1px solid var(--line);transition:none}
+.ro-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ro-tx{flex:1;min-width:0}
+.ro-tx b{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.ro-tx small{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:2px;line-height:1.35}
+.role-opt .ro-ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:none}
+.role-opt .ro-ck svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:none}
+.role-opt.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--panel));box-shadow:inset 0 0 0 1px var(--teal)}
+.role-opt.on .ro-ic,.role-trigger.has .ro-ic{background:linear-gradient(135deg,#1E4A44,#2E6B62 55%,#3C8577);color:#fff;border-color:transparent}
+.role-opt.on .ro-ck{background:var(--teal);border-color:var(--teal);transform:scale(1.08)}
+.role-opt.on .ro-ck svg{stroke-dashoffset:0}
+@keyframes roleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+

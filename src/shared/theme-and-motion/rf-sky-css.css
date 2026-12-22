@@ -1,0 +1,15 @@
+.ts-drift{animation:tsDrift 16s ease-in-out infinite alternate}
+.ts-drift2{animation:tsDrift2 24s linear infinite}
+@keyframes tsDrift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+@keyframes tsDrift2{from{transform:translateX(0)}to{transform:translateX(190px)}}
+.ts-bird .wing{fill:none;stroke:#3d5a78;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.ts-fly{animation:tsFlyX 9s linear infinite;transform-box:fill-box}
+.ts-bird.b2 .ts-fly{animation-duration:12s;animation-delay:-4s}
+.ts-bird.b3 .ts-fly{animation-duration:15s;animation-delay:-9s}
+.ts-bird .wing{transform-box:fill-box;transform-origin:center;animation:tsFlap .55s ease-in-out infinite}
+.ts-bird.b2 .wing{animation-duration:.7s;animation-delay:-.2s}.ts-bird.b3 .wing{animation-duration:.85s;animation-delay:-.4s}
+.ts-bird.b2,.ts-bird.b3{opacity:.7}
+@keyframes tsFlyX{from{transform:translateX(-34px)}to{transform:translateX(176px)}}
+@keyframes tsFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.7)}}
+.theme-switch.dark .ts-day *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ts-drift,.ts-drift2,.ts-fly,.ts-bird .wing{animation:none!important}}

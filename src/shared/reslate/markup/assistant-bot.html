@@ -1,0 +1,76 @@
+    <!-- ========================================================= -->
+    <!-- FLOATING AI ASSISTANT BOT                                  -->
+    <!-- ========================================================= -->
+    <div id="reslate-bot-container" class="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end gap-3">
+        <!-- Chat Drawer -->
+        <div id="reslate-bot-panel" class="hidden w-[calc(100vw-2rem)] sm:w-[360px] h-[460px] max-h-[70dvh] bg-white rounded-[1.75rem] shadow-2xl border border-black/[0.06] flex flex-col overflow-hidden animate-fade-up">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#2B1D14] to-[#3A271B] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold leading-tight truncate">Reslate Assistant</div>
+                        <div class="text-[10px] text-white/65 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Online • Powered by Gemini
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleReslateBot(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all" aria-label="Close bot">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="reslate-bot-messages" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3 bg-[#FAF9F7]">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-espresso text-gold flex items-center justify-center text-[10px] font-bold shrink-0">AI</div>
+                    <div class="bg-white border border-black/[0.05] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-ink leading-relaxed shadow-sm">
+                        Hi! I'm your <strong>Reslate Assistant</strong>. Ask me about rent balances, unpaid units, open maintenance tickets, estate expenses, or helper contacts.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Prompts -->
+            <div class="px-3 py-2 bg-white border-t border-black/[0.04] flex items-center gap-1.5 overflow-x-auto custom-scroll shrink-0">
+                <button type="button" onclick="sendQuickBotPrompt('What is my current rent balance?')" class="px-2.5 py-1 rounded-full bg-surface hover:bg-[#EAE7E0] text-[10px] font-semibold text-ink-muted whitespace-nowrap transition-all">Rent balance</button>
+                <button type="button" onclick="sendQuickBotPrompt('Which units have pending rent?')" class="px-2.5 py-1 rounded-full bg-surface hover:bg-[#EAE7E0] text-[10px] font-semibold text-ink-muted whitespace-nowrap transition-all">Unpaid units</button>
+                <button type="button" onclick="sendQuickBotPrompt('Summarize open maintenance tickets')" class="px-2.5 py-1 rounded-full bg-surface hover:bg-[#EAE7E0] text-[10px] font-semibold text-ink-muted whitespace-nowrap transition-all">Open tickets</button>
+                <button type="button" onclick="sendQuickBotPrompt('Who is the plumber on call?')" class="px-2.5 py-1 rounded-full bg-surface hover:bg-[#EAE7E0] text-[10px] font-semibold text-ink-muted whitespace-nowrap transition-all">Plumber contact</button>
+            </div>
+
+            <!-- Input Form -->
+            <form onsubmit="handleReslateBotSubmit(event)" class="p-3 bg-white border-t border-black/[0.05] flex items-center gap-2 shrink-0">
+                <input
+                    id="reslate-bot-input"
+                    type="text"
+                    required
+                    placeholder="Ask anything about your estate..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-surface text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                >
+                <button type="submit" id="reslate-bot-send-btn" class="w-9 h-9 rounded-xl bg-espresso hover:bg-espresso-hover text-gold flex items-center justify-center shrink-0 transition-all active:scale-95" aria-label="Send message">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button
+            type="button"
+            onclick="toggleReslateBot()"
+            class="h-12 sm:h-14 px-4 sm:px-5 rounded-full bg-espresso hover:bg-espresso-hover text-white shadow-float hover:shadow-card-hover flex items-center gap-2.5 transition-all active:scale-95 border border-gold/25"
+            aria-label="Open Reslate Assistant Bot"
+        >
+            <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+            <span class="text-xs sm:text-sm font-bold tracking-tight">Ask Bot</span>
+        </button>
+    </div>
+

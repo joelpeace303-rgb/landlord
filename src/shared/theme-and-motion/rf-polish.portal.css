@@ -1,0 +1,12 @@
+/* finishing touches: soft hover lift, press feedback, calmer transitions (transform/opacity/colour only; no colours changed) */
+@media (hover:hover) and (pointer:fine){
+  #main .plot-card,#main .exl-card,#main .exp-legend-item{transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s,border-color .2s}
+  #main .plot-card:hover,#main .exl-card:hover{transform:translate3d(0,-2px,0)}
+}
+#main .plot-card:active,#main .exl-card:active,button:active,.btn:active,.filter-chip:active,.cp-tab:active{transform:scale(.975)}
+button,.btn,.filter-chip,.cp-tab,.nav-item{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
+.sidebar{transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.overlay{transition:opacity .3s ease}
+input,select,textarea{transition:border-color .2s,box-shadow .25s,background-color .2s}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;scroll-behavior:auto!important}}

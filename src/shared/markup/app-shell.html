@@ -1,0 +1,32 @@
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="overlay" onclick="closeSidebar()"></div>
+  <div class="dk-title" id="dkTitle" aria-hidden="true"></div>
+  <div class="mobile-topbar">
+    <div class="hamburger" onclick="toggleSidebar()"><span></span></div>
+    <div class="brand-mini"><div class="mark">RF</div><span>RentFlow</span></div>
+    <div class="tb-title" id="tbTitle" aria-hidden="true"></div>
+    <button type="button" class="signout-btn" style="margin-left:auto" onclick="signOut()" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button>
+    <div class="theme-switch topbar-theme" role="switch" tabindex="0" aria-label="Dark mode" title="Toggle theme" onclick="toggleTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme()}">
+      <svg class="ts-sky" viewBox="0 0 148 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ts-day" transform="translate(22 0)"><ellipse class="cl" cx="86" cy="33" rx="11" ry="5"/><ellipse class="cl" cx="97" cy="29" rx="8" ry="5.5"/><ellipse class="cl" cx="103" cy="34" rx="9" ry="4.5"/><ellipse class="cl sm" cx="70" cy="14" rx="6" ry="2.8"/><ellipse class="cl sm" cx="77" cy="12" rx="4.5" ry="3"/></g><g class="ts-night"><path class="ln" d="M14 30 L26 18 L40 26 L52 14 L64 24 L78 16 L92 27 M40 26 L34 37"/><circle class="gl" cx="14" cy="30" r="3.6"/><circle class="gl" cx="26" cy="18" r="3"/><circle class="gl tw1" cx="40" cy="26" r="4.2"/><circle class="gl" cx="52" cy="14" r="3"/><circle class="gl tw2" cx="64" cy="24" r="3.4"/><circle class="st" cx="14" cy="30" r="1.5"/><circle class="st" cx="26" cy="18" r="1.2"/><circle class="st tw1" cx="40" cy="26" r="1.9"/><circle class="st" cx="52" cy="14" r="1.2"/><circle class="st tw2" cx="64" cy="24" r="1.5"/><circle class="st" cx="34" cy="37" r="1"/><circle class="gl" cx="78" cy="16" r="3"/><circle class="gl" cx="92" cy="27" r="3.4"/><circle class="st" cx="78" cy="16" r="1.2"/><circle class="st tw1" cx="92" cy="27" r="1.6"/><circle class="st tw2" cx="100" cy="12" r=".8"/><circle class="st" cx="86" cy="39" r=".8"/><circle class="st tw1" cx="63" cy="40" r=".7"/><circle class="st tw2" cx="8" cy="12" r=".8"/><circle class="st tw1" cx="21" cy="41" r=".7"/><circle class="st" cx="47" cy="40" r=".8"/><circle class="st tw1" cx="73" cy="11" r=".8"/><circle class="st" cx="72" cy="36" r=".7"/><circle class="st tw2" cx="58" cy="35" r=".6"/></g></svg><div class="theme-switch-thumb"><span class="ic ic-sun"></span><span class="ic ic-moon"></span></div>
+    </div>
+    <button type="button" class="av-btn" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">RF</button>
+  </div>
+  <div class="sidebar">
+    <div class="brand"><div class="auth-mark">RF</div><div class="brand-tx"><span>RentFlow</span><small>Agency management</small></div></div>
+    <div id="navItems"></div>
+    <div class="sidebar-foot">
+      <span class="who-av" id="whoAv" aria-hidden="true"></span>
+      <div class="who-txt"><div class="who" id="whoName">—</div>
+      <div class="who-role" id="whoRole">—</div></div>
+    </div>
+  </div>
+  <button type="button" class="signout-btn desktop-signout" onclick="signOut()" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button>
+  <div class="theme-switch desktop-theme-switch" role="switch" tabindex="0" aria-label="Dark mode" title="Toggle theme" onclick="toggleTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme()}">
+      <svg class="ts-sky" viewBox="0 0 148 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="ts-day" transform="translate(22 0)"><ellipse class="cl" cx="86" cy="33" rx="11" ry="5"/><ellipse class="cl" cx="97" cy="29" rx="8" ry="5.5"/><ellipse class="cl" cx="103" cy="34" rx="9" ry="4.5"/><ellipse class="cl sm" cx="70" cy="14" rx="6" ry="2.8"/><ellipse class="cl sm" cx="77" cy="12" rx="4.5" ry="3"/></g><g class="ts-night"><path class="ln" d="M14 30 L26 18 L40 26 L52 14 L64 24 L78 16 L92 27 M40 26 L34 37"/><circle class="gl" cx="14" cy="30" r="3.6"/><circle class="gl" cx="26" cy="18" r="3"/><circle class="gl tw1" cx="40" cy="26" r="4.2"/><circle class="gl" cx="52" cy="14" r="3"/><circle class="gl tw2" cx="64" cy="24" r="3.4"/><circle class="st" cx="14" cy="30" r="1.5"/><circle class="st" cx="26" cy="18" r="1.2"/><circle class="st tw1" cx="40" cy="26" r="1.9"/><circle class="st" cx="52" cy="14" r="1.2"/><circle class="st tw2" cx="64" cy="24" r="1.5"/><circle class="st" cx="34" cy="37" r="1"/><circle class="gl" cx="78" cy="16" r="3"/><circle class="gl" cx="92" cy="27" r="3.4"/><circle class="st" cx="78" cy="16" r="1.2"/><circle class="st tw1" cx="92" cy="27" r="1.6"/><circle class="st tw2" cx="100" cy="12" r=".8"/><circle class="st" cx="86" cy="39" r=".8"/><circle class="st tw1" cx="63" cy="40" r=".7"/><circle class="st tw2" cx="8" cy="12" r=".8"/><circle class="st tw1" cx="21" cy="41" r=".7"/><circle class="st" cx="47" cy="40" r=".8"/><circle class="st tw1" cx="73" cy="11" r=".8"/><circle class="st" cx="72" cy="36" r=".7"/><circle class="st tw2" cx="58" cy="35" r=".6"/></g></svg><div class="theme-switch-thumb"><span class="ic ic-sun"></span><span class="ic ic-moon"></span></div>
+    </div>
+  <button type="button" class="av-btn desktop-av" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false">RF</button>
+  <div class="main" id="main"></div>
+  <div id="pm" role="menu" aria-label="Account"></div>
+</div>
+

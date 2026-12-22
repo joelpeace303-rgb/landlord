@@ -1,0 +1,14 @@
+.fn-prop{position:relative;display:inline-flex}
+.fn-pb{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:11px 16px 11px 15px;border-radius:99px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.fn-pb>svg:first-child{color:var(--teal)}.fn-pb:hover,.fn-prop.open .fn-pb{border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.fn-pb:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.fn-chev{opacity:.6;margin-left:2px;transition:transform .25s cubic-bezier(.22,1,.36,1)}.fn-prop.open .fn-chev{transform:rotate(180deg)}
+.fn-pm{position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:250px;padding:6px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 44px -16px rgba(0,0,0,.45);transform-origin:top left;animation:fnPop .22s cubic-bezier(.22,1,.36,1) both}
+.fn-pm[hidden]{display:none}@keyframes fnPop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.fn-ph{padding:8px 12px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.fn-pm button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 12px;border-radius:12px;cursor:pointer}
+.fn-pm button:hover,.fn-pm button:focus-visible{background:var(--panel-2);outline:0}
+.fn-pm button span{display:flex;flex-direction:column}.fn-pm button b{font-weight:600;font-size:14px}.fn-pm button small{font-size:12px;color:var(--ink-soft)}
+.fn-pm button svg{color:var(--teal);opacity:0;flex:none}.fn-pm button.on{background:color-mix(in srgb,var(--teal) 12%,transparent)}.fn-pm button.on svg{opacity:1}
+@media(max-width:900px){.fn-prop{flex:1 1 100%}.fn-pb{width:100%}.fn-pb>span{flex:1;text-align:left}.fn-pm{right:0;min-width:0}}
+@media(prefers-reduced-motion:reduce){.fn-pm{animation:none}.fn-chev{transition:none}}

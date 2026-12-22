@@ -1,0 +1,22 @@
+/* ---------- Plots ---------- */
+.ov-sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
+.ov-sec-h b{font-size:16.5px;font-weight:660;letter-spacing:-.01em}
+.plot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:22px}
+.plot-card{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);animation:ovRise .55s var(--ease-soft) both}
+.plot-card:nth-child(2){animation-delay:.05s}.plot-card:nth-child(3){animation-delay:.1s}.plot-card:nth-child(4){animation-delay:.15s}
+.plot-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.plot-card.on{border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
+.plot-top{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.plot-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plot-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plot-name{font-size:16px;font-weight:640;letter-spacing:-.01em}
+.plot-sub{font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+.plot-amt{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.plot-amt span{font-size:13px;font-weight:500;color:var(--ink-soft);margin-left:6px;letter-spacing:0}
+.plot-card .progress-track{width:100%;height:7px;margin-top:10px}
+.plot-pill{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);white-space:nowrap}
+.plot-pill i{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.plot-filter{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+.plot-filter .filter-chip{padding:7px 14px}
+

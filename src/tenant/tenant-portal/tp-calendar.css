@@ -1,0 +1,20 @@
+.tp-listp .tp-per{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s,transform .2s cubic-bezier(.34,1.4,.64,1)}
+.tp-listp .tp-per:hover{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}.tp-listp .tp-per:active{transform:scale(.97)}
+.tp-listp .tp-per svg{color:var(--teal-ink)}.tp-listp .tp-per .tp-pc{font-style:normal;transform:rotate(90deg);opacity:.5;font-size:16px;line-height:1}
+.tp-listp .tp-per.on{border-color:var(--teal);background:var(--teal-dim)}
+.tp-calb{animation:tcFade .25s both}@keyframes tcFade{from{opacity:0}}
+.tp-sheet.tp-cal{max-width:380px;padding:10px 18px 20px;animation:tcUp .42s cubic-bezier(.22,1,.36,1) both;transition:transform .16s ease-in,opacity .16s}
+.tp-sheet.tp-cal.out{transform:translateY(24px);opacity:0}
+@keyframes tcUp{from{transform:translateY(40px);opacity:0}}
+.tc-grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.tc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.tc-head b{font-size:22px;letter-spacing:-.02em}
+.tc-nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
+.tc-nav:active{transform:scale(.9)}.tc-nav:disabled{opacity:.3;cursor:default}
+.tc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tc-m{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-weight:650;font-size:14.5px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.4,.64,1),background .15s}
+.tc-m:hover:not(:disabled){background:var(--teal-dim)}.tc-m:active{transform:scale(.93)}
+.tc-m:disabled{opacity:.3;cursor:default;background:transparent}
+.tc-m.now{border-color:var(--teal)}.tc-m.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.tc-foot{display:flex;gap:8px;margin-top:16px}.tc-foot button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.tc-foot .tc-yr{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-reduced-motion:reduce){.tp-sheet.tp-cal,.tp-calb{animation:none}}

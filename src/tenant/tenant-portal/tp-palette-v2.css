@@ -1,0 +1,17 @@
+/* tenant home: one family of colours around the teal rent card, each card has its own quiet accent */
+.tp-cols:not(.pay) .tp-c1>.panel,.tp-cols:not(.pay) .tp-c2>.panel,.tp-cols:not(.pay) .tp-tiles>*{
+  --acc:#8FE0CB;--g1:#18423C;--g2:#0F2A26;--glow:rgba(143,224,203,.16);
+  --teal-ink:var(--acc);
+  background-image:radial-gradient(120% 60% at 12% 0%,var(--glow),rgba(0,0,0,0) 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,rgba(0,0,0,0) 2px 4px),linear-gradient(var(--g1) 0%,var(--g2) 100%)!important;
+  border-color:color-mix(in srgb,var(--acc) 16%,transparent)!important}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2){--acc:#F0BE72;--g1:#3F3019;--g2:#261D0F;--glow:rgba(240,190,114,.18)}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(3){--acc:#8FB4FF;--g1:#1C2C4B;--g2:#111C33;--glow:rgba(143,180,255,.18)}
+.tp-cols:not(.pay) .tp-tiles>*{--g1:#1F4F48;--g2:#143530}
+.tp-cols:not(.pay) .tp-c2>.panel a,.tp-cols:not(.pay) .tp-c2>.panel .tp-link{color:var(--acc)}
+.tp-cols:not(.pay) .tp-tiles span,.tp-cols:not(.pay) .tp-c2 .tp-ci{background:color-mix(in srgb,var(--acc) 16%,transparent)!important;color:var(--acc)!important}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) .tp-ct b,.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) .tp-amt{color:#fff}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2) button{background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,transparent);color:var(--acc)}
+.tp-cols:not(.pay) .tp-c2>.panel .tp-chip,.tp-cols:not(.pay) .tp-c2>.panel [class*="held"]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.tp-rp-chev{background:var(--acc,#8FE0CB);color:#0F2A26}
+.tp-rp-btn .ht-l small{color:rgba(234,240,250,.72)}
+.tp-hero2{background-image:radial-gradient(90% 120% at 100% 0%,rgba(143,224,203,.28),transparent 60%),linear-gradient(135deg,#1B5A51 0%,#236B60 55%,#2E8472 120%)!important}

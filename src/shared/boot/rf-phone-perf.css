@@ -1,0 +1,19 @@
+/* Phone performance: remove the effects that make phones stutter (blur behind panels, endless decorative
+   animation, huge soft shadows) and skip drawing cards that are off screen. Desktop is unchanged. */
+@media (max-width:900px),(pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* bars and sheets that relied on blur become almost solid so text stays readable */
+  :root{--glass:rgba(255,255,255,.97)}
+  :root[data-theme="dark"]{--glass:rgba(28,28,30,.97)}
+  :root,:root[data-theme="dark"]{--shadow-md:0 4px 14px -8px rgba(0,0,0,.35);--shadow-lg:0 10px 30px -14px rgba(0,0,0,.45)}
+  /* decorative loops that keep the screen repainting */
+  .auth-blob,.ts-drift,.ts-drift2,.ts-fly,.ts-bird .wing,.ts-night .tw1,.ts-night .tw2,.as-float,.sp-pulse{animation:none!important;will-change:auto!important}
+  /* draw only the cards you can see */
+  #tenantsPanel .responsive-table tbody tr,.exl-card,.plot-card{content-visibility:auto;contain-intrinsic-size:auto 190px}
+  .exl-card,.plot-card{contain-intrinsic-size:auto 130px}
+  /* snappier taps, no double-tap delay */
+  a,button,.nav-item,.filter-chip,[onclick],.exp-quick-chip{touch-action:manipulation}
+  /* glow shadows on chart bars are costly to paint */
+  .ov-tp-fill{box-shadow:none!important}
+  .ov-p-trend .ov-trend .ovg rect.bar:last-of-type{filter:none!important}
+}

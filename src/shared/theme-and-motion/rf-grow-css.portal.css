@@ -1,0 +1,1 @@
+.rf-grow{animation:rfGrow .8s cubic-bezier(.22,1,.36,1) both}@keyframes rfGrow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@media (prefers-reduced-motion:reduce){.rf-grow{animation:none}}

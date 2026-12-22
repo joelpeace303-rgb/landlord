@@ -1,0 +1,9 @@
+/* Reduce side gap on narrow screens (easy to remove) */
+@media (max-width:760px){
+  .main{padding-left:max(10px,env(safe-area-inset-left,0px))!important;padding-right:max(10px,env(safe-area-inset-right,0px))!important}
+  .mobile-topbar{padding-left:max(10px,env(safe-area-inset-left,0px))!important;padding-right:max(10px,env(safe-area-inset-right,0px))!important}
+}
+@media (min-width:901px){
+  .main{padding-left:20px!important}
+}
+.rk-pickwrap{margin-bottom:16px}

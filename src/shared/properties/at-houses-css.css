@@ -1,0 +1,6 @@
+.at-houses{margin:-4px 0 12px}
+.at-h-l{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:7px}
+.at-h-row{display:flex;flex-wrap:wrap;gap:7px;max-height:132px;overflow-y:auto}
+.at-h{min-width:48px;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.at-h:hover{border-color:var(--teal)}
+.at-h.on{background:var(--teal);border-color:var(--teal);color:#fff}

@@ -1,0 +1,40 @@
+/* ---------- Desktop shell ---------- */
+@media (min-width:901px){
+  .mobile-topbar{display:none}
+  .desktop-theme-switch{display:block!important;position:fixed;top:20px;right:24px;z-index:50}
+  .desktop-signout-btn{display:block!important;position:fixed;top:24px;right:92px;z-index:50}
+  .overlay{display:none!important}
+  .sidebar{
+    transform:translateX(0)!important;
+    width:270px; padding:26px 18px; box-shadow:none; border-right:1px solid var(--line);
+  }
+  .brand{padding:8px 10px 28px}
+  .brand .auth-mark{width:34px;height:34px;font-size:16px}
+  .brand span{font-size:18px}
+  .nav-item{padding:11px 14px;font-size:16px}
+  .main{
+    margin-left:270px; padding:44px 56px 72px; width:auto;
+  }
+  .topline h1{font-size:34px}
+  .topline .crumb{font-size:15.5px}
+  .stat-row{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:32px}
+  .stat-card{padding:22px 24px}
+  .stat-card .label{font-size:14px;margin-bottom:10px}
+  .stat-card .value{font-size:29.5px}
+  .panel{border-radius:16px;margin-bottom:24px}
+  .panel-head{padding:18px 24px;font-size:16.5px}
+  .list-row{padding:16px 24px;gap:16px}
+  .list-row .avatar{width:40px;height:40px;font-size:15.5px;border-radius:11px}
+  .list-row .info .name{font-size:17px}
+  .list-row .info .meta{font-size:14.5px}
+  .list-row .right .amt{font-size:16.5px}
+  .badge{padding:5px 12px;font-size:13.5px}
+  tbody td{padding:16px 24px;font-size:15.5px}
+  thead th{padding:14px 24px;font-size:14px}
+}
+
+/* Theme change: swap colours in ONE frame while the toggle animates on the GPU.
+   Per-element colour fades forced a full-page repaint every frame, which is what lagged. */
+.theme-switching *:not(.theme-switch):not(.theme-switch *){transition:none!important}
+.theme-switching .auth-blob,.theme-switching [class*="-hero"],.theme-switching .exp-donut{animation-play-state:paused!important}
+

@@ -1,0 +1,30 @@
+/* phones: landlord Tenants table becomes one card per tenant (no sideways scrolling) */
+@media (max-width:700px){
+  #tenantsPanel .ten-m{overflow:visible!important;padding:12px 12px 4px}
+  #tenantsPanel .ten-m table{min-width:0!important;width:100%;display:block}
+  #tenantsPanel .ten-m thead{display:none}
+  #tenantsPanel .ten-m tbody{display:block}
+  #tenantsPanel .ten-m tbody tr.ten-row{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:12px;padding:14px 16px;margin:0 0 12px;
+    background:var(--panel)!important;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px -18px rgba(4,9,24,.35)}
+  #tenantsPanel .ten-m tbody tr.ten-row:active{transform:scale(.985)}
+  #tenantsPanel .ten-m tbody td{display:block;padding:0!important;border:none!important;text-align:left;white-space:normal;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  #tenantsPanel .ten-m tbody td::before{content:attr(data-label);display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint,var(--ink-soft))}
+  #tenantsPanel .ten-m tbody td[data-label="Tenant"]{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:680;padding-right:64px!important}
+  #tenantsPanel .ten-m tbody td[data-label="Tenant"]::before{display:none}
+  #tenantsPanel .ten-m .t-av{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0;border-radius:50%;font-size:13px;font-weight:720;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent)}
+  #tenantsPanel .ten-m .t-nm{font-size:18px;line-height:1.2}
+  #tenantsPanel .ten-m tbody td[data-label="House"]{position:absolute;top:14px;right:16px;grid-column:auto}
+  #tenantsPanel .ten-m tbody td[data-label="House"]::before{display:none}
+  #tenantsPanel .ten-m tbody tr.ten-row{position:relative}
+  #tenantsPanel .ten-m tbody td[data-label="Plot"]{grid-column:1/-1}
+  #tenantsPanel .ten-m td[data-label="Plot"] .plot-pill{display:inline-flex;white-space:normal;align-items:center}
+  #tenantsPanel .ten-m tbody tr.ten-row td:nth-child(n+3){border-top:0}
+  /* match the desktop row: same grey textured surface, bordered house chip, rounded plot pill */
+  #tenantsPanel .ten-m tbody tr.ten-row{background:color-mix(in srgb,var(--ink) 4%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:none}
+  #tenantsPanel .ten-m .hs-chip{display:inline-block;min-width:36px;text-align:center;padding:3px 9px;border-radius:8px;font-weight:700;font-size:13.5px;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;border:1px solid var(--line)}
+  #tenantsPanel .ten-m td[data-label="Plot"] .plot-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 7%,transparent)!important;font-size:13.5px;font-weight:600;white-space:nowrap}
+  #tenantsPanel .ten-m td[data-label="Plot"] .plot-pill i{margin-top:0;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+  #tenantsPanel .ten-m tbody td[data-label="Phone"],#tenantsPanel .ten-m tbody td[data-label="Moved in"],#tenantsPanel .ten-m tbody td[data-label="Deposit"],#tenantsPanel .ten-m tbody td[data-label="Deposit paid on"]{font-weight:500;color:var(--ink)}
+  #tenantsPanel .ten-m .empty-note{padding:20px 8px}
+  #tenantsPanel .ten-m tbody tr:has(.empty-note){display:block;background:none!important;border:none;box-shadow:none;padding:0}
+}

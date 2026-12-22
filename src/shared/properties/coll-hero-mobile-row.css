@@ -1,0 +1,8 @@
+/* phones: the three status pills sit in one row like the desktop card (label on top, amount below) */
+@media(max-width:700px){
+  #collHero #chLeg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  #collHero .ch-pill{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"dot t" "amt amt";align-items:start;align-content:start;column-gap:6px;row-gap:3px;width:100%;min-width:0;padding:8px 9px;border-radius:14px;text-align:left;justify-content:start}
+  #collHero .ch-pill .dot{grid-area:dot;margin:0}
+  #collHero .ch-pill .t{grid-area:t;font-size:11.5px;line-height:1.2;white-space:normal;min-width:0}
+  #collHero .ch-pill .amt{grid-area:amt;font-size:12px;line-height:1.2;margin:0;white-space:normal}
+}

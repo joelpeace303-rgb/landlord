@@ -1,0 +1,23 @@
+@media(max-width:899px){
+  .mobile-topbar{gap:6px!important}
+  .brand-mini .lm-tx{font-size:15px}
+  .brand-mini{gap:6px}
+  html,body{overflow-x:hidden}
+}
+#rfBN{display:none}
+@media(max-width:899px){
+  body.has-bnav{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  #rfBN{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  #rfBN.hide{transform:translateY(110%)}
+  #rfBN button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:11px;font-weight:600;padding:6px 2px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,background-color .25s,transform .15s}
+  #rfBN button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #rfBN button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #rfBN button:active{transform:scale(.94)}
+  #rfBN button.on{color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,transparent)}
+  #rfBN button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+  body.has-bnav #ai-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+  body.has-bnav #ai-cap{bottom:calc(160px + env(safe-area-inset-bottom,0px))!important}
+  body.has-bnav #rfx-toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){.brand-mini .lm-tx{display:none}.fn-seg button{padding-left:3px!important;padding-right:3px!important;font-size:13px!important}.fn-seg button svg{display:none}#rfBN button{font-size:10px;padding-left:0;padding-right:0}#rfBN{padding-left:4px;padding-right:4px}}
+@media(prefers-reduced-motion:reduce){#rfBN,#rfBN button{transition:none!important}}

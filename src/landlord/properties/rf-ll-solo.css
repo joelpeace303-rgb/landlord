@@ -1,0 +1,2 @@
+/* Landlords page: only the + Add landlord button */
+#main .ll-actions>button:not(.rfa-add:first-child){display:none!important}

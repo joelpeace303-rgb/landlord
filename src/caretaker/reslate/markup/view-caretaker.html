@@ -1,0 +1,542 @@
+    <!-- ========================================================= -->
+    <!-- CARETAKER PORTAL (Responsive Sidebar Dashboard)            -->
+    <!-- ========================================================= -->
+    <section id="view-caretaker" class="hidden flex-1 min-h-[100dvh] w-full flex-col lg:flex-row bg-surface">
+
+        <!-- DESKTOP LEFT SIDEBAR (232px wide) -->
+        <aside class="hidden lg:flex lg:w-[232px] lg:shrink-0 lg:flex-col bg-white border-r border-black/[0.05] h-screen sticky top-0 p-4 lg:p-5 justify-between">
+            <div>
+                <div class="flex items-center gap-3 px-2 mb-7">
+                    <div class="w-10 h-10 rounded-2xl bg-espresso text-white flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-[15px] font-bold tracking-tight text-ink leading-tight">Reslate</div>
+                        <div class="text-[11px] font-medium text-ink-subtle">Caretaker Portal</div>
+                    </div>
+                </div>
+
+                <!-- Caretaker Badge -->
+                <div class="bg-surface rounded-2xl p-3.5 mb-6 border border-black/[0.03]">
+                    <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#8C6D23] mb-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        Property Manager
+                    </div>
+                    <div class="text-sm font-bold text-ink">__RS_NAME__</div>
+                    <div class="text-xs text-ink-muted truncate">__RS_EST__</div>
+                </div>
+
+                <!-- Vertical Navigation Rail -->
+                <nav class="space-y-1">
+                    <button onclick="switchCaretakerTab('overview')" data-ctab="overview" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                        </svg>
+                        Overview
+                    </button>
+                    <button onclick="switchCaretakerTab('plots')" data-ctab="plots" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+                        </svg>
+                        Plots & Units
+                    </button>
+                    <button onclick="switchCaretakerTab('rent')" data-ctab="rent" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                        </svg>
+                        Rent
+                    </button>
+                    <button onclick="switchCaretakerTab('expenses')" data-ctab="expenses" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
+                        </svg>
+                        Expenses
+                    </button>
+                    <button onclick="switchCaretakerTab('maintenance')" data-ctab="maintenance" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/>
+                        </svg>
+                        Maintenance
+                    </button>
+                    <button onclick="switchCaretakerTab('notices')" data-ctab="notices" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/>
+                        </svg>
+                        Notices
+                    </button>
+                    <button onclick="switchCaretakerTab('helpers')" data-ctab="helpers" class="caretaker-sidebar-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                        </svg>
+                        Helper Contacts
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Switch to Tenant View -->
+            <div class="pt-4 border-t border-black/[0.05] space-y-2">
+                <button
+                    onclick="openShareLinkModal()"
+                    class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gold-soft hover:bg-gold/25 text-[#8C6D23] text-xs font-semibold transition-all"
+                >
+                    Share Tenant Link
+                </button>
+                <button
+                    onclick="pinVerificationEnabled=false;goToStep('plots')"
+                    class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-surface hover:bg-[#EAE7E0] text-ink-muted hover:text-espresso text-xs font-semibold transition-all"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
+                    </svg>
+                    Switch to Tenant View
+                </button>
+            </div>
+        </aside>
+
+        <!-- MOBILE STICKY TOP HEADER -->
+        <header class="lg:hidden sticky top-0 z-30 bg-white/85 backdrop-blur-lg border-b border-black/[0.05] px-4 py-3.5 flex items-center justify-between">
+            <div>
+                <div class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#8C6D23]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    Caretaker Mode
+                </div>
+                <h1 class="text-[16px] font-bold text-ink leading-tight">LeaseStream</h1>
+            </div>
+            <button
+                onclick="goToStep('plots')"
+                class="px-3.5 py-1.5 rounded-full bg-surface text-xs font-semibold text-ink-muted hover:text-espresso active:scale-95 transition-all"
+            >
+                Tenant View
+            </button>
+        </header>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-1 w-full max-w-none px-4 sm:px-5 lg:px-7 py-5 lg:py-7 pb-safe-main">
+
+            <!-- Mobile / Tablet Quick Action Row -->
+            <div class="flex lg:hidden items-center gap-3 mb-5">
+                <button onclick="openAddUnitModal()" class="flex-1 py-3 rounded-2xl bg-espresso text-white text-xs font-semibold shadow-sm active:scale-95 transition-all">
+                    + Add Unit
+                </button>
+                <button onclick="openRecordExpenseModal()" class="flex-1 py-3 rounded-2xl bg-white border border-black/[0.06] text-ink text-xs font-semibold shadow-soft active:scale-95 transition-all">
+                    + Expense
+                </button>
+            </div>
+
+            <!-- Desktop Contextual Header -->
+            <div class="hidden lg:flex items-center justify-between mb-6">
+                <div>
+                    <h1 id="caretaker-page-title" class="text-2xl font-bold tracking-tight text-ink">Overview</h1>
+                    <p id="caretaker-page-subtitle" class="text-sm text-ink-muted mt-0.5">Rent still to collect and issues to fix.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openRecordExpenseModal()" class="px-4 py-2.5 rounded-xl bg-white border border-black/[0.06] hover:bg-surface text-ink text-xs font-semibold shadow-soft transition-all">
+                        + Record Expense
+                    </button>
+                    <button onclick="openAddUnitModal()" class="px-4 py-2.5 rounded-xl bg-espresso hover:bg-espresso-hover text-white text-xs font-semibold shadow-sm transition-all">
+                        + Add Unit
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: OVERVIEW ============ -->
+            <div id="ctab-overview" class="caretaker-tab animate-fade-up space-y-5 lg:space-y-6">
+                <div id="ev-root"></div>
+                <!-- Estate Filter Bar & Collection Progress Hero -->
+                <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Estate Scope</span>
+                        <span id="overview-filter-hint" class="text-xs font-medium text-ink-muted">Viewing portfolio across 4 estates</span>
+                    </div>
+                    <div id="caretaker-overview-filters" class="flex items-center gap-2.5 overflow-x-auto custom-scroll pb-1">
+                        <!-- Populated via JS -->
+                    </div>
+                    <div id="caretaker-active-estate-banner" class="pt-4 border-t border-black/[0.05] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Crisp 4-Column KPI Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                    <!-- Total Collected -->
+                    <div class="bg-white rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-6 shadow-soft hover:shadow-card-hover transition-all border border-black/[0.04] flex flex-col justify-between min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs sm:text-sm font-medium text-ink-muted truncate">Collected</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="kpi-collected" class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-emerald-700 tabular-nums truncate">Ksh 0</div>
+                        <div id="kpi-collected-sub" class="text-[11px] sm:text-xs text-ink-subtle mt-1.5 truncate">0% of expected rent</div>
+                    </div>
+
+                    <!-- Pending Rent -->
+                    <div class="bg-white rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-6 shadow-soft hover:shadow-card-hover transition-all border border-black/[0.04] flex flex-col justify-between min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs sm:text-sm font-medium text-ink-muted truncate">Pending Rent</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="kpi-pending" class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-ink tabular-nums truncate">Ksh 0</div>
+                        <div id="kpi-pending-sub" class="text-[11px] sm:text-xs text-ink-subtle mt-1.5 truncate">0 unpaid units</div>
+                    </div>
+
+                    <!-- Monthly Expenses -->
+                    <div class="bg-white rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-6 shadow-soft hover:shadow-card-hover transition-all border border-black/[0.04] flex flex-col justify-between min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs sm:text-sm font-medium text-ink-muted truncate">Expenses</span>
+                            <div class="w-9 h-9 rounded-xl bg-gold-soft text-[#8C6D23] flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="kpi-expenses" class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-ink tabular-nums truncate">Ksh 0</div>
+                        <div id="kpi-expenses-sub" class="text-[11px] sm:text-xs text-ink-subtle mt-1.5 truncate">Net: Ksh 0</div>
+                    </div>
+
+                    <!-- Open Tickets -->
+                    <div class="bg-white rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-6 shadow-soft hover:shadow-card-hover transition-all border border-black/[0.04] flex flex-col justify-between min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs sm:text-sm font-medium text-ink-muted truncate">Open Tickets</span>
+                            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="kpi-tickets" class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-ink tabular-nums truncate">0</div>
+                        <div id="kpi-tickets-sub" class="text-[11px] sm:text-xs text-ink-subtle mt-1.5 truncate">All under control</div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid: Rent & Maintenance side-by-side, Recent Activity full-width below -->
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+                        <!-- Left Card: Rent Payments -->
+                        <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] flex flex-col">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                    <div>
+                                        <h2 class="text-base sm:text-lg font-bold text-ink leading-tight">Rent</h2>
+                                        <p class="text-xs text-ink-muted">Pending rent payments</p>
+                                    </div>
+                                </div>
+                                <span id="rent-attention-count" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold tabular-nums">0</span>
+                            </div>
+                            <div id="caretaker-rent-attention-list" class="space-y-2.5 flex-1">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right Card: Maintenance Issues -->
+                        <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] flex flex-col">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                                    <div>
+                                        <h2 class="text-base sm:text-lg font-bold text-ink leading-tight">Maintenance</h2>
+                                        <p class="text-xs text-ink-muted">Open maintenance issues</p>
+                                    </div>
+                                </div>
+                                <span id="maint-attention-count" class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold tabular-nums">0</span>
+                            </div>
+                            <div id="caretaker-maint-attention-list" class="space-y-2.5 flex-1">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Full-Width Card: Recent Activity -->
+                    <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-6 shadow-soft border border-black/[0.04]">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-ink">Recent Activity</h2>
+                                <p class="text-xs text-ink-muted mt-0.5">Latest M-Pesa payments, tickets & expenses</p>
+                            </div>
+                            <button
+                                onclick="openShareLinkModal()"
+                                class="px-3.5 py-1.5 rounded-full bg-gold-soft hover:bg-gold/25 text-[#8C6D23] text-xs font-semibold transition-all active:scale-95 shrink-0"
+                            >
+                                Share Portal Link
+                            </button>
+                        </div>
+                        <div id="caretaker-activity-list" class="space-y-2.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estate Collection & Occupancy Breakdown -->
+                <div class="bg-white rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-6 shadow-soft border border-black/[0.04]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-ink">Estate Performance</h2>
+                            <p class="text-xs text-ink-muted mt-0.5">Tap any estate to filter the entire overview.</p>
+                        </div>
+                        <button
+                            onclick="switchCaretakerTab('plots')"
+                            class="self-start sm:self-auto px-4 py-2 rounded-full bg-surface hover:bg-[#EAE7E0] text-xs font-semibold text-ink transition-all active:scale-95"
+                        >
+                            Manage All Units
+                        </button>
+                    </div>
+                    <div id="caretaker-estate-breakdown-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: PLOTS & UNITS ============ -->
+            <div id="ctab-plots" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div id="caretaker-plot-filters" class="flex items-center gap-3 overflow-x-auto custom-scroll pb-1.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+                <div id="caretaker-units-list" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: RENT ============ -->
+            <div id="ctab-rent" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <div id="rf-rent"></div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: EXPENSES ============ -->
+            <div id="ctab-expenses" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <!-- Two-Column New Expenses Batch-Entry Composer -->
+                <div id="new-expenses-composer" class="bg-white rounded-[1.5rem] sm:rounded-[2rem] shadow-soft border border-black/[0.04] overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                        <!-- Left Column: Header, Controls Pill Bar, Staged Items -->
+                        <div class="lg:col-span-8 p-5 sm:p-6 md:p-8 flex flex-col min-w-0">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink truncate">Expenses Composer</h2>
+                                    <p class="text-xs sm:text-sm text-ink-muted mt-0.5">Select an estate to view or add expenses, or pick Whole plot to combine them.</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="clearStagedExpenses()"
+                                    title="Clear expenses"
+                                    class="w-10 h-10 rounded-full bg-surface hover:bg-[#EAE7E0] text-ink-muted hover:text-ink flex items-center justify-center transition-all active:scale-95 shrink-0"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Controls Pill Bar -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 mt-5 mb-5 relative">
+                                <!-- Plot Selector Pill (Upgraded Custom Dropdown) -->
+                                <div class="relative min-w-0" id="batch-plot-dropdown-wrap">
+                                    <button
+                                        type="button"
+                                        id="batch-plot-dropdown-btn"
+                                        onclick="toggleBatchPlotDropdown()"
+                                        class="w-full sm:w-auto inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full bg-white border border-black/[0.08] shadow-sm text-xs sm:text-sm font-semibold text-ink hover:border-espresso/30 hover:bg-[#FAF9F7] focus:outline-none focus:ring-2 focus:ring-espresso/15 transition-all min-w-0"
+                                    >
+                                        <span class="inline-flex items-center gap-2 min-w-0">
+                                            <svg class="w-4 h-4 text-espresso shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                                            </svg>
+                                            <span id="batch-plot-dropdown-label" class="truncate">Whole plot</span>
+                                        </span>
+                                        <svg id="batch-plot-dropdown-chevron" class="w-3.5 h-3.5 text-ink-muted shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                                        </svg>
+                                    </button>
+                                    <select id="batch-exp-plot" onchange="renderStagedExpenses()" class="hidden">
+                                        <option value="all|Whole plot">Whole plot</option>
+                                        <option value="ken|Ken Estate">Ken Estate</option>
+                                        <option value="jogo|Jogo Estate">Jogo Estate</option>
+                                        <option value="wek|Wek Estate">Wek Estate</option>
+                                        <option value="ondu|Ondu Estate">Ondu Estate</option>
+                                    </select>
+                                    <div id="batch-plot-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-card-hover border border-black/[0.06] py-1.5 z-40 animate-fade-up">
+                                        <div id="batch-plot-dropdown-options" class="divide-y divide-black/[0.03]"></div>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onclick="toggleAddStagedExpenseForm()"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-espresso hover:bg-espresso-hover text-white text-xs font-semibold shadow-sm transition-all active:scale-95"
+                                >
+                                    <span>+ Add Expense</span>
+                                </button>
+                            </div>
+
+                            <!-- Inline Add Expense Form -->
+                            <form id="batch-add-item-form" onsubmit="addStagedExpenseItem(event)" class="hidden mb-5 p-4 rounded-2xl bg-surface border border-black/[0.05] grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <select id="batch-item-category" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                                    <option value="Water">Water</option>
+                                    <option value="Electricity">Electricity</option>
+                                    <option value="Garbage">Garbage</option>
+                                    <option value="Security">Security</option>
+                                    <option value="Plumbing">Plumbing</option>
+                                    <option value="Cleaning">Cleaning</option>
+                                </select>
+                                <input id="batch-item-amount" type="number" min="1" required placeholder="Amount" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                                <input id="batch-item-note" type="text" placeholder="Short note (optional)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                                <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-espresso hover:bg-espresso-hover text-white text-xs font-semibold transition-all">Add</button>
+                            </form>
+
+                            <!-- Staged Expenses List -->
+                            <div class="rounded-2xl border border-black/[0.06] overflow-hidden bg-white">
+                                <div class="px-4 sm:px-5 py-3 bg-[#FAF9F7] border-b border-black/[0.05] flex items-center justify-between gap-2">
+                                    <span id="batch-staged-plot-label" class="text-xs sm:text-sm font-bold text-ink truncate">Whole plot (All Estates Combined)</span>
+                                </div>
+                                <div id="batch-staged-list" class="divide-y divide-black/[0.05]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Live Espresso Summary Panel -->
+                        <div class="lg:col-span-4 bg-gradient-to-br from-[#2B1D14] via-[#352419] to-[#1F150E] text-white p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-5">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-white/65">Summary</span>
+                                    <span id="batch-summary-count" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/90">0 items</span>
+                                </div>
+                                <div id="batch-summary-lines" class="divide-y divide-white/10 text-white/85"></div>
+                            </div>
+                            <div class="pt-5 mt-6 border-t border-white/15">
+                                <div class="text-xs text-white/60 mb-1">Total Expenses</div>
+                                <div id="batch-summary-total" class="text-3xl font-bold tracking-tight text-gold tabular-nums">0 KSh</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: MAINTENANCE ============ -->
+            <div id="ctab-maintenance" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Maintenance Tickets</h2>
+                    <p class="text-sm text-ink-muted mt-0.5">Track tenant issues, add caretaker notes, and update status in real time.</p>
+                </div>
+                <div id="caretaker-tickets-list" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: NOTICES ============ -->
+            <div id="ctab-notices" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+                    <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-black/[0.04]">
+                        <h2 class="text-base sm:text-lg font-bold text-ink mb-1">Post Estate Notice</h2>
+                        <p class="text-xs text-ink-muted mb-5">Published notices appear immediately on the Tenant Portal Home tab.</p>
+                        <form onsubmit="handlePostNotice(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-ink-muted mb-1.5">Title</label>
+                                <input id="notice-title-input" required type="text" placeholder="e.g. Water Tank Cleaning" class="w-full px-4 py-3 rounded-xl bg-surface text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-ink-muted mb-1.5">Target Estate</label>
+                                <select id="notice-plot-input" class="w-full px-4 py-3 rounded-xl bg-surface text-sm font-medium text-ink focus:outline-none">
+                                    <option value="All Estates">All Estates</option>
+                                    <option value="Ken Estate">Ken Estate</option>
+                                    <option value="Jogo Estate">Jogo Estate</option>
+                                    <option value="Wek Estate">Wek Estate</option>
+                                    <option value="Ondu Estate">Ondu Estate</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-ink-muted mb-1.5">Message</label>
+                                <textarea id="notice-msg-input" required rows="4" placeholder="Write announcement details..." class="w-full px-4 py-3 rounded-xl bg-surface text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-espresso-hover text-white text-sm font-semibold transition-all active:scale-[0.985]">
+                                Publish Notice
+                            </button>
+                        </form>
+                    </div>
+                    <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-black/[0.04]">
+                        <h2 class="text-base sm:text-lg font-bold text-ink mb-4">Published Notices</h2>
+                        <div id="caretaker-notices-list" class="space-y-3.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CARETAKER TAB: HELPER CONTACTS ============ -->
+            <div id="ctab-helpers" class="caretaker-tab hidden animate-fade-up space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Helper Contacts</h2>
+                        <p class="text-sm text-ink-muted mt-0.5">Trusted technicians and service providers organized by category.</p>
+                    </div>
+                    <button
+                        onclick="openAddHelperModal()"
+                        class="w-full sm:w-auto px-5 py-3 rounded-full bg-espresso hover:bg-espresso-hover text-white text-sm font-semibold shadow-sm transition-all active:scale-95"
+                    >
+                        + Add Helper
+                    </button>
+                </div>
+                <div id="caretaker-helper-filters" class="flex items-center gap-2.5 overflow-x-auto custom-scroll pb-1">
+                    <!-- Populated via JS -->
+                </div>
+                <div id="caretaker-helpers-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- MOBILE BOTTOM NAV (CARETAKER) -->
+        <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-lg border-t border-black/[0.06] px-1 pt-2 pb-safe-nav flex items-center justify-around z-30">
+            <button onclick="switchCaretakerTab('overview')" data-ctab="overview" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Overview</span>
+            </button>
+            <button onclick="switchCaretakerTab('plots')" data-ctab="plots" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Units</span>
+            </button>
+            <button onclick="switchCaretakerTab('rent')" data-ctab="rent" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Rent</span>
+            </button>
+            <button onclick="switchCaretakerTab('expenses')" data-ctab="expenses" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Expenses</span>
+            </button>
+            <button onclick="switchCaretakerTab('maintenance')" data-ctab="maintenance" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Tickets</span>
+            </button>
+            <button onclick="switchCaretakerTab('notices')" data-ctab="notices" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18a23.848 23.848 0 018.835 2.535"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Notices</span>
+            </button>
+            <button onclick="switchCaretakerTab('helpers')" data-ctab="helpers" class="caretaker-mobile-btn flex flex-col items-center gap-1 w-14 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="text-[10px] font-semibold">Helpers</span>
+            </button>
+        </nav>
+    </section>
+

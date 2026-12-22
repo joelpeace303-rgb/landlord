@@ -1,0 +1,20 @@
+@media(min-width:1024px){
+#view-caretaker>aside{background:#0F1A31!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:28px;width:262px!important;margin:12px 0 12px 12px;height:calc(100vh - 24px)!important;top:12px!important;padding:22px 14px 14px!important;color:#F2F5FB;box-shadow:none}
+#view-caretaker>aside>div:first-child{flex:1;overflow-y:auto;scrollbar-width:none}
+.rs-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
+.rs-lmk{width:34px;height:40px;flex:none;background:center/contain no-repeat var(--rs-logo)}
+.rs-lt{font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.1}.rs-lt b{color:#2fd1b1}
+.rs-brand small{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(226,232,246,.48);font-weight:700}
+#view-caretaker>aside nav{display:flex;flex-direction:column;gap:6px}
+#view-caretaker .caretaker-sidebar-btn{padding:11px 14px 11px 12px!important;gap:14px!important;border-radius:16px!important;font-size:15px!important;font-weight:550!important;color:rgba(226,232,246,.74)!important;background:transparent!important;box-shadow:none!important}
+#view-caretaker .caretaker-sidebar-btn:hover{background:rgba(255,255,255,.055)!important;color:#F2F5FB!important}
+#view-caretaker .caretaker-sidebar-btn.bg-espresso{background:rgba(255,255,255,.07)!important;color:#fff!important;font-weight:600!important}
+#view-caretaker .caretaker-sidebar-btn.bg-espresso svg{color:#6C9CFF}
+#view-caretaker .caretaker-sidebar-btn svg{width:20px;height:20px;stroke-width:1.6}
+#view-caretaker>aside>div:nth-child(2){border-top:1px solid rgba(255,255,255,.09)!important;margin-top:8px}
+#view-caretaker>aside>div:nth-child(2) button{background:rgba(255,255,255,.06)!important;color:rgba(226,232,246,.74)!important}
+#view-caretaker>aside>div:nth-child(2) button:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.rs-foot{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.rs-av{width:36px;height:36px;flex:none;border-radius:50%;background:linear-gradient(160deg,#2E6B62,#1E4A44);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.rs-foot b{display:block;color:#fff;font-size:14px;line-height:1.2}.rs-foot small{color:rgba(226,232,246,.55);font-size:12px}
+}

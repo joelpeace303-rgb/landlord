@@ -1,0 +1,73 @@
+/* RentFlow assistant avatar v2: an original 3D face orb (rf-avatar) */
+.ai-orb,.lv-o{--glow:rgba(94,211,168,.4);position:relative;display:block;border-radius:50%;font-size:38px;width:1em;height:1em;flex:none;
+  background:
+    radial-gradient(circle at 50% 108%,rgba(120,255,214,.55) 0,rgba(120,255,214,0) 46%),
+    radial-gradient(circle at 33% 24%,#c9fff0 0,#6fe0be 20%,#2fa88f 50%,#146456 78%,#0a3d36 100%)!important;
+  box-shadow:inset -.1em -.16em .26em rgba(0,28,22,.6),inset .07em .09em .2em rgba(255,255,255,.42),0 .14em .3em rgba(8,90,74,.55),0 0 .55em var(--glow)!important;
+  animation:rfFloat 4.6s ease-in-out infinite!important;transition:box-shadow .3s,filter .3s,opacity .3s;
+  perspective:3.2em}
+.ai-orb.sm{font-size:34px}.lv-o{font-size:34px}
+.ai-orb::after{display:none!important}
+.ai-orb::before,.lv-o::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;border:.03em solid var(--glow)}
+.f-head{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--tx,0)*16deg)) rotateX(calc(var(--ty,0)*-13deg));transition:transform .22s ease-out}
+.f-rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 -.07em .12em rgba(170,255,230,.4)}
+.f-hl{position:absolute;left:17%;top:8%;width:38%;height:22%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 42% 40%,rgba(255,255,255,.92),rgba(255,255,255,0) 72%);transform:rotate(-26deg) translateZ(.04em)}
+.f-ch{position:absolute;top:56%;width:.16em;height:.09em;border-radius:50%;background:radial-gradient(ellipse,rgba(255,150,140,.55),rgba(255,150,140,0) 70%);
+  transform:translate(var(--ex,0),var(--ey,0)) translateZ(.02em)}
+.f-ch.l{left:15%}.f-ch.r{right:15%}
+.f-b{position:absolute;top:30%;width:.14em;height:.03em;border-radius:99px;background:#06251f;opacity:.85;
+  transform:translate(var(--ex,0),calc(var(--ey,0) + var(--by,0em))) rotate(var(--br,0deg)) translateZ(.03em);transition:transform .25s ease}
+.f-b.l{left:25%;--s:1}.f-b.r{right:25%;--s:-1}
+.f-e{position:absolute;top:39%;width:.125em;height:.19em;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#12483f 0,#06251f 55%,#021310 100%);
+  transform:translate(var(--ex,0),var(--ey,0)) translateZ(.05em);transition:transform .2s ease-out,height .22s ease,width .22s ease;
+  animation:rfBlink 5.2s infinite;transform-origin:50% 55%}
+.f-e::before{content:'';position:absolute;top:12%;left:20%;width:38%;height:30%;border-radius:50%;background:#fff;opacity:.95}
+.f-e::after{content:'';position:absolute;bottom:14%;right:20%;width:18%;height:14%;border-radius:50%;background:rgba(190,255,235,.6)}
+.f-e.l{left:25%}.f-e.r{right:25%;animation-delay:.04s}
+.f-m{position:absolute;left:50%;top:62%;width:.3em;height:.11em;margin-left:-.15em;border-bottom:.04em solid #06251f;border-radius:0 0 .3em .3em;
+  transform:translate(var(--ex,0),var(--ey,0)) translateZ(.04em);transition:all .22s ease}
+.f-tk{position:absolute;left:50%;top:-.05em;width:.2em;height:.05em;margin-left:-.1em;display:none;justify-content:space-between;pointer-events:none}
+.f-tk b{width:.045em;height:.045em;border-radius:50%;background:#bff8e4;animation:rfDot 1s ease-in-out infinite}
+.f-tk b:nth-child(2){animation-delay:.15s}.f-tk b:nth-child(3){animation-delay:.3s}
+
+/* states */
+.ai-listen,.ai-conv{--glow:rgba(255,122,107,.8)}
+.ai-listen::before,.ai-conv::before,.lv-o[data-on]::before{animation:rfRing 1.6s ease-out infinite}
+.ai-live .f-m,#lv[data-s=speak] .f-m{animation:rfTalk .34s ease-in-out infinite alternate}
+.ai-live .f-b,#lv[data-s=speak] .f-b{--by:-.012em}
+.ai-live,#lv[data-s=speak] .lv-o{--glow:rgba(130,150,255,.75)}
+.ai-listen .f-e,.ai-conv .f-e,#lv[data-s=listen] .f-e{width:.14em;height:.215em}
+.ai-listen .f-b,.ai-conv .f-b,#lv[data-s=listen] .f-b{--by:-.025em}
+#lv[data-s=listen] .lv-o{--glow:rgba(94,211,168,.85)}
+#lv[data-s=think] .f-e{--ex:-.025em;--ey:-.045em}
+#lv[data-s=think] .f-b.r{--by:-.03em;--br:-12deg}#lv[data-s=think] .f-b.l{--br:6deg}
+#lv[data-s=think] .f-m{width:.12em;margin-left:-.06em;height:.02em;border-radius:99px;border-bottom-width:.03em;transform:translate(.04em,var(--ey,0))}
+#lv[data-s=think] .lv-o .f-tk{display:flex}
+#lv[data-s=off] .lv-o{filter:grayscale(1);opacity:.5}
+#lv[data-s=off] .f-e{height:.03em;animation:none}
+#lv[data-s=off] .f-m{width:.1em;margin-left:-.05em;height:.01em}
+
+@keyframes rfFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-.04em,0) rotate(-1.5deg)}}
+@keyframes rfBlink{0%,91%,100%{transform:translate(var(--ex,0),var(--ey,0)) translateZ(.05em) scaleY(1)}93.5%{transform:translate(var(--ex,0),var(--ey,0)) translateZ(.05em) scaleY(.08)}96%{transform:translate(var(--ex,0),var(--ey,0)) translateZ(.05em) scaleY(1)}97.5%{transform:translate(var(--ex,0),var(--ey,0)) translateZ(.05em) scaleY(.1)}}
+@keyframes rfTalk{0%{height:.03em;width:.26em;margin-left:-.13em;border-radius:0 0 .3em .3em}35%{height:.12em;width:.17em;margin-left:-.085em;border:.034em solid #06251f;border-radius:50%}70%{height:.06em;width:.3em;margin-left:-.15em;border:0;border-bottom:.034em solid #06251f;border-radius:0 0 .3em .3em}100%{height:.15em;width:.2em;margin-left:-.1em;border:.034em solid #06251f;border-radius:50%}}
+@keyframes rfRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+@keyframes rfDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-.05em);opacity:1}}
+/* header: no "Voice off" label (the speaker button still toggles voice) */
+#ai-voice,.ai-sub{display:none!important}
+/* larger avatar sizes */
+#ai-fab{width:76px;height:76px;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#ai-fab .ai-orb{font-size:62px}
+#ai-talk{width:46px;height:46px;right:102px;bottom:calc(31px + env(safe-area-inset-bottom,0px))}
+#ai-panel,#ai-cap,#lv{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.ai-orb.sm{font-size:42px}.lv-o{font-size:46px}
+@media(max-width:600px){
+  #ai-fab{width:66px;height:66px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  #ai-fab .ai-orb{font-size:54px}
+  #ai-talk{right:88px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  #ai-panel,#ai-cap,#lv{right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .ai-orb.sm{font-size:40px}.lv-o{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){.ai-orb,.lv-o,.f-e,.f-m,.f-b,.ai-orb::before,.lv-o::before{animation:none!important}}

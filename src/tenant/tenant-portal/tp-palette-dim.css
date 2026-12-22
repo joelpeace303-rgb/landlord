@@ -1,0 +1,12 @@
+/* calmer lighting: smaller glows, deeper gradients, softer shadows and accents */
+.tp-cols:not(.pay) .tp-c1>.panel,.tp-cols:not(.pay) .tp-c2>.panel,.tp-cols:not(.pay) .tp-tiles>*{
+  --acc:#7CC9B5;--g1:#143631;--g2:#0D211E;--glow:rgba(143,224,203,.06);
+  box-shadow:0 14px 28px -20px rgba(4,9,24,.55),inset 0 1px 0 rgba(255,255,255,.04)!important;
+  border-color:color-mix(in srgb,var(--acc) 10%,transparent)!important}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(2){--acc:#D9AE68;--g1:#33271A;--g2:#201810;--glow:rgba(240,190,114,.07)}
+.tp-cols:not(.pay) .tp-c2>.panel:nth-child(3){--acc:#86A8E6;--g1:#18253F;--g2:#0F182B;--glow:rgba(143,180,255,.07)}
+.tp-cols:not(.pay) .tp-tiles>*{--g1:#173F39;--g2:#102B27}
+.tp-hero2{background-image:radial-gradient(90% 120% at 100% 0%,rgba(143,224,203,.10),transparent 60%),linear-gradient(135deg,#17483F 0%,#1D5A50 60%,#226558 120%)!important;box-shadow:0 18px 36px -24px rgba(4,20,16,.6)!important}
+.tp-hero2 .tp-ring,.tp-hero2 .tp-ring2{opacity:.95}
+.tp-rp-chev{background:#7CC9B5;color:#0D211E}
+.tp-cols:not(.pay) .tp-c2>.panel b,.tp-cols:not(.pay) .tp-c1>.panel b{color:#F1F5F9}

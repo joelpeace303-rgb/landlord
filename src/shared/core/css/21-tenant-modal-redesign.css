@@ -1,0 +1,81 @@
+/* ---------- Tenant modal redesign ---------- */
+#tenantModal .modal-card{max-width:460px}
+#tenantModal .modal-head{align-items:flex-start;padding:20px 20px 16px;border-bottom:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 9%,transparent),transparent)}
+#tenantModal .modal-head .avatar{width:46px;height:46px;border-radius:14px;font-size:17.5px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--st,var(--teal)) 28%,transparent)}
+.tm-av.paid{--st:var(--teal)}.tm-av.partial{--st:var(--amber)}.tm-av.overdue{--st:var(--red)}
+#tenantModal .modal-head .info{flex:1}
+#tenantModal .modal-head .info .name{font-size:18.5px;font-weight:680;letter-spacing:-.02em}
+#tenantModal .modal-head .info .meta{margin-top:2px}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tm-tag{font-size:13.5px;font-weight:620;padding:3px 9px;border-radius:7px;background:var(--teal-dim);color:var(--teal-ink);white-space:nowrap}
+.tm-tags .acct-code{white-space:nowrap}
+#tenantModal .modal-body{padding:2px 20px 24px}
+
+.tm-hero{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;color:#fff;margin-bottom:14px;box-shadow:var(--shadow-md)}
+.tm-hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(260px 160px at 100% -10%,rgba(255,255,255,.26),transparent 62%),radial-gradient(220px 140px at -8% 120%,rgba(255,255,255,.14),transparent 62%)}
+.tm-hero>*{position:relative}
+.tm-hero.paid{background:linear-gradient(135deg,#143f3a 0%,#2E6B62 55%,#4fae9b 130%)}
+.tm-hero.partial{background:linear-gradient(135deg,#4a3012 0%,#a9722f 55%,#e9b866 130%)}
+.tm-hero.overdue{background:linear-gradient(135deg,#4a1818 0%,#b4413a 55%,#ee8c70 130%)}
+.tm-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tm-hero-l{font-size:13.5px;opacity:.82;font-weight:540}
+.tm-hero-v{font-size:33px;font-weight:720;letter-spacing:-.03em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.tm-hero-badge{font-size:13px;font-weight:650;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);white-space:nowrap}
+.tm-prog{height:7px;border-radius:99px;background:rgba(255,255,255,.2);margin:14px 0 10px;overflow:hidden}
+.tm-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.7),#fff);transform-origin:left;animation:earnGrow .9s var(--ease-soft) both}
+.tm-hero-sub{display:flex;justify-content:space-between;font-size:14px;opacity:.9}
+.tm-hero-sub b{font-weight:660;font-variant-numeric:tabular-nums}
+
+.tm-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.tm-tile{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.tm-tile .l{font-size:13px;color:var(--ink-soft);font-weight:540;margin-bottom:6px}
+.tm-tile .v{font-size:16.5px;font-weight:660;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tm-tile .s{font-size:13px;color:var(--ink-faint);margin-top:3px}
+.tm-tile.click{cursor:pointer;transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.tm-tile.click:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--teal) 40%,var(--line));box-shadow:var(--shadow-sm)}
+.tm-tile.click:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tm-tile .chev{margin-left:auto;color:var(--ink-faint);font-size:20px;line-height:1}
+.tm-tile select{width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14.5px;font-weight:600;outline:none;cursor:pointer}
+.tm-tile select:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 14%,transparent)}
+.tm-tile .due-saved{position:absolute;right:12px;top:10px}
+.tm-tile.due{position:relative}
+
+#tenantModal .modal-subhead{padding:20px 0 2px;font-size:16.5px;font-weight:680;letter-spacing:-.01em}
+#tenantModal .perf-stats{gap:8px;margin:14px 0}
+#tenantModal .perf-stat{border-radius:13px;padding:11px 6px;background:var(--panel-2)}
+#tenantModal .perf-stat .n{font-size:17.5px}
+#tenantModal .perf-stat .l{font-size:12px}
+.tm-chart{display:flex;gap:6px;align-items:flex-end;height:140px;padding:4px 0 2px}
+.tm-chart .perf-bar-col{gap:5px}
+.tm-chart .perf-bar-value{height:13px;line-height:13px;font-size:12px}
+.tm-chart .perf-bar-value.partial{color:var(--amber-ink)}
+.tm-chart .perf-bar-value.overdue{color:var(--red-ink)}
+.tm-chart .perf-bar-track{max-width:34px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tm-chart .perf-bar-fill{border-radius:10px 10px 0 0}
+.perf-bar-fill.paid{background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 70%,#fff),var(--teal))}
+.perf-bar-fill.partial{background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 70%,#fff),var(--amber))}
+.perf-bar-fill.overdue{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 70%,#fff),var(--red))}
+.tm-chart .perf-bar-col:hover .perf-bar-fill{filter:brightness(1.12)}
+#tenantModal .pf-short{border-top:none;padding-top:6px}
+.pf-chip.ok{display:inline-flex;align-items:center;gap:6px}
+.pf-chip.ok::before{content:'✓';font-weight:800}
+
+#tenantModal .hist-row{padding:11px 12px;margin:0 -12px;border-bottom:none;border-radius:12px;gap:12px;transition:background-color .18s var(--ease)}
+#tenantModal .hist-row:hover{background:var(--panel-2)}
+.tm-hl{display:flex;align-items:center;gap:12px;min-width:0}
+.tm-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 16%,transparent)}
+.tm-dot.paid{background:var(--teal);color:var(--teal)}.tm-dot.partial{background:var(--amber);color:var(--amber)}.tm-dot.overdue{background:var(--red);color:var(--red)}
+
+/* Desktop top-right controls (sign out, theme toggle, avatar) stay at the top of the page and scroll away with it, instead of floating over content */
+@media (min-width:901px){
+  #app{position:relative}
+  #app .desktop-signout,#app .desktop-signout-btn,#app .desktop-theme-switch,#app .desktop-av{position:absolute!important}
+}
+
+/* Auth page: theme toggle stays at the top of the page and scrolls away with it */
+#auth{position:relative}
+#auth > .theme-switch{position:absolute!important}
+

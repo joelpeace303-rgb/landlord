@@ -1,0 +1,11 @@
+/* flat colour cards with an open ring and the % inside, like the Overview Partial card */
+.lh-tr{background-color:#2E6B62;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);box-shadow:0 8px 18px -14px rgba(0,0,0,.5)}
+.lh-tr.s-partial{background-color:#9A6B34}
+.lh-tr.s-overdue{background-color:#A6392F}
+.lh-tr::before{display:none}
+.lh-av{position:relative;width:52px;height:52px;background:none;display:grid;place-items:center}
+.lh-av::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.lh-av b,.lh-tr.s-partial .lh-av b,.lh-tr.s-overdue .lh-av b{position:relative;width:auto;height:auto;background:none;border-radius:0;font-size:14px;font-weight:760;color:#fff;letter-spacing:-.01em}
+.lh-pb{background:rgba(255,255,255,.28)}.lh-pb i{background:#fff}
+.lh-ti small,.lh-tm small{color:rgba(255,255,255,.85)}
+.lh-tm>b,.lh-ti>b{color:#fff}

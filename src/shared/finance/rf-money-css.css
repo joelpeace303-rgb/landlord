@@ -1,0 +1,19 @@
+#rf-dlg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.rf-card{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.rf-card h3{margin:0 0 12px;font-size:18px}
+.rf-card textarea,.rf-card input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit}
+.rf-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rf-btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;cursor:pointer;text-decoration:none;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.rf-btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.rf-btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.rf-btn.danger{color:var(--red-ink)}.rf-btn.ghost{background:transparent}
+.rf-mut{color:var(--ink-faint);font-size:13.5px}
+.rf-list{display:flex;flex-direction:column}.rf-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rf-r small{display:block;color:var(--ink-soft);font-size:13px}.rf-r .rf-acts{margin:0}
+.rf-f{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}.rf-f input{margin-top:4px}
+.rf-sub{font-size:13px;font-weight:650;color:var(--ink-soft);margin:6px 0}
+.rf-ded{display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:8px}
+.rf-chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0 8px;font-size:14px}.rf-chk input{width:auto;margin-top:3px}
+.rf-total{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--teal-dim);color:var(--teal-ink);margin-top:8px}.rf-total b{font-size:20px}
+.rf-tools{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
+.rf-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rf-tl small{display:block;font-size:12.5px;color:var(--ink-soft)}.rf-tl b{font-size:16px;font-variant-numeric:tabular-nums}
+.rf-tools .rf-acts{margin-top:12px}

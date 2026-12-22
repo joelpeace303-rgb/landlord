@@ -1,0 +1,39 @@
+/* ---------- Profile avatar + account menu ---------- */
+.av-btn{width:38px;height:38px;border-radius:50%;border:0;padding:0;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--teal),#1E4A44);color:#fff;font-size:14.5px;font-weight:650;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 12px -4px color-mix(in srgb,var(--teal) 55%,transparent)}
+.av-btn:hover{transform:scale(1.05)}
+.av-btn:active{transform:scale(.95)}
+.av-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.desktop-av{display:none}
+.signout-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:100px;flex-shrink:0;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--red) 45%,transparent);background:var(--red-dim);color:var(--red-ink);
+  font:inherit;font-size:15.5px;font-weight:650;letter-spacing:-.005em;transition:transform .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
+.signout-btn:hover{border-color:var(--red-ink)}
+.signout-btn:active{transform:scale(.95)}
+.signout-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.desktop-signout{display:none}
+/* phones: icon only so the top bar never overflows; logo text hides on very narrow screens */
+@media (max-width:559px){.mobile-topbar .signout-btn{width:36px;padding:0}.mobile-topbar .signout-btn span{display:none}}
+@media (max-width:420px){.brand-mini span{display:none}}
+@media (min-width:901px){.desktop-signout{display:inline-flex;position:fixed;top:20px;right:246px;z-index:50;height:46px;padding:0 22px;font-size:16.5px}}
+/* theme switch in the app shell: compact in the mobile top bar, beside the avatar on desktop */
+.mobile-topbar .theme-switch{--w:92px;--h:32px;--p:3px}
+@media (min-width:901px){.desktop-theme-switch{right:86px!important;top:20px!important}}
+@media (min-width:901px){.desktop-av{display:inline-flex;position:fixed;top:22px;right:28px;z-index:50;width:42px;height:42px;font-size:15.5px}}
+#pm{display:none;position:fixed;z-index:80;min-width:248px;max-width:calc(100vw - 24px);padding:6px;border-radius:18px;transform-origin:top right;
+  background:var(--glass);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);
+  border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+#pm.on{display:block;animation:pmIn .18s var(--ease)}
+@keyframes pmIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+#pm .pm-head{display:flex;align-items:center;gap:11px;padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+#pm .pm-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,var(--teal),#1E4A44);color:#fff;font-size:14.5px;font-weight:650}
+#pm .pm-head div{min-width:0}
+#pm .pm-head b{display:block;font-size:15.5px;font-weight:650;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pm .pm-head small{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+#pm button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;font-size:15.5px;font-weight:550;text-align:left;cursor:pointer}
+#pm button:hover{background:var(--panel-2)}
+#pm button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pm button[data-m="system"]{min-height:38px;padding-left:39px;font-size:14.5px;font-weight:520;color:var(--ink-soft)}
+#pm button[data-m="out"]{color:var(--red-ink)}
+#pm button[data-m="out"]:hover{background:var(--red-dim)}
+#pm hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+

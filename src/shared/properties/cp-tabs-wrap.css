@@ -1,0 +1,5 @@
+/* phones: plot tabs wrap onto rows so every plot is visible (no half-cut chip) */
+@media (max-width:700px){
+  .cp-tabs{flex-wrap:wrap;overflow:visible;gap:8px;padding:2px 0 4px;margin:-4px 0 14px}
+  .cp-tab{flex:0 1 auto;max-width:100%;padding:0 14px;min-height:38px}
+}

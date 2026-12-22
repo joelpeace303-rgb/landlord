@@ -1,0 +1,42 @@
+/* ---------- Overview panel backgrounds ---------- */
+.ov-p-trend,.ov-p-status,.ov-p-bars,.ov-p-follow{position:relative}
+.ov-p-trend>*,.ov-p-status>*,.ov-p-bars>*,.ov-p-follow>*{position:relative;z-index:1}
+
+/* Collection trend: dark "stage" with glow + faint grid. Remaps the theme variables so the chart recolours itself */
+.ov-p-trend{
+  --ink:#fff;--ink-soft:rgba(255,255,255,.72);--ink-faint:rgba(255,255,255,.5);--line:rgba(255,255,255,.12);
+  --teal:#7FD6C2;--teal-dim:rgba(255,255,255,.17);--teal-ink:#8BE0CC;--amber-ink:#F0C27F;--red-ink:#F4938B;--red-dim:rgba(244,147,139,.2);--panel-2:rgba(255,255,255,.08);
+  color:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-lg);
+  background:
+    radial-gradient(380px 240px at 96% -8%,rgba(127,214,194,.28),transparent 62%),
+    radial-gradient(320px 220px at -6% 112%,rgba(240,194,127,.16),transparent 62%),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 100%,
+    linear-gradient(150deg,#10161d 0%,#1a3640 52%,#21524c 100%)}
+.ov-p-trend .ov-trend .ovg rect.bar:last-of-type{filter:drop-shadow(0 0 7px rgba(127,214,194,.4))}
+
+/* Payment status: soft aurora in the three status colours */
+.ov-p-status{background:
+  radial-gradient(240px 190px at 0% 0%,color-mix(in srgb,var(--teal) 20%,transparent),transparent 70%),
+  radial-gradient(230px 180px at 104% 26%,color-mix(in srgb,var(--amber) 20%,transparent),transparent 70%),
+  radial-gradient(260px 210px at 40% 112%,color-mix(in srgb,var(--red) 16%,transparent),transparent 70%),
+  var(--panel)}
+
+/* Collection by landlord: dotted blueprint header fading out, with a gradient top edge */
+.ov-p-bars::before{content:'';position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:0;
+  background:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px) 0 0/16px 16px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+.ov-p-bars::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;z-index:2;background:linear-gradient(90deg,#2E6B62,#7FD6C2 45%,#B5834A)}
+.ov-p-bars{background:radial-gradient(420px 200px at 100% 0%,color-mix(in srgb,var(--teal) 13%,transparent),transparent 70%),var(--panel)}
+
+/* Needs follow-up: warm alert wash with a red-to-amber top edge (turns teal when nothing is outstanding) */
+.ov-p-follow{background:
+  radial-gradient(260px 200px at 100% 0%,color-mix(in srgb,var(--red) 18%,transparent),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--red) 9%,var(--panel)) 0,var(--panel) 200px)}
+.ov-p-follow::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;z-index:2;background:linear-gradient(90deg,#C95B4B,#D9A441)}
+.ov-p-follow.ok{background:
+  radial-gradient(260px 200px at 100% 0%,color-mix(in srgb,var(--teal) 20%,transparent),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--teal) 9%,var(--panel)) 0,var(--panel) 200px)}
+.ov-p-follow.ok::before{background:linear-gradient(90deg,#2E6B62,#7FD6C2)}
+.ov-p-follow .ov-count{background:color-mix(in srgb,var(--red) 14%,var(--panel));border-color:color-mix(in srgb,var(--red) 28%,var(--line));color:var(--red-ink)}
+.ov-p-follow .ov-fu:hover{background:color-mix(in srgb,var(--red) 6%,var(--panel))}
+

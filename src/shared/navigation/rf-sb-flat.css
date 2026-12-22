@@ -1,0 +1,8 @@
+/* sidebar: no glow / light effects */
+.sidebar{background:#0F1A31!important;box-shadow:none!important;border-color:rgba(255,255,255,.06)!important}
+.sidebar .brand .auth-mark,.sidebar .brand .lmk{box-shadow:none!important;filter:none!important}
+.sidebar .nav-item.active,#navItems .nav-glide{background:rgba(255,255,255,.07)!important;border-color:transparent!important;box-shadow:none!important}
+.sidebar .nav-item:hover{background:rgba(255,255,255,.04)!important}
+.sidebar .sidebar-foot{background:rgba(255,255,255,.03)!important;box-shadow:none!important;border-color:rgba(255,255,255,.06)!important}
+.sidebar .who-av{box-shadow:none!important}
+.sidebar *{text-shadow:none!important}

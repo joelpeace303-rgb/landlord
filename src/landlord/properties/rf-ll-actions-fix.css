@@ -1,0 +1,6 @@
+.ll-actions .rfa-add,.ll-actions .rf-btn{white-space:nowrap;line-height:1.2;justify-content:center;text-align:center}
+@media(max-width:700px){
+  .ll-actions .rf-tp-btn{grid-column:1/-1}
+  .ll-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .ll-actions .rfa-add,.ll-actions .rf-btn{flex:none!important;width:100%;min-height:42px;height:auto;padding:10px 10px!important;font-size:13.5px;border-radius:14px!important;white-space:normal}
+}

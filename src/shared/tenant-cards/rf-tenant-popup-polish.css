@@ -1,0 +1,60 @@
+/* Tenant popup polish: readable avatar and chips, clearer action, calmer cards, tidier history */
+#tenantModal .modal-card{max-width:480px;border-radius:24px}
+#tenantModal .modal-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:start;padding:22px 22px 14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 10%,transparent),transparent 95%)}
+#tenantModal .modal-head .avatar.tm-av{width:56px;height:56px;border-radius:50%;font-size:19px;font-weight:700;letter-spacing:.02em;color:#fff!important;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--st,var(--teal)) 86%,#fff),color-mix(in srgb,var(--st,var(--teal)) 84%,#000))!important;
+  box-shadow:0 0 0 3px var(--panel),0 0 0 5px color-mix(in srgb,var(--st,var(--teal)) 45%,transparent)}
+#tenantModal .modal-head .info .name{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+#tenantModal .modal-head .info .meta{font-size:14px;color:var(--ink-soft);margin-top:3px}
+#tenantModal .modal-close{width:34px;height:34px;border-radius:50%;font-size:14px}
+#tenantModal .tm-tags{gap:8px;margin-top:12px}
+#tenantModal .tm-tag{background:var(--teal-dim)!important;color:var(--teal-ink)!important;padding:4px 12px;border-radius:99px;font-size:13.5px;font-weight:700}
+#tenantModal .tm-tags .acct-code{padding:4px 12px;border-radius:99px;font-size:13.5px;font-weight:650;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+#tenantModal .pay-line{margin-top:10px}
+/* the M-Pesa action: solid when money is owed, quiet when the month is settled */
+#tenantModal .mp-req{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:14px 0 0;padding:0 16px;border-radius:14px;
+  border:1px solid var(--teal);background:var(--teal);color:#fff;font-size:15px;font-weight:700;
+  box-shadow:0 10px 20px -12px color-mix(in srgb,var(--teal) 85%,transparent);transition:transform .16s var(--ease),filter .16s var(--ease)}
+#tenantModal .mp-req::before{content:'';width:17px;height:17px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2 15 22l-4-9-9-4 20-7z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2 15 22l-4-9-9-4 20-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+#tenantModal .mp-req:hover{filter:brightness(1.08);transform:translateY(-1px);background:var(--teal);color:#fff}
+#tenantModal .mp-req:active{transform:scale(.99)}
+#tenantModalCard[data-st="paid"] .mp-req{background:color-mix(in srgb,var(--teal) 9%,transparent);color:var(--teal-ink);border-color:color-mix(in srgb,var(--teal) 32%,transparent);box-shadow:none}
+#tenantModalCard[data-st="paid"] .mp-req:hover{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal-ink);filter:none}
+/* balance card */
+#tenantModal .modal-body{padding:4px 22px 26px}
+#tenantModal .tm-hero{border-radius:20px;padding:20px 20px 18px;margin-bottom:16px}
+#tenantModal .tm-hero-v{font-size:38px}
+#tenantModal .tm-prog{height:10px;background:rgba(255,255,255,.24);margin:16px 0 12px}
+#tenantModal .tm-prog i{background:#fff}
+#tenantModal .tm-hero-sub{font-size:14px;opacity:.95}
+/* fact tiles */
+#tenantModal .tm-facts{gap:12px;margin-bottom:4px}
+#tenantModal .tm-tile{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:14px 16px;border-radius:16px}
+#tenantModal .tm-tile .l{font-size:12.5px;font-weight:600;letter-spacing:.02em;margin-bottom:7px}
+#tenantModal .tm-tile .v{font-size:20px;font-weight:700;letter-spacing:-.02em}
+#tenantModal .tm-tile .s{font-size:12.5px;margin-top:4px}
+#tenantModal .tm-tile select{padding:8px 10px;border-radius:10px;font-size:15px}
+/* trend */
+#tenantModal .modal-subhead{padding:28px 0 4px;font-size:17.5px;font-weight:700}
+#tenantModal .perf-stats{gap:10px;margin:14px 0 18px}
+#tenantModal .perf-stat{padding:12px 6px;border-radius:14px}
+#tenantModal .perf-stat .n{font-size:18px}
+.tm-chart{height:156px}
+#tenantModal .tm-chart .perf-bar-track{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+/* history: hairline rows, aligned amounts */
+#tenantModal .hist-row{padding:14px 2px;margin:0;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+#tenantModal #histList .hist-row:last-child{border-bottom:none}
+#tenantModal .hist-row:hover{background:none}
+#tenantModal .tm-dot{width:10px;height:10px}
+#tenantModal .hist-row .m{font-weight:650;font-size:15.5px}
+#tenantModal .hist-row .d{font-size:13px;color:var(--ink-soft);margin-top:1px}
+#tenantModal .hist-row .amt2{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  #tenantModal .modal-head{padding:18px 16px 12px;column-gap:12px}
+  #tenantModal .modal-head .avatar.tm-av{width:50px;height:50px;font-size:17px}
+  #tenantModal .modal-body{padding:2px 16px 24px}
+  #tenantModal .tm-hero-v{font-size:34px}
+}

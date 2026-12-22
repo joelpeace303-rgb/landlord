@@ -1,0 +1,12 @@
+/* phones: the same strip as the desktop card, folded to two columns: money + bar on the left, the dashed-divider stats column on the right */
+@media(max-width:760px){
+  .plot-card.pc2:not(.pp){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "loc loc" "amt foot" "seg foot" "mix foot";column-gap:16px;padding:16px 16px 15px;align-items:center}
+  .plot-card.pc2:not(.pp)>.plot-loc{margin:6px 0 10px 53px}
+  .plot-card.pc2:not(.pp)>.plot-amt{margin:0;font-size:25px}
+  .plot-card.pc2:not(.pp)>.plot-amt span{display:block;font-size:12px;margin-top:2px}
+  .plot-card.pc2:not(.pp)>.pc-seg{margin-top:9px}
+  .plot-card.pc2:not(.pp)>.ov-mix{margin-top:8px;flex-wrap:wrap;row-gap:4px}
+  .plot-card.pc2:not(.pp)>.pc-foot{flex-direction:column;justify-content:center;gap:14px;margin:0;padding:0 0 0 16px;border-top:0;border-left:1px dashed rgba(255,255,255,.28);min-width:104px;align-self:stretch}
+  .plot-card.pc2:not(.pp)>.pc-foot span:last-child{text-align:left}
+  .plot-card.pc2:not(.pp)>.pc-foot b{font-size:15px}
+}

@@ -1,0 +1,6 @@
+/* Slower, smoother light/dark change */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.85s;animation-timing-function:cubic-bezier(.4,0,.2,1);mix-blend-mode:normal}
+.theme-vt .theme-switch{view-transition-name:rf-toggle}
+::view-transition-group(rf-toggle){animation-duration:0s}
+::view-transition-old(rf-toggle){display:none}
+::view-transition-new(rf-toggle){animation:none;opacity:1}

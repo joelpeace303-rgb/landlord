@@ -1,0 +1,25 @@
+/* ---------- Landlords tab ---------- */
+.ll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ll-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);cursor:pointer;display:flex;flex-direction:column;gap:14px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s var(--ease);animation:ovRise .5s var(--ease-soft) both}
+.ll-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--teal) 40%,var(--line))}
+.ll-top{display:flex;align-items:center;gap:12px}
+.ll-top .avatar{width:44px;height:44px;border-radius:13px;font-size:15.5px;flex-shrink:0}
+.ll-id{flex:1;min-width:0}
+.ll-name{font-size:16.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll-meta{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.ll-plots{display:flex;flex-wrap:wrap;gap:6px}
+.ll-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0 2px;border-top:1px solid var(--line)}
+.ll-stats .l{font-size:12.5px;color:var(--ink-faint);font-weight:560;margin-bottom:3px}
+.ll-stats .v{font-size:15.5px;font-weight:680;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ll-stats .v small{font-size:12.5px;font-weight:540;color:var(--ink-soft)}
+.ll-bar{display:flex;align-items:center;gap:10px}
+.ll-bar .progress-track{flex:1;height:7px;margin:0}
+.ll-bar b{font-size:14px;font-weight:680;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+.ll-card .progress-fill{animation:earnGrow .9s var(--ease-soft) both;transform-origin:left}
+.ll-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ll-foot .ov-mix{margin:0}
+.ll-open{font-size:13.5px;font-weight:620;color:var(--teal-ink);display:inline-flex;align-items:center;gap:3px}
+.ll-open i{font-style:normal;transition:transform .2s var(--ease)}
+.ll-card:hover .ll-open i{transform:translateX(3px)}
+

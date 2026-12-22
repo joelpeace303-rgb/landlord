@@ -1,0 +1,8 @@
+/* Smoother tenant pop-up: no live blur of the whole page behind it, and keep its work on its own layer */
+.modal-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(0,0,0,.62)}
+.modal-overlay.show{animation:fadeIn .16s ease-out}
+.modal-card{contain:layout paint;transform:translateZ(0);animation-duration:.22s}
+#collBody tr{transition:background-color .15s ease,box-shadow .15s ease}
+#collBody tr:active{transform:none}
+#collBody .badge,#collBody .acct-code{transition:none}
+#collBody tr:hover .badge{transform:none;box-shadow:none}

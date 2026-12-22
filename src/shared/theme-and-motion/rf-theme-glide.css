@@ -1,0 +1,21 @@
+/* Light/dark glide: the theme colours are real colour properties, so they can ease instead of snapping */
+@property --ink{syntax:'<color>';inherits:true;initial-value:#1D1D1F}
+@property --ink-soft{syntax:'<color>';inherits:true;initial-value:#6E6E73}
+@property --ink-faint{syntax:'<color>';inherits:true;initial-value:#8E8E93}
+@property --line{syntax:'<color>';inherits:true;initial-value:rgba(60,60,67,.13)}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#F5F5F7}
+@property --panel{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
+@property --panel-2{syntax:'<color>';inherits:true;initial-value:#F8F8FA}
+@property --teal{syntax:'<color>';inherits:true;initial-value:#2E6B62}
+@property --teal-dim{syntax:'<color>';inherits:true;initial-value:#E3EEEC}
+@property --amber{syntax:'<color>';inherits:true;initial-value:#B5834A}
+@property --amber-dim{syntax:'<color>';inherits:true;initial-value:#F5ECDD}
+@property --red{syntax:'<color>';inherits:true;initial-value:#E0473E}
+@property --red-dim{syntax:'<color>';inherits:true;initial-value:#FCE8E7}
+@property --accent{syntax:'<color>';inherits:true;initial-value:#0071E3}
+@property --glass{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.72)}
+@property --teal-ink{syntax:'<color>';inherits:true;initial-value:#2E6B62}
+@property --red-ink{syntax:'<color>';inherits:true;initial-value:#D93A31}
+@property --amber-ink{syntax:'<color>';inherits:true;initial-value:#86592A}
+:root{--glide:cubic-bezier(.45,.05,.25,1)}
+:root.theme-anim{transition:--ink .9s var(--glide),--ink-soft .9s var(--glide),--ink-faint .9s var(--glide),--line .9s var(--glide),--bg .9s var(--glide),--panel .9s var(--glide),--panel-2 .9s var(--glide),--teal .9s var(--glide),--teal-dim .9s var(--glide),--amber .9s var(--glide),--amber-dim .9s var(--glide),--red .9s var(--glide),--red-dim .9s var(--glide),--accent .9s var(--glide),--glass .9s var(--glide),--teal-ink .9s var(--glide),--red-ink .9s var(--glide),--amber-ink .9s var(--glide),background-color .9s var(--glide)}

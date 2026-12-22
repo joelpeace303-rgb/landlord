@@ -1,0 +1,31 @@
+.pf.set-main{max-width:980px}
+.pf.set-main .s-title{margin:0 2px 20px}
+/* profile card: identity on the left, numbers on the right (stacks on phones) */
+.pf.set-main .settings-hero-panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 28px;padding:22px 24px;margin-bottom:26px}
+.pf.set-main .settings-hero{flex:1 1 300px;min-width:0}
+.pf.set-main .settings-hero-avatar{width:64px;height:64px;border-radius:20px;font-size:23px}
+.pf.set-main .settings-hero-name{font-size:22px}
+.pf.set-main .settings-stat-row{flex:1 1 320px;max-width:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.pf.set-main .settings-stat{padding:12px 8px;border-radius:14px;text-align:center}
+.pf.set-main .settings-stat-value{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.pf.set-main .settings-stat-label{font-size:12.5px;margin-top:2px}
+.pf.set-main .set-edit{margin-left:auto;display:inline-flex!important;align-items:center;gap:4px;height:36px;padding:0 8px 0 14px!important;border:1px solid color-mix(in srgb,var(--teal) 32%,transparent)!important;border-radius:99px;background:color-mix(in srgb,var(--teal) 9%,transparent)!important;color:var(--teal-ink);font:inherit;font-size:14px;font-weight:650;white-space:nowrap}
+.pf.set-main .set-edit:hover{background:color-mix(in srgb,var(--teal) 17%,transparent)!important}
+.pf.set-main .set-edit svg{width:16px;height:16px}
+.pf.set-main>.pf-sec{display:none}
+/* the groups flow into two balanced columns on wide screens */
+.set-cols{column-gap:22px}
+.set-sec{break-inside:avoid;margin-bottom:24px}
+.set-sec .sg{margin-bottom:0}
+.set-sec .sg-t{margin:0 6px 9px}
+@media(min-width:900px){.set-cols{column-count:2}}
+/* rows */
+.set-sec .sg-row{min-height:64px}
+.set-sec .sg-row:hover:not(.dis){background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.set-sec .sg-row:first-child{border-top:0}
+.set-sec .sg-val:not(.on):not(.warn){padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink-soft);font-size:13px}
+.set-sec .sg-chev{opacity:.55}
+.set-sec .sg-row:hover .sg-chev{opacity:1;transform:translateX(2px)}
+.set-sec .sg-chev{transition:transform .18s var(--ease),opacity .18s var(--ease)}
+.set-sec .sg-field{min-height:64px}
+@media(max-width:520px){.pf.set-main .settings-hero-panel{padding:18px 16px}.pf.set-main .settings-stat-row{max-width:none}.pf.set-main .set-edit{padding:0 8px 0 12px!important}}
