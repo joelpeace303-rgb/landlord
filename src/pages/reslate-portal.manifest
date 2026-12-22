@@ -21,7 +21,7 @@ html           tenant/reslate/markup/view-units.html
 html           tenant/reslate/markup/view-tenant-portal-a.portal.html
 style          -                                 shared/reslate/payment-history-eyebrow.css
 html           tenant/reslate/markup/view-tenant-portal-b.html
-html           caretaker/reslate/markup/view-caretaker.portal.html
+html           caretaker/reslate/markup/view-caretaker.html
 html           shared/reslate/markup/modal-and-toast.html
 html           shared/reslate/markup/assistant-bot.portal.html
 html           shared/reslate/markup/script-comment.html

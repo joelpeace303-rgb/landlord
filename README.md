@@ -37,7 +37,7 @@ Finding something: `grep -rl "someFunction" src/`
    The order is the order of lines in the `.manifest` file, not the file names or folders.
 2. **Agency app vs portal.** The portal is a second copy of the app. Both manifests point at the *same*
    files wherever the code is identical, so one edit fixes both. Where the two differ, there are two ways it is written down:
-   - **Switch inside one file** (already done for everything in `src/agent/` and `src/landlord/`): the file holds both versions, and the build keeps the right one.
+   - **Switch inside one file** (already done for everything in `src/agent/`, `src/landlord/` and `src/caretaker/`): the file holds both versions, and the build keeps the right one.
 
          //#if app            (in CSS: /*#if app*/)
          ...agency app only...
@@ -45,8 +45,8 @@ Finding something: `grep -rl "someFunction" src/`
          ...portal only...
          //#endif
 
-     `#if portal` without an `#else` also works. The marker lines never reach the built file.
-   - **A `.portal` twin file** (still the case in caretaker, tenant and shared): `rf-finance.js` is used by the agency app and
+     `#if portal` without an `#else` also works (HTML files use `<!--#if app-->`). The marker lines never reach the built file.
+   - **A `.portal` twin file** (still the case in tenant and shared): `rf-finance.js` is used by the agency app and
      `rf-finance.portal.js` by the portal only. Check whether your change belongs in both.
 
 ## Everyday jobs
@@ -59,7 +59,7 @@ Finding something: `grep -rl "someFunction" src/`
 
 ## Worth tidying later (nothing is broken)
 
-- 66 files still exist twice (app + `.portal`). The agent and landlord portals are done; the same switch method can merge the caretaker, tenant and shared ones, one portal at a time.
+- 58 files still exist twice (app + `.portal`). The agent, landlord and caretaker portals are done; the same switch method can merge the tenant and shared ones, one portal at a time.
 - Many files are later "layers" on earlier ones (`rf-smooth-final`, `rf-sheet-flat2`, `tp-pay-v3`…). Folding them into the
   base files would remove the order-dependence, but needs testing, so I left them as they were.
 - A few big files are one large closure and could not be split by moving text alone:

@@ -13,7 +13,11 @@
                         </svg>
                     </div>
                     <div>
+<!--#if app-->
                         <div class="text-[15px] font-bold tracking-tight text-ink leading-tight">Reslate</div>
+<!--#else-->
+                        <div class="text-[15px] font-bold tracking-tight text-ink leading-tight">RentFlow</div>
+<!--#endif-->
                         <div class="text-[11px] font-medium text-ink-subtle">Caretaker Portal</div>
                     </div>
                 </div>
@@ -84,7 +88,11 @@
                     Share Tenant Link
                 </button>
                 <button
+<!--#if app-->
                     onclick="pinVerificationEnabled=false;goToStep('plots')"
+<!--#else-->
+                    onclick="goToStep('plots')"
+<!--#endif-->
                     class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-surface hover:bg-[#EAE7E0] text-ink-muted hover:text-espresso text-xs font-semibold transition-all"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -102,7 +110,11 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
                     Caretaker Mode
                 </div>
+<!--#if app-->
                 <h1 class="text-[16px] font-bold text-ink leading-tight">LeaseStream</h1>
+<!--#else-->
+                <h1 class="text-[16px] font-bold text-ink leading-tight">RentFlow</h1>
+<!--#endif-->
             </div>
             <button
                 onclick="goToStep('plots')"
@@ -368,6 +380,9 @@
                                     </div>
                                 </div>
 
+<!--#if portal-->
+                                <div id="xc" style="position:relative;margin-right:auto"></div>
+<!--#endif-->
                                 <button
                                     type="button"
                                     onclick="toggleAddStagedExpenseForm()"
@@ -387,6 +402,9 @@
                                     <option value="Plumbing">Plumbing</option>
                                     <option value="Cleaning">Cleaning</option>
                                 </select>
+<!--#if portal-->
+                                <input id="batch-item-date" type="date" aria-label="Expense date" required class="sm:col-span-12 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm text-ink">
+<!--#endif-->
                                 <input id="batch-item-amount" type="number" min="1" required placeholder="Amount" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
                                 <input id="batch-item-note" type="text" placeholder="Short note (optional)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-white text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-espresso/15">
                                 <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-espresso hover:bg-espresso-hover text-white text-xs font-semibold transition-all">Add</button>

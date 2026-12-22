@@ -57,7 +57,11 @@
   window.ctDel=id=>{ const l=myLl(), i=l.expenses.findIndex(e=>e.id===id); if(i<0) return; if(!confirm('Remove this expense?')) return; l.expenses.splice(i,1); persist(); renderCaretaker(); };
   window.ctPolicy=v=>{ SET.agency.evidence=v; setSave(); sToast('Saved'); };
   window.ctAssign=(email,id)=>{ const a=accounts.find(x=>x.email===email); if(a){ a.landlordId=id; saveAccounts(); sToast('Caretaker linked'); } };
+//#if app
   window.ctView=(lid,eid)=>{ const l=DATA.landlords.find(x=>x.id===lid), e=l&&l.expenses.find(x=>x.id===eid); if(!e||!e.photo) return;
+//#else
+  window.ctView=(lid,eid)=>{ const l=DATA.landlords.find(x=>x.id===lid), e=l&&(l.expenses.concat(l.pendingExp||[])).find(x=>x.id===eid); if(!e||!e.photo) return;
+//#endif
     let o=document.getElementById('ct-view'); if(o) o.remove(); o=document.createElement('div'); o.id='ct-view'; o.onclick=ev=>{ if(ev.target===o||ev.target.closest('.ctv-x')) o.remove(); };
     o.innerHTML='<div class="ctv"><button class="ctv-x" type="button">Close ✕</button><img src="'+e.photo+'" alt="Evidence"><div class="ctv-d"><b>'+E(e.label)+' · '+money(e.amount)+'</b><small>'+E(l.name)+' · '+E(e.who||'Caretaker')+' · '+when(e.date)+(e.note?'<br>'+E(e.note):'')+'</small></div></div>'; document.body.appendChild(o); };
   /* caretaker entries shown to the agent, finance and landlords */

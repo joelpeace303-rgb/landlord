@@ -42,13 +42,13 @@ _cache = {}
 
 # ---- app / portal switches inside one file -----------------------------------------------------
 # Where the agency app and the portal differ, a file holds both versions side by side:
-#     //#if app          (CSS:  /*#if app*/)
+#     //#if app          (CSS:  /*#if app*/     HTML:  <!--#if app-->)
 #     ...only the agency app gets these lines...
 #     //#else
 #     ...only the portal gets these lines...
 #     //#endif
 # "#if portal" with no "#else" is also fine. The marker lines never reach the built file.
-DIRECTIVE = re.compile(r'^[ \t]*(?://|/\*)#(if app|if portal|else|endif)[ \t]*(?:\*/)?[ \t]*\n?$')
+DIRECTIVE = re.compile(r'^[ \t]*(?://|/\*|<!--)#(if app|if portal|else|endif)[ \t]*(?:\*/|-->)?[ \t]*\n?$')
 
 
 def target_of(page):

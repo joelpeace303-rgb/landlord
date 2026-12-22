@@ -63,7 +63,11 @@
   var o=window.renderLandlordDrilldown;
   if(typeof o==='function') window.renderLandlordDrilldown=function(id){
     var r=o.apply(this,arguments);
+//#if app
     try{ var l=DATA.landlords.find(function(x){ return x.id===id; }), pf=document.querySelector('#main .page-fade'); /* panel no longer added to the landlord page */ }catch(e){ console.warn(e); }
+//#else
+    try{ var l=DATA.landlords.find(function(x){ return x.id===id; }), pf=document.querySelector('#main .page-fade'); if(l&&pf&&!pf.querySelector('.un-panel')) pf.insertAdjacentHTML('beforeend',panel(l)); }catch(e){ console.warn(e); }
+//#endif
     return r;
   };
   window.rfUnitsPanel=panel;

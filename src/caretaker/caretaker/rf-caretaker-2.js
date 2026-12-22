@@ -32,7 +32,11 @@
   async function pull(){
     if(!viewer()) return;
     var c=await fetchCloud(), l=lsGet(), map={}; c.concat(l).forEach(function(n){ map[n.id]=n; });
+//#if app
     items=Object.keys(map).map(function(k){ return map[k]; }).filter(function(n){ if(role()!=='landlord') return true; var ss=sess(); return /^(move_out|deposit|tenant_added|expense)$/.test(n.kind||'')&&n.data&&n.data.landlordId&&ss&&n.data.landlordId===ss.landlordId; }).sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); }).slice(0,40);
+//#else
+    items=Object.keys(map).map(function(k){ return map[k]; }).filter(function(n){ if(role()!=='landlord') return true; var ss=sess(); return /^(move_out|deposit|tenant_added|expense|payment)$/.test(n.kind||'')&&n.data&&n.data.landlordId&&ss&&n.data.landlordId===ss.landlordId; }).sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); }).slice(0,40);
+//#endif
     var unread=items.filter(function(n){ return !n.read_at; }), fresh=unread.filter(function(n){ return !seen[n.id]; });
     items.forEach(function(n){ seen[n.id]=1; });
     if(first){ first=false; if(unread.length) toast(unread.length===1?unread[0].text:unread.length+' updates are waiting in your bell.'); }
@@ -189,7 +193,11 @@
       if(!name){ msg('Enter the caretaker\'s name.'); return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg('Enter a valid email address.'); return; }
       if(pass.length<8){ msg('The password needs at least 8 characters.'); return; }
+//#if app
       var s=sess(); if(!(s&&s.cloud)||!window.rfSupabase||!window.rfCtx||!rfCtx()){ msg('Caretaker logins need your online (Supabase) account. Sign in with your agent email first.'); return; }
+//#else
+      var s=sess(); if(!(s&&s.cloud)||!window.rfSupabase||!window.rfCtx||!rfCtx()){ msg('Caretaker logins need your online account. Sign in with your landlord email first.'); return; }
+//#endif
       var b=$('#ct-go',m); b.disabled=true; b.textContent='Creating…'; msg('');
       try{
         var sb=await rfSupabase(), r=await sb.functions.invoke('invite-user',{body:{email:email,password:pass,name:name,role:'caretaker',landlord_id:rfCtx().pre+lid}});

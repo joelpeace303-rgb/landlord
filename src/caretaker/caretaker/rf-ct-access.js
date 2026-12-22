@@ -3,11 +3,19 @@
   function role(){ return (typeof session!=='undefined'&&session&&session.role)||''; }
   function myL(){ return (DATA.landlords||[]).filter(function(l){ return l.id===session.landlordId; })[0]||DATA.landlords[0]; }
   /* the link carries the landlord's choice; keep it on this device in case the property data has not arrived yet */
+//#if app
   try{ var q=new URLSearchParams(location.search).get('acc'); if(q) localStorage.setItem('rf_ct_acc',q==='full'?'full':'exp'); }catch(e){}
+//#else
+  try{ var q=new URLSearchParams(location.search).get('acc'); if(q) localStorage.setItem('rf_ct_acc',q==='exp'?'exp':'full'); }catch(e){}
+//#endif
   function access(){ if(role()!=='caretaker') return 'full'; var l=null; try{ l=myL(); }catch(e){} if(l&&l.ctAccess) return l.ctAccess; try{ return localStorage.getItem('rf_ct_acc')==='full'?'full':'expenses'; }catch(e){ return 'expenses'; } }
   function limited(){ return role()==='caretaker'&&access()==='expenses'; }
   window.rfCtAccess=access; window.rfCtLimited=limited;
+//#if app
   window.rfCtAccessLink=function(){ try{ var l=myL(); return l&&l.ctAccess==='expenses'?'&acc=exp':''; }catch(e){ return ''; } };
+//#else
+  window.rfCtAccessLink=function(){ try{ var l=myL(); return l&&l.ctAccess==='full'?'&acc=full':''; }catch(e){ return ''; } };
+//#endif
   var NO='Your landlord has set you up to record expenses only. Ask them if you need access to this.';
   function deny(){ if(window.sToast) sToast(NO); }
   /* 1. pages: a limited caretaker always lands on Expenses */
@@ -16,7 +24,11 @@
   ['ctuOpen','ctuShare','ctuQR','dcOpen','dcLeaving','dcChange','dpLeave','dpLeaveGo','dpInspect','dpAddDamage','dpEvac','dpPaid','dpBegin','dpCancelLeave','dpStartLeave','dpRefundPaid','dpRecord','wzYN','wzCont','wzFinish','rfUnitReport'].forEach(function(n){ var o=window[n]; if(typeof o!=='function') return; window[n]=function(){ if(limited()){ deny(); return; } return o.apply(this,arguments); }; });
   if(window.rfMoveFlow&&rfMoveFlow.open){ var oo=rfMoveFlow.open; rfMoveFlow.open=function(){ if(limited()){ deny(); return; } return oo.apply(this,arguments); }; }
   /* 3. menu: only Expenses is left */
+//#if app
   function trim(){ if(!limited()) return; [].forEach.call(document.querySelectorAll('#navItems .nav-item'),function(i){ if(!/^\s*Expenses\s*$/.test(i.textContent)) i.remove(); }); }
+//#else
+  function trim(){ if(!limited()) return; [].forEach.call(document.querySelectorAll('#navItems .nav-item'),function(i){ if(!/^\s*(Expenses|Overview|Maintenance|Notices|Helpers|Tenants|Past tenants|Payout breakdown)\s*$/.test(i.textContent)) i.remove(); }); }
+//#endif
   var nb=window.buildNav; if(typeof nb==='function') window.buildNav=function(){ var r=nb.apply(this,arguments); try{ trim(); }catch(e){} return r; };
   var nav=document.getElementById('navItems'); if(nav) new MutationObserver(function(){ trim(); }).observe(nav,{childList:true});
   /* 4. assistant: no move-out, deposit, tenant or unit answers for a limited caretaker */

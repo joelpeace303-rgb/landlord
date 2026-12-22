@@ -25,7 +25,11 @@
   function showCode(c){ return c?String(c).slice(0,4)+'-'+String(c).slice(4):''; }
   function portal(t){
     var c=t.code; if(!c) return '<div class="cu-kv"><span>Tenant portal</span><b>Code not ready yet</b></div>';
+//#if app
     return '<div class="cu-kv"><span>Tenant portal code</span><b>'+E(showCode(c))+'</b></div><div class="cu-acts" style="margin-top:6px"><button type="button" class="dp-b" onclick="event.stopPropagation();ctuShare(\''+E(t.acct)+'\',0,this)">Copy link</button><button type="button" class="dp-b" onclick="event.stopPropagation();ctuShare(\''+E(t.acct)+'\',1,this)">Send on WhatsApp</button><button type="button" class="dp-b" onclick="event.stopPropagation();rfInv&&rfInv.unit(\''+E(t.acct)+'\')">Show QR</button><button type="button" class="dp-b pri" onclick="event.stopPropagation();rfTpOpenAcct(\''+E(t.acct)+'\')">Open portal</button></div>';
+//#else
+    return '<div class="cu-kv"><span>Tenant portal code</span><b>'+E(showCode(c))+'</b></div><div class="cu-acts" style="margin-top:6px"><button type="button" class="dp-b" onclick="event.stopPropagation();ctuShare(\''+E(t.acct)+'\',0,this)">Copy link</button><button type="button" class="dp-b" onclick="event.stopPropagation();ctuShare(\''+E(t.acct)+'\',1,this)">Send on WhatsApp</button><button type="button" class="dp-b pri" onclick="event.stopPropagation();rfInv&&rfInv.unit(\''+E(t.acct)+'\')">Show QR</button></div>';
+//#endif
   }
   function clearance(t){
     var c=(window.dpCalc&&dpCalc(t.acct))||{ur:0,ded:0,amt:0,refund:0}, m=t.moveOut||{}, ok1=!(c.ur>0), ok2=!!m.inspected, a=E(t.acct);
@@ -79,9 +83,17 @@
     var w=document.createElement('div'); w.className='cu-swap'; w.style.setProperty('--dx',(dir*18)+'px'); while(nseg.nextSibling) w.appendChild(nseg.nextSibling); box.appendChild(w);
     liveSig=sigOf(t); if(x==='pay'){ try{ drawTenantChart(); }catch(e){} } };
   function wa(ph){ var n=String(ph||'').replace(/[^0-9]/g,''); if(/^0/.test(n)) n='254'+n.slice(1); return n; }
+//#if app
   var IC={call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+//#else
+  var IC={cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',mp:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+//#endif
     chat:'<path d="M4 5h16v11H9l-5 4z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+//#if app
     doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5"/>',portal:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM19 14v6M14 20h3"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'};
+//#else
+    doc:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM19 14v6M14 20h3"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'};
+//#endif
   function ico(k){ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'; }
   function qa(k,lab,attr,tag){ return '<'+(tag||'button type="button"')+' class="cu-qa" '+attr+'><span>'+ico(k)+'</span>'+lab+'</'+(tag?tag.split(' ')[0]:'button')+'>'; }
   function detail(t){
@@ -94,8 +106,14 @@
       +'<div class="cu-mini"><div><span>Balance</span><b>'+(owes?K(owes):'None')+'</b></div><div><span>Due day</span><b>'+ord(t.due)+'</b></div><div><span>Last paid</span><b>'+(last?E(last.date):'—')+'</b></div></div>';
     var acts='<div class="cu-qas">'+(t.phone?qa('call','Call','href="tel:'+E(t.phone)+'" onclick="event.stopPropagation()"','a'):'')
       +(t.phone?qa('chat','WhatsApp','href="https://wa.me/'+wa(t.phone)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"','a'):'')
+//#if app
       +qa('link','Copy link','onclick="event.stopPropagation();ctuShare(\''+A+'\',0,this)"')+qa('qr','QR code','onclick="event.stopPropagation();rfInv&&rfInv.unit(\''+A+'\')"')+qa('portal','Tenant portal','onclick="event.stopPropagation();rfTpOpenAcct(\''+A+'\')"')+qa('doc','Report','onclick="event.stopPropagation();ctuReport(\''+A+'\')"')
       +(lv?'':qa('out','Leaving','onclick="event.stopPropagation();dpLeave(\''+A+'\')"'))+'</div>';
+//#else
+      +qa('link','Copy link','onclick="event.stopPropagation();ctuShare(\''+A+'\',0,this)"')+qa('qr','QR code','onclick="event.stopPropagation();rfInv&&rfInv.unit(\''+A+'\')"')+qa('doc','Report','onclick="event.stopPropagation();ctuReport(\''+A+'\')"')
+      +(lv?'':qa('out','Leaving','onclick="event.stopPropagation();dpLeave(\''+A+'\')"'))
+      +((window.rfCtCan&&rfCtCan('rent'))?qa('cash','Record cash','onclick="event.stopPropagation();ctuCash(\''+A+'\')"')+qa('mp','M-Pesa request','onclick="event.stopPropagation();rfMpesaRequest(\''+A+'\')"'):'')+'</div>';
+//#endif
     var tabs='<div class="cu-seg" style="--i:'+['pay','info','por'].indexOf(shTab)+'">'+[['pay','Payments'],['info','Details'],['por','Portal']].map(function(x){ return '<button type="button" data-t="'+x[0]+'" class="'+(shTab===x[0]?'on':'')+'" onclick="event.stopPropagation();ctuTab(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
     var body='';
     if(shTab==='pay'){
@@ -106,7 +124,11 @@
       var YH=HH.filter(function(h){ return String(h.month||'').endsWith(String(yrM)); });
       var perf=HH.length?renderPerfSection(HH,0,yrM):'<div class="cu-none">No payments recorded yet.</div>';
       var tl=YH.map(function(h){ var ok=h.status==='paid', c=ok?'ok':(h.paid>0?'part':'bad'); return '<div class="cu-tlr"><i class="'+c+'"></i><div><b>'+E(h.month||'')+'</b><small>'+(h.paid?'Received '+E(h.date||''):'No payment')+'</small></div><div class="cu-tlr-r"><b>'+K(h.paid)+'</b><small>'+(ok?'Paid':(h.paid>0?'of '+K(h.due):'Unpaid'))+'</small></div></div>'; }).join('');
+//#if app
       body='<div class="cu-trend"><button type="button" class="cu-trend-btn" aria-expanded="'+(window.__rfTrendU?'true':'false')+'" onclick="event.stopPropagation();rfTrendToggle(this,1)"><span class="ht-l"><b>Payment trend</b><small>Press here to see payment trend</small></span><span class="ht-chev" aria-hidden="true">›</span></button><div class="trend-wrap'+(window.__rfTrendU?' open':'')+'"><div class="trend-in">'+pills+'<div id="perfSection">'+perf+'</div></div></div></div>'+(tl?'<div class="cu-h">Payment history'+(yrs.length>1?' · '+yrM:'')+'</div><div class="cu-card">'+tl+'</div>':'');
+//#else
+      body='<div class="cu-trend"><div class="cu-trend-h"><b>Payment trend</b></div>'+pills+'<div id="perfSection">'+perf+'</div></div>'+(tl?'<div class="cu-h">Payment history'+(yrs.length>1?' · '+yrM:'')+'</div><div class="cu-card">'+tl+'</div>':'');
+//#endif
     } else if(shTab==='info'){
       var tile=function(k,v,x){ return '<div class="cu-tl2"'+(x||'')+'><span>'+k+'</span><b>'+v+'</b></div>'; };
       body='<div class="cu-tiles">'+tile('Account number',A,' onclick="event.stopPropagation();try{navigator.clipboard.writeText(\''+A+'\');sToast&&sToast(\'Account number copied\')}catch(e){}"')+tile('Phone',t.phone?E(t.phone):'Not recorded')
@@ -135,7 +157,11 @@
     quiet=false;
   }
   window.ctuSearch=function(v){ v=String(v||'').trim().toLowerCase(); document.querySelectorAll('.cu-plot').forEach(function(pl){ var n=0; pl.querySelectorAll('.cu-tile').forEach(function(x){ var ok=!v||(x.getAttribute('data-s')||'').indexOf(v)>=0; x.style.display=ok?'':'none'; if(ok) n++; }); pl.style.display=n?'':'none'; }); };
+//#if app
   window.ctuClose=function(){ openA=null; window.__rfTrendU=false; var o=document.getElementById('cu-sheet'); if(o) o.remove(); document.body.classList.remove('cu-lock'); window.renderUnits(true); };
+//#else
+  window.ctuClose=function(){ openA=null; var o=document.getElementById('cu-sheet'); if(o) o.remove(); document.body.classList.remove('cu-lock'); window.renderUnits(true); };
+//#endif
   var AL2='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   function newCode(){ var used={}; DATA.landlords.forEach(function(L){ (L.tenants||[]).forEach(function(t){ if(t.code) used[t.code]=1; }); }); var cd; do{ cd=''; for(var i=0;i<8;i++) cd+=AL2[Math.floor(Math.random()*AL2.length)]; }while(used[cd]); return cd; }
   function persist(){ try{ rfSaveData(); }catch(e){} try{ if(window.rfSyncNow) window.rfSyncNow(); }catch(e){} }
@@ -297,16 +323,44 @@
   window.ctuOpen=function(a){ if(openA!==a){ shTab='pay'; yrM=0; } openA=a; window.renderUnits(true); };
   window.ctuFilt=function(f){ filt=f; openA=null; window.renderUnits(true); };
   function ctHeroHTML(label,T,col,exp,occ,vac,total,held){
+//#if app
     var n=T.length, c=ovCounts(T), pct=exp?Math.round(col/exp*100):0, owe=c.partial+c.overdue;
     var tile=function(l,v,sub){ return '<div class="rk-tile"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>'; };
+//#else
+    /* caretaker earnings banner: what the caretaker will receive, from the caretaker's own commission rate */
+    var l=(DATA.landlords||[]).filter(function(x){ return x.id===session.landlordId; })[0]||(DATA.landlords||[])[0]||{};
+    var r=+l.caretakerRate||0, n=T.length, c=ovCounts(T), owe=c.partial+c.overdue, left=Math.max(0,exp-col), pct=exp?Math.round(col/exp*100):0;
+    var earn=Math.round(col*r), pot=Math.round(exp*r), more=Math.max(0,pot-earn);
+//#endif
     var lvl=pct>=90?{k:'low',label:'Strong'}:pct>=70?{k:'med',label:'Steady'}:{k:'high',label:'Behind'};
+//#if app
     var dist=[['Paid in full','paid','#8FE6C8'],['Partial','partial','#FFD27A'],['Overdue','overdue','#FF9A8F']].map(function(x){ return {t:x[0],col:x[2],c:c[x[1]]}; });
     var gauge=riskGaugeHTML(pct,{color:'#fff'},'collected').replace('<b>'+pct+'</b>','<b>'+ovCu(pct,'pct')+'</b>');
     return '<div class="panel rk-hero ov-hero"><div class="rk-hero-left">'+gauge+'<div class="rk-hero-title">Collection rate '+rkBadge(lvl)+'</div><div class="rk-hero-sub">'+E(label)+' · '+n+' tenant'+(n===1?'':'s')+'</div></div>'
       +'<div class="rk-tiles">'+tile('Collected this month',ovCu(col),'of '+K(exp)+' due')+tile('Outstanding',ovCu(Math.max(0,exp-col)),owe+' tenant'+(owe===1?'':'s')+' still owe')+tile('Deposits held',ovCu(held),'across '+occ+' tenant'+(occ===1?'':'s'))+tile('Occupied units',ovCu(occ,'int')+' <small>of '+total+'</small>',vac?vac+' vacant':'Fully let')+'</div>'
       +'<div class="rk-dist"><div class="rk-dist-h">Payment status</div><div class="rk-bar">'+dist.filter(function(d){return d.c>0;}).map(function(d){ return '<i style="width:0;background:'+d.col+'" data-w="'+(d.c/(n||1)*100)+'" title="'+d.t+': '+d.c+'"></i>'; }).join('')+'</div>'
       +'<div class="rk-legend">'+dist.map(function(d){ return '<span><span class="dot" style="background:'+d.col+'"></span>'+d.t+'<b>'+d.c+'</b><em>'+(n?Math.round(d.c/n*100):0)+'%</em></span>'; }).join('')+'</div></div></div>';
+//#else
+    var rt=(Math.round(r*1000)/10)+'%', L=157.08, dash=(Math.max(0,Math.min(100,pct))/100*L).toFixed(2);
+    var gauge='<div class="rk-gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path class="rk-g-track" d="M10 62 A50 50 0 0 1 110 62"/><path class="rk-g-val" d="M10 62 A50 50 0 0 1 110 62" style="stroke:#fff" stroke-dasharray="'+dash+' '+L+'" data-dash="'+dash+'"/></svg><div class="rk-g-num"><b>'+K(earn)+'</b><span>you will receive</span></div></div>';
+    var tile=function(lb,v,sub){ return '<div class="rk-tile"><div class="l">'+lb+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>'; };
+    return '<div class="panel rk-hero ov-hero ct-earn"><div class="rk-hero-left">'+gauge
+      +'<div class="rk-hero-title">Your earnings '+rkBadge(lvl)+'</div>'
+      +'<div class="rk-hero-sub">'+(r?rt+' of rent collected':'No commission rate set yet')+' \u00b7 '+n+' tenant'+(n===1?'':'s')+'</div></div>'
+      +'<div class="rk-tiles">'
+      +tile('Collected this month',K(col),'of '+K(exp)+' due')
+      +tile('Still to collect',K(left),owe+' tenant'+(owe===1?'':'s')+' still owe')
+      +tile('If everyone pays',K(pot),K(more)+' more to come')
+      +tile('Occupied units',occ+' <small>of '+total+'</small>',vac?vac+' vacant':'Fully let')
+      +'</div></div>';
+//#endif
   }
+//#if portal
+  function ctPhone(p){ p=String(p||'').replace(/[^0-9+]/g,''); if(!p) return ''; if(p[0]==='+') return p.slice(1); if(p.indexOf('254')===0) return p; if(p[0]==='0') return '254'+p.slice(1); return p; }
+  window.ctuMsg=function(u,name,amt,plot){ var ph=ctPhone(window.__ctPh&&window.__ctPh[u]); var m='Hello '+(name||'')+', a friendly reminder that rent for unit '+u+(plot?' at '+plot:'')+' has an outstanding balance'+(amt==='*'?'':' of '+amt)+'. Please pay when you can. Thank you.';
+    if(!ph){ if(window.sToast) sToast('No phone number saved for unit '+u); return; } window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(m),'_blank'); };
+  window.ctuCall=function(u){ var ph=window.__ctPh&&window.__ctPh[u]; if(!ph){ if(window.sToast) sToast('No phone number saved for unit '+u); return; } location.href='tel:'+String(ph).replace(/[^0-9+]/g,''); };
+//#endif
   window.renderUnits=function(keep){
     window.__ctPage='units'; if(openA&&keep===undefined) keep=true;
     try{ if(keep!==true&&typeof event!=='undefined'&&event&&event.currentTarget) setActiveNav(event.currentTarget); }catch(e){}
@@ -314,9 +368,17 @@
     var occ=0,vac=0,lv=0,held=0; B.rows.forEach(function(r){ vac+=r.vac; r.tenants.forEach(function(t){ occ++; if(state(t)==='leaving') lv++; held+=Number(t.deposit&&t.deposit.amount)||0; }); });
     var total=occ+vac, pct=total?Math.round(occ/total*100):0, col=0, exp=0, owing=[], attn=[];
     B.rows.forEach(function(r){ r.tenants.forEach(function(t){ var rn=+t.rent||0, pd=Math.min(rn,+t.paid||0); exp+=rn; col+=pd; var a2=t.acct||t.unit;
+//#if app
       if(state(t)==='leaving') attn.push({u:t.unit,a:a2,c:'lv',t:'Leaving'}); else if(rn-pd>0){ owing.push(t); attn.push({u:t.unit,a:a2,c:'ow',t:'Owes '+K(rn-pd)}); } else if(rn-pd>0) owing.push(t); });
+//#else
+      window.__ctPh=window.__ctPh||{}; window.__ctPh[String(t.unit)]=t.phone||''; if(state(t)==='leaving') attn.push({u:t.unit,a:a2,c:'lv',t:'Leaving',n:t.name,amt:rn-pd,pl:r.plot.name}); else if(rn-pd>0){ owing.push(t); attn.push({u:t.unit,a:a2,c:'ow',t:'Owes '+K(rn-pd),n:t.name,amt:rn-pd,pl:r.plot.name}); } else if(rn-pd>0) owing.push(t); });
+//#endif
       r.tenants.forEach(function(t){ if(state(t)==='leaving'&&(+t.rent||0)-Math.min(+t.rent||0,+t.paid||0)>0) owing.push(t); }); });
+//#if app
     attn=attn.slice(0,8);
+//#else
+    attn.sort(function(x,y){ return (y.amt||0)-(x.amt||0); }); attn=attn.slice(0,8);
+//#endif
     var allT=[]; B.rows.forEach(function(r){ allT.push.apply(allT,r.tenants); });
     var tabs=[['all','All',total],['occ','Occupied',occ],['vac','Vacant',vac],['leaving','Leaving',lv]].map(function(x){ return '<button type="button" class="cu-tab'+(filt===x[0]?' on':'')+'" onclick="ctuFilt(\''+x[0]+'\')">'+x[1]+' <b>'+x[2]+'</b></button>'; }).join('');
     var body=B.rows.map(function(r){
@@ -328,9 +390,21 @@
       items.sort(function(a,b){ return a.u.localeCompare(b.u,undefined,{numeric:true}); }); parts+=items.map(function(x){ return x.h; }).join('');
       return '<div class="panel cu-plot"><div class="panel-head"><span>'+E(r.plot.name)+'</span><span class="cu-pc">'+r.tenants.length+' of '+(r.tenants.length+r.vac)+' occupied</span></div><div class="cu-grid">'+parts+'</div></div>';
     }).join('')||'<div class="panel empty-note">Nothing here.</div>';
+//#if app
     main.innerHTML='<div class="page-fade"><div class="topline"><div><h1>Units</h1><div class="ov-sub">'+E(B.l.name)+'</div></div></div>'
+//#else
+    var hr=new Date().getHours(), gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening', fn=String((session&&session.name)||'').split(' ')[0];
+    main.innerHTML='<div class="page-fade"><div class="topline ctn-head"><div><h1>'+gr+(fn?', '+E(fn):'')+'</h1><div class="ov-sub">'+E(B.l.name)+' \u00b7 '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div></div></div>'
+//#endif
       +ctHeroHTML(B.l.name,allT,col,exp,occ,vac,total,held)
+//#if app
       +(attn.length?'<div class="panel" style="padding:16px 18px"><div class="cu-attn" style="margin:0;padding:0;border:0"><div class="cu-attn-h">Needs attention</div><div class="cu-attn-c">'+attn.map(function(x){ return '<button type="button" class="'+x.c+'" onclick="ctuOpen(\''+E(x.a)+'\')"><b>'+E(x.u)+'</b>'+x.t+'</button>'; }).join('')+'</div></div></div>':'')
+//#else
+      +(attn.length?'<div class="ctn-fu"><div class="ctn-fu-h"><b>Follow up today</b><span>'+attn.length+'</span></div>'+attn.map(function(x){ var q=function(v){ return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); };
+        return '<div class="ctn-r '+x.c+'"><button type="button" class="ctn-rm" onclick="ctuOpen(\''+q(x.a)+'\')"><span class="ctn-u">'+E(x.u)+'</span><span class="ctn-t"><b>'+E(x.n||('Unit '+x.u))+'</b><small>'+E(x.t)+'</small></span></button>'
+          +(x.amt>0?'<button type="button" class="ctn-i wa" aria-label="Send WhatsApp reminder" onclick="ctuMsg(\''+q(x.u)+'\',\''+q(String(x.n||'').split(' ')[0])+'\',\''+q(K(x.amt))+'\',\''+q(x.pl)+'\')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>':'')
+          +'<button type="button" class="ctn-i" aria-label="Call tenant" onclick="ctuCall(\''+q(x.u)+'\')"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></button></div>'; }).join('')+'</div>':'<div class="ctn-ok"><b>All caught up</b><span>Nobody owes rent and nobody is leaving.</span></div>')
+//#endif
       +'<div class="cu-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="cu-q" placeholder="Search unit or tenant" autocomplete="off" oninput="ctuSearch(this.value)"></div>'
       +'<div class="cu-tabs">'+tabs+'</div>'+body
       +(window.RF_CT_DEMO?'<div class="panel cu-link"><div><b>Testing: sample data</b><small>'+(window.ctuDemoHas&&ctuDemoHas()?'Sample units are loaded. Remove them when you finish testing.':'Fill this portal with sample units, tenants, deposits and expenses.')+'</small></div><button type="button" class="dp-b'+(total?'':' pri')+'" onclick="'+(window.ctuDemoHas&&ctuDemoHas()?'ctuDemoClear()':'ctuDemoLoad()')+'">'+(window.ctuDemoHas&&ctuDemoHas()?'Remove':'Add sample data')+'</button></div>':'')
