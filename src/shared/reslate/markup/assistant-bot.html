@@ -13,7 +13,11 @@
                         </svg>
                     </div>
                     <div class="min-w-0">
+<!--#if app-->
                         <div class="text-sm font-bold leading-tight truncate">Reslate Assistant</div>
+<!--#else-->
+                        <div class="text-sm font-bold leading-tight truncate">RentFlow Assistant</div>
+<!--#endif-->
                         <div class="text-[10px] text-white/65 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             Online • Powered by Gemini
@@ -30,7 +34,11 @@
                 <div class="flex items-start gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-espresso text-gold flex items-center justify-center text-[10px] font-bold shrink-0">AI</div>
                     <div class="bg-white border border-black/[0.05] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs text-ink leading-relaxed shadow-sm">
+<!--#if app-->
                         Hi! I'm your <strong>Reslate Assistant</strong>. Ask me about rent balances, unpaid units, open maintenance tickets, estate expenses, or helper contacts.
+<!--#else-->
+                        Hi! I'm your <strong>RentFlow Assistant</strong>. Ask me about rent balances, unpaid units, open maintenance tickets, estate expenses, or helper contacts.
+<!--#endif-->
                     </div>
                 </div>
             </div>
@@ -65,7 +73,11 @@
             type="button"
             onclick="toggleReslateBot()"
             class="h-12 sm:h-14 px-4 sm:px-5 rounded-full bg-espresso hover:bg-espresso-hover text-white shadow-float hover:shadow-card-hover flex items-center gap-2.5 transition-all active:scale-95 border border-gold/25"
+<!--#if app-->
             aria-label="Open Reslate Assistant Bot"
+<!--#else-->
+            aria-label="Open RentFlow Assistant Bot"
+<!--#endif-->
         >
             <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>

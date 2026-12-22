@@ -4,5 +4,10 @@
 .cp-tab i{width:9px;height:9px;border-radius:50%;background:var(--pc,conic-gradient(#2E6B62,#B5834A,#A6392F,#2E6B62));flex:none}
 .cp-tab em{font-style:normal;font-size:12px;font-weight:650;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-variant-numeric:tabular-nums}
 .cp-tab:hover{color:var(--ink);transform:translateY(-1px)}
+/*#if app*/
 .cp-tab.on,.cp-tab.on:hover{background:#14213B;border-color:#14213B;color:#fff;box-shadow:0 10px 22px -14px rgba(4,9,24,.7)}
 .cp-tab.on em{background:rgba(255,255,255,.16)}
+/*#else*/
+.cp-tab.on,.cp-tab.on:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important}
+.cp-tab.on em{background:color-mix(in srgb,var(--bg) 16%,transparent)!important;color:var(--bg)!important}
+/*#endif*/

@@ -874,7 +874,14 @@
             const note = document.getElementById('batch-item-note').value.trim();
             if (!amount) return;
             if (!stagedExpensesByPlot[targetPlotId]) stagedExpensesByPlot[targetPlotId] = [];
+//#if app
             stagedExpensesByPlot[targetPlotId].unshift({ id: `STG-${Date.now()}`, category, amount, note });
+//#else
+            const day = document.getElementById('batch-item-date').value || xcKey(new Date());
+            const date = new Date(day + 'T12:00:00').toISOString();
+            xcShow(day);
+            stagedExpensesByPlot[targetPlotId].unshift({ id: `STG-${Date.now()}`, category, amount, note, date });
+//#endif
             document.getElementById('batch-item-amount').value = '';
             document.getElementById('batch-item-note').value = '';
             renderStagedExpenses();
@@ -888,14 +895,25 @@
         }
 
         function clearStagedExpenses() {
+//#if app
             const plotId = getSelectedBatchPlotId();
             if (plotId === 'all') {
                 Object.keys(stagedExpensesByPlot).forEach(k => stagedExpensesByPlot[k] = []);
             } else {
                 stagedExpensesByPlot[plotId] = [];
             }
+//#else
+            const shown = getActiveBatchItems();
+            if (!shown.length || !confirm('Remove the ' + shown.length + ' expense(s) shown?')) return;
+            const ids = new Set(shown.map(i => i.id));
+            Object.keys(stagedExpensesByPlot).forEach(k => stagedExpensesByPlot[k] = stagedExpensesByPlot[k].filter(i => !ids.has(i.id)));
+//#endif
             renderStagedExpenses();
+//#if app
             showToast('Cleared expenses list.');
+//#else
+            showToast('Removed expenses.');
+//#endif
         }
 
         function renderStagedExpenses() {
@@ -908,19 +926,32 @@
 
             const plotId = getSelectedBatchPlotId();
             const plotObj = plotsData.find(p => p.id === plotId);
+//#if app
             if (labelEl) labelEl.textContent = plotId === 'all' ? 'Whole plot (All Estates Combined)' : (plotObj?.name || plotId);
+//#else
+            if (labelEl) labelEl.textContent = (plotId === 'all' ? 'Whole plot' : (plotObj?.name || plotId)) + ' · ' + xcTitle();
+            xcDraw();
+//#endif
 
             const items = getActiveBatchItems();
             const total = items.reduce((s, i) => s + Number(i.amount || 0), 0);
 
             if (!items.length) {
+//#if app
                 listEl.innerHTML = `<div class="p-6 text-center text-xs text-ink-subtle">No expenses added yet. Click "+ Add Expense" above.</div>`;
+//#else
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-ink-subtle">No expenses for this date. Click "+ Add Expense" above.</div>`;
+//#endif
             } else {
                 listEl.innerHTML = items.map(item => `
                     <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-xs sm:text-sm font-semibold text-ink truncate">${item.category} <span class="text-ink-subtle font-normal">• ${item.plotName}</span></div>
+//#if app
                             ${item.note ? `<div class="text-[11px] text-ink-muted truncate">${item.note}</div>` : ''}
+//#else
+                            <div class="text-[11px] text-ink-muted truncate">${new Date(xcKey(item.date) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${item.note ? ' · ' + item.note : ''}</div>
+//#endif
                         </div>
                         <div class="flex items-center gap-3 shrink-0">
                             <span class="text-xs sm:text-sm font-bold text-ink tabular-nums">${Number(item.amount).toLocaleString()} KSh</span>

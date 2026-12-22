@@ -84,8 +84,12 @@
         function selectUnit(unitId) {
             const targetUnit = currentPlot.units.find(u => u.id === unitId);
             if (!targetUnit) return;
+//#if app
             let staff = false; try { const r = parent.eval('session && session.role'); staff = r === 'caretaker' || r === 'landlord' || r === 'agent'; } catch (e) {}
             if (pinVerificationEnabled && !staff) {
+//#else
+            if (pinVerificationEnabled) {
+//#endif
                 openUnitVerificationModal(targetUnit);
             } else {
                 enterUnitPortal(targetUnit);
@@ -114,8 +118,13 @@
                         <p id="verify-error-msg" class="hidden text-xs text-red-600 font-medium mt-1.5">Enter your unit PIN or registered phone number, or tap Demo Autofill.</p>
                     </div>
                     <div class="flex items-center justify-between bg-surface rounded-xl px-3.5 py-2.5 text-[11px] text-ink-muted">
+//#if app
                         <span>Demo PIN: <strong class="font-mono text-ink">${unit.pin}</strong> • <strong class="text-ink">${unit.phone}</strong></span>
                         <button type="button" onclick="autofillDemoCredential('${unit.pin}')" class="text-espresso font-bold underline hover:text-espresso-hover">
+//#else
+                        <span>Demo PIN: <strong class="font-mono text-ink">1234</strong> or <strong class="font-mono text-ink">${unit.pin}</strong> • <strong class="text-ink">${unit.phone}</strong></span>
+                        <button type="button" onclick="autofillDemoCredential('1234')" class="text-espresso font-bold underline hover:text-espresso-hover">
+//#endif
                             Demo Autofill
                         </button>
                     </div>
@@ -143,13 +152,20 @@
             if (err) err.classList.add('hidden');
         }
 
+//#if portal
+        const DEMO_PIN = '1234'; // demo password - remove before going live
+//#endif
         function submitUnitVerification(e, unitId) {
             e.preventDefault();
             const unit = currentPlot.units.find(u => u.id === unitId);
             const rawVal = (document.getElementById('verify-credential-input').value || '').trim().toLowerCase();
             const cleanPhone = (unit.phone || '').replace(/\s+/g, '').toLowerCase();
             const inputCompact = rawVal.replace(/\s+/g, '');
+//#if app
             const matchesPin = rawVal === String(unit.pin).toLowerCase();
+//#else
+            const matchesPin = rawVal === String(unit.pin).toLowerCase() || rawVal === DEMO_PIN;
+//#endif
             const matchesPhone = cleanPhone && (inputCompact === cleanPhone || cleanPhone.endsWith(inputCompact));
 
             if (!matchesPin && !matchesPhone) {

@@ -86,7 +86,11 @@
             if (sendBtn) sendBtn.disabled = true;
 
             try {
+//#if app
                 const systemPrompt = `You are Reslate Assistant, a concise, friendly AI helper embedded inside the Reslate Rental Management App (Kenya, currency Ksh). Answer using the live app context below. Keep replies short (1-4 lines max).\n\nLIVE CONTEXT:\n${buildReslateContext()}`;
+//#else
+                const systemPrompt = `You are RentFlow Assistant, a concise, friendly AI helper embedded inside the RentFlow Rental Management App (Kenya, currency Ksh). Answer using the live app context below. Keep replies short (1-4 lines max).\n\nLIVE CONTEXT:\n${buildReslateContext()}`;
+//#endif
                 const apiKey = "";
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 

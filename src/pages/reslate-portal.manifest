@@ -1,9 +1,9 @@
 # RESLATE (portal copy): the rebranded caretaker + tenant screens embedded inside the portal page (portal.manifest).
 # Syntax: see build.py. "+" lines continue the previous entry.
 
-html           shared/reslate/markup/head-open.portal.html
+html           shared/reslate/markup/head-open.html
 style          -                                 shared/reslate/base.css
-style          id=rs-cptabs                      shared/reslate/rs-cptabs.portal.css
+style          id=rs-cptabs                      shared/reslate/rs-cptabs.css
 ws             ''
 style          id=rs-theme                       shared/reslate/rs-theme.css
 ws             ''
@@ -23,20 +23,20 @@ style          -                                 shared/reslate/payment-history-
 html           tenant/reslate/markup/view-tenant-portal-b.html
 html           caretaker/reslate/markup/view-caretaker.html
 html           shared/reslate/markup/modal-and-toast.html
-html           shared/reslate/markup/assistant-bot.portal.html
+html           shared/reslate/markup/assistant-bot.html
 html           shared/reslate/markup/script-comment.html
-script         -                                 shared/reslate/js/01-state-and-demo-data.portal.js
-                                                 + shared/reslate/js/02-plots-and-unit-verification.portal.js
-                                                 + shared/reslate/js/03-tenant-tabs-and-ui.portal.js
+script         -                                 shared/reslate/js/01-state-and-demo-data.js
+                                                 + shared/reslate/js/02-plots-and-unit-verification.js
+                                                 + shared/reslate/js/03-tenant-tabs-and-ui.js
                                                  + shared/reslate/js/04-mpesa-stk-push.js
-                                                 + shared/reslate/js/05-ai-assistant-bot.portal.js
+                                                 + shared/reslate/js/05-ai-assistant-bot.js
 script         -                                 shared/reslate/config-and-demo-data.js
 ws             '\n\n'
-script         -                                 shared/reslate/caretaker-mode.portal.js
+script         -                                 shared/reslate/caretaker-mode.js
 script         id=rf-rent-js                     shared/reslate/rf-rent-js.js
 style          id=rs-simple-ov                   shared/reslate/rs-simple-ov.css
 style          id=rs-ui2-css                     shared/reslate/rs-ui2-css.css
-script         id=rs-ui2-js                      shared/reslate/rs-ui2-js.portal.js
+script         id=rs-ui2-js                      shared/reslate/rs-ui2-js.js
 style          id=rs-ov-css                      shared/reslate/rs-ov-css.css
 style          id=rs-ov2-css                     shared/reslate/rs-ov2-css.css
 script-inline  -                                 shared/reslate/expense-composer-init.portal.js

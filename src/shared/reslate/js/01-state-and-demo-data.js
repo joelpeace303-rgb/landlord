@@ -192,7 +192,11 @@
                     };
                 }
             } catch (err) {
+//#if app
                 console.warn('Could not read saved Reslate state:', err);
+//#else
+                console.warn('Could not read saved RentFlow state:', err);
+//#endif
             }
             return {
                 plotsData: defaultPlotsData,
@@ -342,6 +346,13 @@
         });
 
         function getActiveBatchItems() {
+//#if portal
+            return xcAll().filter(i => { const k = xcKey(i.date); return XC.day ? k === XC.day : k.slice(0, 7) === XC.month; })
+                .sort((a, b) => xcKey(b.date).localeCompare(xcKey(a.date)));
+        }
+
+        function xcAll() {
+//#endif
             const plotId = getSelectedBatchPlotId();
             if (plotId === 'all') {
                 const combined = [];
@@ -373,7 +384,11 @@
                     notificationsEnabled
                 }));
             } catch (err) {
+//#if app
                 console.warn('Could not persist Reslate state:', err);
+//#else
+                console.warn('Could not persist RentFlow state:', err);
+//#endif
             }
         }
 
