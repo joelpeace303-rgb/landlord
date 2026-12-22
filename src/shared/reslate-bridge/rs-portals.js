@@ -1,4 +1,8 @@
+//#if app
 /* Reslate look for the caretaker portal and the tenant portal. Reads and saves the same data as the rest of RentFlow. */
+//#else
+/* RentFlow look for the caretaker portal and the tenant portal. Reads and saves the same data as the rest of RentFlow. */
+//#endif
 (function(){
   'use strict';
   var root=null, M=null, joinOn=false;
@@ -62,7 +66,11 @@
     r.readAsDataURL(file);
   }
   function policy(){ try{ return (SET.agency&&SET.agency.evidence)||'optional'; }catch(e){ return 'optional'; } }
+//#if app
   function base(){ return location.href.split('#')[0].split('?')[0]; }
+//#else
+  function base(){ return parent.location.href.split('#')[0].split('?')[0]; }
+//#endif
   function joinLink(L,p){ return base()+'#join-'+L.id+(p?'-'+p.id:''); }
 
   /* ---------- mount / unmount ---------- */
@@ -119,8 +127,13 @@
   function claimCount(L){ var n=0; (L.tenants||[]).forEach(function(t){ (t.claims||[]).forEach(function(c){ if(c.status==='pending') n++; }); }); return n; }
   function remindText(L,t){ return 'Hello '+first(t.name)+', a friendly reminder that rent for unit '+t.unit+' ('+monthLabel()+') has a balance of '+K(bal(t))+'.'+(L.paybill?' Pay by M-Pesa paybill '+L.paybill+', account '+(t.acct||t.unit)+'.':'')+' Thank you.'; }
   function badgeFor(L,k){ var n=k==='tickets'?openCount(L):k==='overview'?claimCount(L):0; return n?'<span class="rs-nb">'+n+'</span>':''; }
+//#if app
   /* ---------- Caretaker portal + tenant portal: original Reslate screens, wired to RentFlow data ---------- */
   var RS_B64='{{base64:reslate}}';
+//#else
+  /* ---------- Caretaker portal + tenant portal: original RentFlow screens, wired to RentFlow data ---------- */
+  var RS_B64='{{base64:reslate-portal}}';
+//#endif
   var RS_BADGE=['bg-blue-50 text-blue-700','bg-emerald-50 text-emerald-700','bg-amber-50 text-amber-700','bg-purple-50 text-purple-700'];
   var rsJs=function(o){ return JSON.stringify(o).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029'); };
   var safeId=function(s){ return String(s).replace(/[^A-Za-z0-9_-]/g,'_'); };
@@ -165,10 +178,20 @@
       (mine.notices||[]).slice().reverse().forEach(function(n){ notices.push({id:n.id,title:n.title,plot:'All Estates',message:n.body||'',date:n.date||''}); });
       (mine.helpers||[]).slice().reverse().forEach(function(h){ helpers.push({id:h.id,name:h.name,category:h.trade||'General',phone:h.phone||'',area:'All Estates',note:h.note||''}); });
       var fp=plots[0]&&plots[0].id;
+//#if app
       (mine.expenses||[]).concat(mine.pendingExp||[]).filter(function(e){ return inMonth(e.date); }).forEach(function(e){
+//#else
+      (mine.expenses||[]).concat(mine.pendingExp||[]).forEach(function(e){
+//#endif
         var pid=e.plot&&pmap[e.plot]?e.plot:(fp||'all');
+//#if app
         exps.push({id:e.id,date:fdate(e.date),plotId:pid,plot:plotName(mine,pid)||'All Estates',category:e.label||'Other',desc:e.note||e.label||'',amount:+e.amount||0});
         if(e.by==='caretaker') (staged[pid]=staged[pid]||[]).push({id:e.id,category:e.label||'Other',amount:+e.amount||0,note:e.note||''});
+//#else
+        if(inMonth(e.date)) exps.push({id:e.id,date:fdate(e.date),plotId:pid,plot:plotName(mine,pid)||'All Estates',category:e.label||'Other',desc:e.note||e.label||'',amount:+e.amount||0});
+        if(e.by==='caretaker') (M.sent=M.sent||{})[e.id]=1;
+        if(e.by==='caretaker') (staged[pid]=staged[pid]||[]).push({id:e.id,category:e.label||'Other',amount:+e.amount||0,note:e.note||'',date:e.date||''});
+//#endif
       });
     }
     var s=sess()||{}, link=joinLink(ctL||mine||{id:''});
@@ -187,7 +210,11 @@
     /* tenant portal: navy rent card, payment calendar, tidier Bills & History */
     try{ var pcs=document.getElementById('rf-pt-css'), pjs=document.getElementById('rf-pt-js'), bi=h.lastIndexOf('</body>');
       if(pcs&&pjs&&bi>-1) h=h.slice(0,bi)+'<style>'+pcs.textContent+'</style><scr'+'ipt>'+pjs.textContent+'</scr'+'ipt>'+h.slice(bi); }catch(e){}
+//#if app
     /* tenant sidebar branding (LeaseStream logo, white text, footer card) also when the caretaker opens the tenant view */
+//#else
+    /* tenant sidebar branding (RentFlow logo, white text, footer card) also when the caretaker opens the tenant view */
+//#endif
     h=h.split("if(C.mode==='tenant'){ (function(){ try{\n    var side=document.querySelector('#view-portal>aside');").join("if(C.mode==='tenant'||C.mode==='caretaker'){ (function(){ try{\n    var side=document.querySelector('#view-portal>aside');");
     h=h.replace('</head>','<style>#view-portal>aside .text-ink{color:#fff!important}#view-portal>aside .text-ink-subtle{color:rgba(226,232,246,.55)!important}</style></head>');
     var sub={'__RS_SHARE__':c.link,'__RS_NAME__':esc(c.name),'__RS_EST__':c.est+(c.est===1?' Estate':' Estates'),'__RS_CT__':esc(c.ct),'__RS_CTP__':esc(c.ctp||'Number not saved')};
@@ -250,13 +277,23 @@
       (s.helperContacts||[]).forEach(function(h){ var id=M.idmap[h.id]||h.id; seen[id]=1;
         if(!(L.helpers||[]).some(function(x){ return x.id===id; })){ var hid=rid('h'); (L.helpers=L.helpers||[]).push({id:hid,name:h.name,trade:h.category,phone:h.phone,note:h.note||''}); M.idmap[h.id]=hid; seen[hid]=1; ch=true; } });
       n0=(L.helpers||[]).length; L.helpers=(L.helpers||[]).filter(function(x){ return seen[x.id]; }); if(L.helpers.length!==n0) ch=true;
+//#if app
       var keep={}, sg=s.staged||{};
+//#else
+      var keep={}, sg=s.staged||{}; M.sent=M.sent||{};
+//#endif
       Object.keys(sg).forEach(function(pid){ (sg[pid]||[]).forEach(function(it){
         var id=M.idmap[it.id]||it.id; keep[id]=1;
         if(!(L.expenses||[]).concat(L.pendingExp||[]).some(function(x){ return x.id===id; })){
+//#if app
           var e={id:rid('ex'),label:it.category,amount:+it.amount||0,date:new Date().toISOString(),note:it.note||'',by:'caretaker',who:(sess()||{}).name||'Caretaker',plot:pid};
           var dest=window.rfExpDest?rfExpDest(L,e):(L.expenses=L.expenses||[]); dest.push(e); M.idmap[it.id]=e.id; keep[e.id]=1; ch=true; } }); });
       ['expenses','pendingExp'].forEach(function(k){ var a=L[k]; if(!a) return; var n=a.length; L[k]=a.filter(function(e){ return !(e.by==='caretaker'&&inMonth(e.date))||keep[e.id]; }); if(L[k].length!==n) ch=true; });
+//#else
+          var e={id:rid('ex'),label:it.category,amount:+it.amount||0,date:it.date||new Date().toISOString(),note:it.note||'',by:'caretaker',who:(sess()||{}).name||'Caretaker',plot:pid};
+          var dest=window.rfExpDest?rfExpDest(L,e):(L.expenses=L.expenses||[]); dest.push(e); M.idmap[it.id]=e.id; M.sent[e.id]=1; keep[e.id]=1; ch=true; } }); });
+      ['expenses','pendingExp'].forEach(function(k){ var a=L[k]; if(!a) return; var n=a.length; L[k]=a.filter(function(e){ return e.by!=='caretaker'||!M.sent[e.id]||keep[e.id]; }); if(L[k].length!==n) ch=true; });
+//#endif
     } }
     if(ch) persist();
   }

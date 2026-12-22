@@ -1,4 +1,8 @@
+/*#if app*/
 /* ===== LeaseStream tenant portal: navy rent card, payment calendar, tidier Bills & History ===== */
+/*#else*/
+/* ===== RentFlow tenant portal: navy rent card, payment calendar, tidier Bills & History ===== */
+/*#endif*/
 .pc-hero{background-image:linear-gradient(135deg,#0F1A31 0%,#14233F 55%,#1C3260 100%)!important}
 .pc-hero>div:first-child{background:rgba(108,156,255,.22)!important}
 .pc-hero #pay-rent-primary-btn{background:#6C9CFF!important;color:#08122A!important}

@@ -409,9 +409,9 @@ style          id=plot-switch-smooth             shared/properties/plot-switch-s
 script         id=plot-switch-smooth-js          shared/properties/plot-switch-smooth-js.portal.js
 script         id=rf-bot-duedate                 shared/assistant/rf-bot-duedate.portal.js
 style          id=rs-css                         shared/reslate-bridge/rs-css.css
-script         id=rs-portals                     shared/reslate-bridge/rs-portals.portal.js
+script         id=rs-portals                     shared/reslate-bridge/rs-portals.js
 style          id=rf-ct-breakdown-css            caretaker/caretaker/rf-ct-breakdown-css.portal.css
-script         type=text/plain,id=rf-pt-css      shared/reslate-bridge/rf-pt-css.portal.css
+script         type=text/plain,id=rf-pt-css      shared/reslate-bridge/rf-pt-css.css
 script         type=text/plain,id=rf-pt-js       shared/reslate-bridge/rf-pt-js.js
 script         id=rf-caretaker-menu              caretaker/caretaker/rf-caretaker-menu.portal.js
 style          id=rf-caretaker-theme-css         caretaker/caretaker/rf-caretaker-theme-css.portal.css
