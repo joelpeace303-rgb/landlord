@@ -59,7 +59,7 @@ Finding something: `grep -rl "someFunction" src/`
 
 ## Worth tidying later (nothing is broken)
 
-- 66 files still exist twice (app + `.portal`). The agent and landlord portals are done; the same switch method can merge the landlord, caretaker, tenant and shared ones, one portal at a time.
+- 66 files still exist twice (app + `.portal`). The agent and landlord portals are done; the same switch method can merge the caretaker, tenant and shared ones, one portal at a time.
 - Many files are later "layers" on earlier ones (`rf-smooth-final`, `rf-sheet-flat2`, `tp-pay-v3`…). Folding them into the
   base files would remove the order-dependence, but needs testing, so I left them as they were.
 - A few big files are one large closure and could not be split by moving text alone:
