@@ -33,8 +33,12 @@
         var t=(h?h.textContent.trim():key);
         if(t===lastKey) return;
         lastKey=t;
+//#if app
         main.classList.remove('rf-main-in'); void main.offsetWidth; main.classList.add('rf-main-in');
         setTimeout(function(){main.classList.remove('rf-main-in')},400);
+//#else
+        /* page entrance now handled by CSS (rf-quick); no forced reflow here */
+//#endif
       });
     }).observe(main,{childList:true});
   }
