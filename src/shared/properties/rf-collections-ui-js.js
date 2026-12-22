@@ -12,7 +12,11 @@
   window.setCollPlot=function(pid){ collPlot=pid; drawCollections(); };
 
   window.drawCollections=function(){
+//#if app
     var rows=[]; mine().filter(function(l){ return session.role==='landlord'||!window.collLandlord||window.collLandlord==='all'||String(l.id)===String(window.collLandlord); }).forEach(function(l){ l.tenants.forEach(function(t){ rows.push(Object.assign({},t,{landlord:l.name,plotNm:plotName(l,t)})); }); });
+//#else
+    var rows=[]; mine().forEach(function(l){ l.tenants.forEach(function(t){ rows.push(Object.assign({},t,{landlord:l.name,plotNm:plotName(l,t)})); }); });
+//#endif
     var q=collectionsQuery.trim().toLowerCase();
     var matchQ=function(t){ return !q||t.name.toLowerCase().includes(q)||t.landlord.toLowerCase().includes(q)||(t.plotNm||'').toLowerCase().includes(q)||t.unit.toLowerCase().includes(q); };
     var inPlot=function(t){ return collPlot==='all'||String(t.plot)===String(collPlot); };
@@ -35,13 +39,19 @@
 
   var o=window.renderAgentCollections;
   window.renderAgentCollections=function(){
+//#if app
     collPlot='all'; window.collLandlord='all';
+//#else
+    collPlot='all';
+//#endif
     var r=o.apply(this,arguments);
     try{
+//#if app
       if(session.role!=='landlord'&&window.rfLLBtn&&window.rfAllLandlord){
         var tl0=document.querySelector('#main .page-fade .topline');
         if(tl0&&!document.getElementById('collLL')) tl0.insertAdjacentHTML('afterend','<div class="xp-bar" id="collLL"><div class="xp-row">'+window.rfLLBtn('rfCollPickLL',window.rfAllLandlord())+'</div></div>');
       }
+//#endif
       var hero=document.getElementById('collHero'); if(hero){ hero.onclick=null; hero.classList.add('coll-static'); }
       var body=document.getElementById('collBody'), panel=body&&body.closest('.panel');
       if(panel) panel.id='tenantsPanel';   /* agents/admins get the same textured, coloured tenant cards */

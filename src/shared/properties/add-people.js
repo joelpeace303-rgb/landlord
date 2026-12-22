@@ -65,7 +65,11 @@ function openAddLandlord(){
       if(pass.length<4) return 'The password needs at least 4 characters.';
       if(rfEmailTaken(email)) return 'That email already has an account.';
     }
+//#if app
     const l={id,name,phone:g('rfaPhone'),plots,commissionRate:comm/100,caretakerRate:care/100,expenses:[],tenants:[]};
+//#else
+    const l={id,name,phone:g('rfaPhone'),plots,commissionRate:0,caretakerRate:care/100,expenses:[],tenants:[]};
+//#endif
     l.houses=plots.reduce((a,p)=>a+p.houses,0);
     DATA.landlords.push(l); rfSaveData();
     if(email){ accounts=accounts.filter(x=>!(x.role==='landlord'&&x.landlordId===id)); accounts.push({role:'landlord',name,email,password:pass,landlordId:id,agentEmail:(session&&session.email)||'',autoCreds:true}); saveAccounts(); }

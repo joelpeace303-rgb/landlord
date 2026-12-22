@@ -12,6 +12,10 @@ function rgSel(el,i){
 function rgOff(el){
   const root=el.closest('.rg'); if(!root) return; root.classList.remove('hov');
   root.querySelectorAll('.on').forEach(n=>n.classList.remove('on'));
+//#if app
   const c=root.querySelector('.rg-in'); c.querySelector('small').textContent=root.dataset.n||'Your payout'; c.querySelector('b').textContent=root.dataset.v; c.querySelector('span').textContent=root.dataset.p; c.style.removeProperty('--c');
+//#else
+  const c=root.querySelector('.rg-in'); c.querySelector('small').textContent='Your payout'; c.querySelector('b').textContent=root.dataset.v; c.querySelector('span').textContent=root.dataset.p; c.style.removeProperty('--c');
+//#endif
 }
 document.addEventListener('touchstart',e=>{ if(!e.target.closest('.rg-seg,.rg-card')) document.querySelectorAll('.rg.hov').forEach(r=>rgOff(r.querySelector('.rg-body'))); },{passive:true});

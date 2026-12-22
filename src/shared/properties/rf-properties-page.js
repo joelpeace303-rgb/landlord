@@ -8,7 +8,11 @@
     try{
       var n=document.getElementById('navItems'); if(!n) return;
       var items=[].slice.call(n.querySelectorAll('.nav-item'));
+//#if app
       if(!items.length||!items.some(function(i){ return /^\s*Payout breakdown/i.test(i.textContent); })) return;
+//#else
+      if(!items.length||!items.some(function(i){ return !(typeof session!=='undefined'&&session&&session.role==='caretaker')&&/^\s*Payout breakdown/i.test(i.textContent); })) return;
+//#endif
       var coll=items.filter(function(i){ return /^\s*Collections/i.test(i.textContent); })[0]||items[0];
       var props=n.querySelector('[data-props]');
       if(!props){ coll.insertAdjacentHTML('afterend',PROPS_ITEM); props=n.querySelector('[data-props]'); }
@@ -59,7 +63,18 @@
       +'<div class="table-wrap ten-m"><table><thead><tr><th>Tenant</th><th>House</th>'+(multi?'<th>Plot</th>':'')+'<th>Phone</th><th>Moved in</th><th>Deposit</th><th>Deposit paid on</th></tr></thead><tbody id="tenRows">'+r.html+'</tbody></table></div></div>';
   }
   function drawTenants(l){ var b=document.getElementById('tenBody'); if(b) b.innerHTML=tenantsPanel(l); }
+//#if app
   window.tenPlot=function(pid){ tplot=pid; var l=me(); if(l) drawTenants(l); };
+//#else
+  window.tenPlot=function(pid){
+    if(String(pid)===String(tplot)) return; tplot=pid; var l=me(); if(!l) return;
+    var chips=document.querySelectorAll('#tenPlots>.filter-chip'), tb=document.getElementById('tenRows');
+    if(!tb||chips.length!==l.plots.length+1){ drawTenants(l); return; }
+    var ids=['all'].concat(l.plots.map(function(pl){ return String(pl.id); }));
+    [].forEach.call(chips,function(c,k){ c.classList.toggle('active',ids[k]===String(pid)); });
+    rfSmoothRows(tb,function(){ var r=tenantRows(l); tb.innerHTML=r.html; var n=document.getElementById('tenCount'); if(n) n.textContent=r.n; });
+  };
+//#endif
   window.tenSearch=function(v){ tq=v; var l=me(); if(!l) return; var r=tenantRows(l), tb=document.getElementById('tenRows'); if(tb) tb.innerHTML=r.html; var c=document.getElementById('tenCount'); if(c) c.textContent=r.n; };
   window.renderLandlordProperties=function(){
     var l=me(); if(!l) return;
