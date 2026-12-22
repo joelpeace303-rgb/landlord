@@ -15,12 +15,21 @@ function showAuthError(msg){
 }
 
 const AUTH_COPY = {
+//#if app
   agent:{signin:['Sign in to RentFlow Agency',"Collect rent and pay landlords from one place."],
          signup:['Create your agency account','Add your landlords, collect rent and track your commission.']},
   finance:{signin:['Sign in to RentFlow Agency',"Collections, expenses and payouts for the agency."],
            signup:['Create your finance account','Your agent will approve you and link you to the agency.']},
+//#else
+  agent:{signin:['Sign in to RentFlow','Run rent collection for all the landlords you manage.'],
+         signup:['Create your agent account','Manage properties for landlords and give each one their own portal.']},
+//#endif
   landlord:{signin:['Sign in to RentFlow',"Track your rent and payouts in one place."],
+//#if app
             signup:['Create your landlord account','See your rent and payouts as they come in. Your agent links you to your properties.']},
+//#else
+            signup:['Create your landlord account','See your rent and payouts as they come in.']},
+//#endif
   tenant:{signin:['Sign in to your rent portal','Use the login your landlord gave you.'],
           signup:['Tenant accounts come from your landlord','Ask your landlord for a login, then sign in here.']},
   caretaker:{signin:['Sign in to RentFlow','Record expenses for the property you look after.'],
@@ -66,7 +75,11 @@ function pickRole(r){
   if(window.rfLinkRender) rfLinkRender();
 }
 function updateAuthCopy(){
+//#if app
   const [title, sub] = AUTH_COPY[pickedRole || 'agent'][authMode];
+//#else
+  const [title, sub] = AUTH_COPY[pickedRole || 'landlord'][authMode];
+//#endif
   setT(document.getElementById('authTitle'), title);
   setT(document.getElementById('authSub'), sub);
 }
@@ -119,7 +132,11 @@ function doAuth(){
     const name = document.getElementById('nameInput').value.trim();
     const account = {
       role: pickedRole,
+//#if app
       name: name || (pickedRole==='caretaker' ? 'Caretaker' : pickedRole==='agent' ? 'Agent' : pickedRole==='finance' ? 'Finance officer' : DATA.landlords[0].name),
+//#else
+      name: name || (pickedRole==='caretaker' ? 'Caretaker' : DATA.landlords[0].name),
+//#endif
       email, password,
       landlordId: (pickedRole==='landlord'||pickedRole==='caretaker') ? DATA.landlords[0].id : null
     };

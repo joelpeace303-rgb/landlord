@@ -22,7 +22,11 @@ function applyTheme(theme, persist=true){
   if(first){ swap(); return; }
   root.classList.add('theme-switching');
   // phones and touch screens: swap the colours at once (the slow page-wide colour glide made the toggle lag there)
+//#if app
   if(window.matchMedia && window.matchMedia('(max-width:900px), (pointer:coarse)').matches){ requestAnimationFrame(swap); return; }
+//#else
+  if(document.body.classList.contains('rs-on') || (window.matchMedia && window.matchMedia('(max-width:900px), (pointer:coarse)').matches)){ root.classList.remove('theme-anim'); requestAnimationFrame(swap); return; }
+//#endif
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canGlide = typeof CSS!=='undefined' && typeof CSS.registerProperty==='function';
   if(canGlide && !calm){

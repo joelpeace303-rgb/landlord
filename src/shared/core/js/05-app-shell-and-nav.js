@@ -12,12 +12,20 @@ function enterApp(){
   document.getElementById('auth').style.display = 'none';
   document.getElementById('app').classList.add('active');
   document.getElementById('whoName').textContent = session.name;
+//#if app
   document.getElementById('whoRole').textContent = session.role==='caretaker' ? 'Caretaker' : session.role==='tenant' ? 'Tenant' : session.role==='agent' ? 'Agent' : session.role==='finance' ? 'Finance officer' : 'Landlord';
+//#else
+  document.getElementById('whoRole').textContent = session.role==='caretaker' ? 'Caretaker' : session.role==='tenant' ? 'Tenant' : 'Landlord';
+//#endif
   document.body.classList.toggle('role-caretaker', session.role==='caretaker');
   buildNav();
   if(session.role==='agent') renderAgentOverview();
   else if(session.role==='finance') renderAgentFinance();
+//#if app
   else if(session.role==='caretaker') (window.renderUnits||renderCaretaker)();
+//#else
+  else if(session.role==='caretaker') (window.rsLand||window.renderUnits||renderCaretaker)();
+//#endif
   else renderLandlordOverview(session.landlordId);
 }
 

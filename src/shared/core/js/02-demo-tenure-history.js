@@ -72,4 +72,8 @@
 })();
 
 // houses is derived from the landlord's plots so older code keeps working
+//#if app
 DATA.landlords.forEach(l=>{ l.houses = (l.plots||[]).reduce((a,p)=>a+p.houses,0); if(typeof l.commissionRate!=='number'||isNaN(l.commissionRate)) l.commissionRate=0.1; });
+//#else
+DATA.landlords.forEach(l=>{ l.houses = (l.plots||[]).reduce((a,p)=>a+p.houses,0); l.commissionRate=(JSON.parse(localStorage.getItem('rf_host_rates')||'{}')[l.id])||0; });
+//#endif

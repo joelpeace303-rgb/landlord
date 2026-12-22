@@ -48,11 +48,11 @@ html           shared/markup/auth-screen.portal.html
 html           shared/markup/app-shell.portal.html
 html           shared/markup/tenant-modal.html
 script         -                                 shared/core/js/01-demo-data.js
-                                                 + shared/core/js/02-demo-tenure-history.portal.js
-                                                 + shared/core/js/03-auth-state-and-signin.portal.js
+                                                 + shared/core/js/02-demo-tenure-history.js
+                                                 + shared/core/js/03-auth-state-and-signin.js
                                                  + shared/core/js/04-google-signin.js
-                                                 + shared/core/js/05-app-shell-and-nav.portal.js
-                                                 + shared/core/js/06-format-and-theme.portal.js
+                                                 + shared/core/js/05-app-shell-and-nav.js
+                                                 + shared/core/js/06-format-and-theme.js
                                                  + shared/core/js/07-tenant-history-modal.js
                                                  + shared/core/js/08-risk-analysis.js
                                                  + shared/core/js/09-risk-page.js
@@ -67,8 +67,8 @@ script         -                                 shared/core/js/01-demo-data.js
                                                  + agent/core/js/18-agent-finance.js
                                                  + agent/core/js/19-agent-profile.js
                                                  + agent/core/js/20-settings-agent.js
-                                                 + shared/core/js/21-system-logo.portal.js
-                                                 + shared/core/js/22-boot.portal.js
+                                                 + shared/core/js/21-system-logo.js
+                                                 + shared/core/js/22-boot.js
 script         -                                 shared/core/accessibility.js
 script         -                                 shared/auth/signin-showcase-count.js
 script         -                                 shared/core/profile-avatar-menu.js
