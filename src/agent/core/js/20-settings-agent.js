@@ -28,7 +28,7 @@ function sAcct(lid,old,el){
   if(_clash){ alert('Account number '+v+' is too close to '+_clash.acct+' (unit '+_clash.unit+', '+_clash.name+'). Tenants type these by hand, so numbers that differ only by a dash, a space or O versus 0 would get mixed up. Pick one that is clearly different.'); el.value=old; return; }
   t.acct=v; el.value=v; el.setAttribute('onchange',"sAcct('"+lid+"','"+v+"',this)"); rfSaveData(); sToast('Account number saved');
 }
-function sRate(id,f,el){ const l=DATA.landlords.find(x=>x.id===id); if(!l) return; el.value=Math.min(100,Math.max(0,parseFloat(el.value)||0)); l[f]=el.value/100; sToast('Saved'); }
+function sRate(id,f,el){ const l=DATA.landlords.find(x=>x.id===id); if(!l) return; el.value=Math.min(100,Math.max(0,parseFloat(el.value)||0)); l[f]=el.value/100; if(f==='commissionRate') l.commissionManual=true; sToast('Saved'); }
 //#if app
 function sApplyAll(){ DATA.landlords.forEach(l=>{ l.commissionRate=SET.commission.agent/100; l.caretakerRate=SET.commission.caretaker/100; }); sToast('Applied to all landlords'); renderSettings('commission'); }
 //#else

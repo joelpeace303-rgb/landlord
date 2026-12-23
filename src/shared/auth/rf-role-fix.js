@@ -25,10 +25,11 @@
 //#endif
     try{
 //#if app
-      if(session&&(session.role==='agent'||session.role==='finance')&&localStorage.getItem('rf_agency_rates')!=='1'){
-        var L=DATA.landlords||[];
-        if(L.length&&!L.some(function(l){ return +l.commissionRate>0; })){ L.forEach(function(l){ l.commissionRate=0.1; }); try{ rfSaveData(); }catch(e){} }
-        localStorage.setItem('rf_agency_rates','1');
+      if(session&&(session.role==='agent'||session.role==='finance')){
+        /* a landlord with no commission set gets the agency default (10% unless changed in Settings); a rate typed in by hand, even 0, is kept */
+        var L=DATA.landlords||[], def=((typeof SET!=='undefined'&&SET.commission&&+SET.commission.agent>0)?+SET.commission.agent:10)/100, fixed=0;
+        L.forEach(function(l){ if(!(+l.commissionRate>0)&&!l.commissionManual){ l.commissionRate=def; fixed++; } });
+        if(fixed){ try{ rfSaveData(); }catch(e){} }
 //#else
       if(typeof session!=='undefined'&&session&&(session.role==='agent'||session.role==='finance')){
         session.role='landlord';

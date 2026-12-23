@@ -66,7 +66,7 @@ function openAddLandlord(){
       if(rfEmailTaken(email)) return 'That email already has an account.';
     }
 //#if app
-    const l={id,name,phone:g('rfaPhone'),plots,commissionRate:comm/100,caretakerRate:care/100,expenses:[],tenants:[]};
+    const l={id,name,phone:g('rfaPhone'),plots,commissionRate:comm/100,caretakerRate:care/100,expenses:[],tenants:[]}; if(comm===0) l.commissionManual=true;
 //#else
     const l={id,name,phone:g('rfaPhone'),plots,commissionRate:0,caretakerRate:care/100,expenses:[],tenants:[]};
 //#endif
