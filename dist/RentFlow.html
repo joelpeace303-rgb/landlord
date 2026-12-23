@@ -21529,7 +21529,7 @@ window.RS_STK_CONFIG = {
     if(preview){
       var l=DATA.landlords.filter(function(x){return x.id===s.landlordId;})[0]||{};
       var bar=document.createElement('div'); bar.className='bar';
-      var t=document.createElement('span'); t.textContent='Viewing '+(l.name||'landlord')+' \u00b7 '+s.role+' portal';
+      var t=document.createElement('span'); t.textContent='Viewing '+(s.role==='tenant'?(s.name||'tenant'):(l.name||'landlord'))+' \u00b7 '+s.role+' portal';
       var b=document.createElement('button'); b.type='button'; b.textContent='Back to agency';
       b.onclick=function(){ close(); try{ enterApp(); if(s.landlordId) renderLandlordDrilldown(s.landlordId); }catch(e){ console.warn(e); } };
       bar.appendChild(t); bar.appendChild(b); h.appendChild(bar);
@@ -21540,6 +21540,7 @@ window.RS_STK_CONFIG = {
       var w=f.contentWindow; if(!w||typeof w.enterApp!=='function') return;
       try{
         if(s.role) w.eval('session='+JSON.stringify(Object.assign({},s,{cloud:false}))+'; enterApp();');
+        if(s.role==='tenant'&&s.demoAcct&&w.rfTp&&w.rfTp.as){ try{ w.rfTp.as(s.demoAcct); }catch(e){ console.warn(e); } }
         var out=w.signOut;
         w.signOut=function(){ out.apply(w,arguments); close(); if(preview){ enterApp(); } else { signOut(); } };
       }catch(e){ console.warn(e); }
@@ -21555,12 +21556,38 @@ window.RS_STK_CONFIG = {
     return enter.apply(this,arguments);
   };
   /* the agency's "Landlord portal" and "Caretaker portal" buttons */
-  window.rfViewAs=function(id,as){
+  window.rfViewAs=function(id,as,acct){
     if(!session||session.role!=='agent') return;
     var l=DATA.landlords.filter(function(x){return x.id===id;})[0]; if(!l) return;
+    if(as==='tenant'){
+      var t=(l.tenants||[]).filter(function(x){return String(x.acct)===String(acct);})[0]; if(!t) return;
+      open({role:'tenant',landlordId:id,name:t.name,email:'',phone:'',agencyName:'',viewAs:true,demo:true,demoAcct:t.acct});
+      return;
+    }
     var role=as==='caretaker'?'caretaker':'landlord';
     open({role:role,landlordId:id,name:role==='caretaker'?'Caretaker':l.name,email:'',phone:'',agencyName:'',viewAs:true});
   };
+  /* on each landlord's page the agent can open any tenant's own portal */
+  (function(){
+    var o=window.renderLandlordDrilldown; if(typeof o!=='function') return;
+    window.renderLandlordDrilldown=function(id){
+      var r=o.apply(this,arguments);
+      try{
+        var l=DATA.landlords.filter(function(x){return x.id===id;})[0], main=document.getElementById('main'), row=main&&(main.querySelector('.topline')||main.querySelector('.stat-row'));
+        var ts=((l&&l.tenants)||[]).filter(function(t){ return t.acct!=null&&t.acct!==''; });
+        if(row&&ts.length&&session&&session.role==='agent'&&!document.getElementById('rfTenantPortalPick')){
+          var d=document.createElement('div'); d.id='rfTenantPortalPick'; d.className='panel'; d.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin:0 0 14px';
+          var lab=document.createElement('span'); lab.textContent='Tenant portal'; lab.style.cssText='font-weight:600';
+          var sel=document.createElement('select'); sel.style.cssText='flex:1;min-width:160px;padding:9px 10px;border-radius:10px;background:var(--surface-2,#1f232b);color:inherit;border:1px solid rgba(255,255,255,.12)';
+          ts.forEach(function(t){ var op=document.createElement('option'); op.value=t.acct; op.textContent=(t.name||'Tenant')+(t.unit?' \u00b7 '+t.unit:''); sel.appendChild(op); });
+          var go=document.createElement('button'); go.type='button'; go.className='btn'; go.textContent='Open'; go.style.cssText='padding:9px 16px;border-radius:10px;cursor:pointer';
+          go.onclick=function(){ rfViewAs(id,'tenant',sel.value); };
+          d.style.marginTop='14px'; d.appendChild(lab); d.appendChild(sel); d.appendChild(go); row.parentNode.insertBefore(d,row.nextSibling);
+        }
+      }catch(e){ console.warn(e); }
+      return r;
+    };
+  })();
   /* keep the portal open after a refresh, and open caretaker invite links */
   addEventListener('load',function(){
     var s=get(KEY), me=get('rf_session');
