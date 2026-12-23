@@ -189,11 +189,7 @@
       if(role==='caretaker'){ var o=accounts.find(function(a){return a.role==='landlord'&&a.landlordId;}); return o?o.landlordId:DATA.landlords[0].id; }
     }catch(e){} return null;
   };
-//#if app
-  window.doAuth=async function(){
-//#else
   var cloudDoAuth=async function(){
-//#endif
     var email=($('phoneInput').value||'').trim().toLowerCase(), pw=$('passInput').value||'', signup=(authMode==='signup');
     showAuthError('');
     if(!email||!pw){ showAuthError(signup?'Enter an email and password to register.':'Enter your email and password.'); return; }

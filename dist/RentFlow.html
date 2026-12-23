@@ -9313,7 +9313,7 @@ window.rfGreet=function(short,voice){
       if(role==='caretaker'){ var o=accounts.find(function(a){return a.role==='landlord'&&a.landlordId;}); return o?o.landlordId:DATA.landlords[0].id; }
     }catch(e){} return null;
   };
-  window.doAuth=async function(){
+  var cloudDoAuth=async function(){
     var email=($('phoneInput').value||'').trim().toLowerCase(), pw=$('passInput').value||'', signup=(authMode==='signup');
     showAuthError('');
     if(!email||!pw){ showAuthError(signup?'Enter an email and password to register.':'Enter your email and password.'); return; }
