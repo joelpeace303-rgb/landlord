@@ -4,24 +4,19 @@
   window.RF_SUPABASE={url:URL,key:KEY};
   /* AI endpoints live on the same site (worker/index.js); same shape as supabase functions.invoke */
   window.rfApi=async function(name,body){
-    try{ var c=await window.rfSupabase(), ss=(await c.auth.getSession()).data.session;
+    if(body&&body.body&&typeof body.body==='object') body=body.body;
+    try{ var ss=null; try{ var c=window.rfSupabase&&await window.rfSupabase(); ss=c?(await c.auth.getSession()).data.session:null; }catch(e){}
       var r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(ss?ss.access_token:'')},body:JSON.stringify(body||{})});
       var d=null; try{ d=await r.json(); }catch(e){}
       return r.ok?{data:d,error:null}:{data:null,error:new Error((d&&d.error)||('HTTP '+r.status))};
     }catch(e){ return {data:null,error:e}; } };
-//#if portal
   var LOCAL=!!window.RF_LOCAL_AUTH;
-//#endif
   var recoveryBack=/type=recovery/.test(location.hash), oauthBack=!recoveryBack&&/[?&]code=|access_token=|error_description=/.test(location.search+location.hash), sb=null, ctx=null, ready=false, busy=false, last={}, lastAll='', lastSet='', failUntil=0, libP=null;
   function omit(o,keys){ var r={}; for(var k in o) if(keys.indexOf(k)<0) r[k]=o[k]; return r; }
   function $(id){ return document.getElementById(id); }
   function lsSet(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
 
-//#if app
-  libP=new Promise(function(res,rej){
-//#else
   libP=LOCAL?Promise.reject(new Error('local sign-in')):new Promise(function(res,rej){
-//#endif
     if(window.supabase&&window.supabase.createClient) return res();
     var s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
     s.onload=res; s.onerror=function(){ rej(new Error('lib')); }; document.head.appendChild(s);
@@ -143,11 +138,7 @@
     return {role:ctx.role,name:ctx.name,email:ctx.email||'',phone:'',agencyName:ctx.agencyName||'',landlordId:L,cloud:true};
   }
 
-//#if app
-  window.rfSupabase=function(){ return libP.then(function(){ return sb; }); };
-//#else
   if(!LOCAL) window.rfSupabase=function(){ return libP.then(function(){ return sb; }); };
-//#endif
   window.rfCtx=function(){ return ctx; };
 
   /* ---------- sign in / register ---------- */
@@ -228,9 +219,7 @@
     }catch(e){ showAuthError(friendly(e)); }
     finally{ setBusy(false); }
   };
-//#if portal
   if(!LOCAL) window.doAuth=cloudDoAuth;
-//#endif
 
   window.googleSignIn=async function(){
     showAuthError('');
@@ -244,9 +233,7 @@
   /* ---------- sign out: wipe local copy so the next login starts clean ---------- */
   var so=window.signOut;
   window.signOut=function(){
-//#if portal
     if(LOCAL) return so.apply(this,arguments);
-//#endif
     var r=so.apply(this,arguments);
     try{ if(sb) sb.auth.signOut(); }catch(e){}
     ctx=null; ready=false; last={}; lastAll=''; lastSet='';
@@ -303,9 +290,7 @@
 
   /* ---------- on page load: check the saved session, refresh data quietly ---------- */
   async function init(){
-//#if portal
     if(LOCAL){ setTimeout(function(){ try{ if(session&&session.cloud){ signOut(); showAuthError('Sign-in now works on this device. Please sign in again.'); } }catch(e){} },500); return; }
-//#endif
     try{ await libP; }catch(e){ return; }                       /* offline: keep working from the saved copy */
     if(recoveryBack){ window.__rfRecovery=true; return; }          /* reset-password link: the forgot-password block handles it */
     try{

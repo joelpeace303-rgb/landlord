@@ -1,8 +1,6 @@
 /* ---------- boot ---------- */
-//#if portal
 /* Sign-in is local: accounts are saved in this browser and Supabase is not used for sign-in. Set to false to go back to Supabase. */
 window.RF_LOCAL_AUTH=true;   /* sign-in is saved on this device; Supabase is not used */
-//#endif
 (function boot(){
   try{
     const saved = localStorage.getItem('rf_session');
