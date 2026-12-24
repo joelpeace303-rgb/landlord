@@ -40,7 +40,7 @@
                         </svg>
                         Home
                     </button>
-                    <button onclick="switchTab('bills')" data-tab="bills" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+                    <button style="display:none!important" aria-hidden="true" onclick="switchTab('bills')" data-tab="bills" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
                         </svg>
@@ -139,7 +139,7 @@
                                 </svg>
                             </button>
                             <button 
-                                onclick="switchTab('bills')"
+                                onclick="switchTab('history')"
                                 class="py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-sm font-semibold transition-all active:scale-[0.985]"
                             >
                                 Statement
@@ -149,9 +149,9 @@
                 </div>
 
                 <!-- Sleek 4-Column Quick Actions Strip -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-                    <!-- Water & Utilities -->
-                    <button 
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- Water & Utilities (hidden: Bills removed) -->
+                    <button style="display:none!important" aria-hidden="true" 
                         onclick="switchTab('bills')"
                         class="group bg-white rounded-[1.5rem] p-5 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 border border-black/[0.04] text-left flex flex-col justify-between gap-4 transition-all active:scale-[0.985]"
                     >
