@@ -98,6 +98,15 @@
     else if(pid){ var Lx=Ls().filter(function(l){ return l.id===lid; })[0]; if(Lx&&(Lx.plots||[]).some(function(p){ return p.id===pid; })) M.step='units'; else M.plot=null; }
     show(); render();
   }
+  /* the agent, landlord or caretaker opening a tenant's own portal (same screens the tenant sees, with that tenant's real details) */
+  window.rsPreviewTenant=function(lid,acct){
+    var L=Ls().filter(function(l){ return l.id===lid; })[0]; if(!L) return false;
+    var t=(L.tenants||[]).filter(function(x){ return String(x.acct)===String(acct); })[0]; if(!t) return false;
+    ensurePins(L); M={kind:'tenant',step:'portal',lid:null,plot:null,q:'',tab:'home',key:tid(L,t),preview:true}; show(); render();
+    var bk=document.createElement('button'); bk.type='button'; bk.id='rsPvBack'; bk.textContent=((sess()||{}).role==='agent')?'Back to agency':'Close preview';
+    bk.style.cssText='position:absolute;top:10px;right:14px;z-index:9;padding:9px 16px;border:0;border-radius:999px;background:#2f7a66;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+    bk.onclick=function(){ unmount(); }; root.appendChild(bk); return true;
+  };
   function mountTenantPortal(key,fromSession){ M={kind:'tenant',step:'portal',lid:null,plot:null,q:'',tab:'home',key:key,fromSession:!!fromSession}; show(); render(); }
 
   function sync(){
@@ -113,6 +122,7 @@
     mountTenantFlow(lid,pid); return true;
   }
   function leaveTenant(){
+    if(M&&M.preview){ unmount(); return; }
     joinOn=false; try{ sessionStorage.removeItem('rs_tenant'); }catch(e){}
     if(/^#join/.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
     unmount();

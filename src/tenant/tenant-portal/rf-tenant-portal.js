@@ -551,6 +551,7 @@
 //#endif
   }
   function openPreview(L,t){
+    try{ if(window.rsPreviewTenant&&window.rsPreviewTenant(L.id,t.acct)) return; }catch(e){ console.warn(e); }
     var old=$('#rfTpPrev'); if(old) old.remove();
     var d=document.createElement('div'); d.id='rfTpPrev';
 //#if app

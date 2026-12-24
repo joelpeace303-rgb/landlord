@@ -6,11 +6,7 @@
     var side=document.querySelector('#view-portal>aside'); if(!side||!side.children[0]||side.querySelector('.rs-foot')) return;
     var head=side.children[0], brand=head.children[0]; if(!brand) return;
     var logo=C.logo||''; if(!logo){ try{ var lm=parent.document.querySelector('.lmk'); if(lm) logo=getComputedStyle(lm).backgroundImage; }catch(x){} }
-//#if app
-    brand.className='rs-brand'; brand.innerHTML='<i class="rs-lmk"></i><div><div class="rs-lt">Lease<b>Stream</b></div><small>Tenant portal</small></div>';
-//#else
     brand.className='rs-brand'; brand.innerHTML='<i class="rs-lmk"></i><div><div class="rs-lt">RentFlow</div><small>Tenant portal</small></div>';
-//#endif
     if(logo&&logo!=='none') side.style.setProperty('--rs-logo',logo);
     var foot=document.createElement('div'); foot.className='rs-foot';
     foot.innerHTML='<span class="rs-av">T</span><div><b>Tenant</b><small>Tenant</small></div>'; side.appendChild(foot);

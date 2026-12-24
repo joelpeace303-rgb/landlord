@@ -54,7 +54,7 @@
   /* landlord, caretaker and tenant sign-ins go to the portal */
   var enter=window.enterApp;
   window.enterApp=function(){
-    if(session&&ROLES[session.role]&&!session.viewAs){ document.getElementById('auth').style.display='none'; open(Object.assign({},session)); return; }
+    if(session&&ROLES[session.role]&&!session.viewAs&&!(session.role==='tenant'&&session.demoAcct&&window.rsPreviewTenant)){ document.getElementById('auth').style.display='none'; open(Object.assign({},session)); return; }
     return enter.apply(this,arguments);
   };
   /* the agency's "Landlord portal" and "Caretaker portal" buttons */
@@ -63,6 +63,7 @@
     var l=DATA.landlords.filter(function(x){return x.id===id;})[0]; if(!l) return;
     if(as==='tenant'){
       var t=(l.tenants||[]).filter(function(x){return String(x.acct)===String(acct);})[0]; if(!t) return;
+      if(window.rsPreviewTenant&&window.rsPreviewTenant(id,t.acct)) return;
       open({role:'tenant',landlordId:id,name:t.name,email:'',phone:'',agencyName:'',viewAs:true,demo:true,demoAcct:t.acct});
       return;
     }
