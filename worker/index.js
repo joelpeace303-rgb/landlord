@@ -58,6 +58,33 @@ async function groqExtract(req, env) {
   return json({ json: JSON.parse(clean) });
 }
 
+
+const ACTIONS_SYSTEM = `You turn one sentence from a Kenyan rental agent, landlord or caretaker into actions for a rent app. Reply with JSON only: {"steps":[...],"reply":"..."}.
+Allowed actions and args:
+- record_payment {tenant, amount (number, KES), via ("Cash"|"M-Pesa"|"Bank"), full (true if the whole rent/balance was paid), note}
+- mark_paid {tenant}
+- promise_payment {tenant, amount (number, optional: default is the balance), date (YYYY-MM-DD), note}
+- add_expense {label, amount (number), landlord (name or plot, optional)}
+- remind {tenant}
+"tenant" is the tenant name or unit exactly as in the list you are given. Work out dates from "today" and "weekday" (this moment, tonight = today; Friday = the coming Friday; the 5th = the next 5th; end of month = the last day).
+Only use tenants from the list. If the sentence is not an instruction to record something, or a name is unclear, return {"steps":[],"reply":"<one short sentence asking what is missing>"}. Never invent amounts: if no amount is given for a payment, set full only when they say the whole rent was paid, otherwise omit amount.`;
+
+async function aiActions(req, env) {
+  const b = await req.json();
+  const text = String(b.text || '').slice(0, 1000);
+  if (!text) return json({ error: 'No text' }, 400);
+  const ctx = 'role: ' + String(b.role || '') + '\ntoday: ' + String(b.today || '') + ' (' + String(b.weekday || '') + ')\nlandlords: ' +
+    (Array.isArray(b.landlords) ? b.landlords.slice(0, 60).join('; ') : '') + '\ntenants (name|unit|landlord|rent|paid):\n' +
+    (Array.isArray(b.tenants) ? b.tenants.slice(0, 300).join('\n') : '');
+  const content = await groq(env, {
+    model: DEFAULT_MODEL, temperature: 0, response_format: { type: 'json_object' },
+    messages: [{ role: 'system', content: ACTIONS_SYSTEM + '\n\n' + ctx.slice(0, 20000) }, { role: 'user', content: text }],
+  });
+  const clean = content.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  let out; try { out = JSON.parse(clean); } catch (e) { out = { steps: [], reply: '' }; }
+  return json({ steps: Array.isArray(out.steps) ? out.steps.slice(0, 5) : [], reply: String(out.reply || '') });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -67,6 +94,7 @@ export default {
     if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
     try {
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
+      if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
       if (url.pathname === '/api/groq-extract') return await groqExtract(req, env);
       return json({ error: 'Not found' }, 404);
     } catch (e) { return json({ error: String((e && e.message) || e) }, 502); }

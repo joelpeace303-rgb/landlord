@@ -1,0 +1,228 @@
+/* Smart actions for the chat assistant: say it the way you would say it to a person and it is done.
+   "Otieno paid 5000"  "Achieng will pay 3000 on Friday"  "Mutiso cleared his rent by mpesa"  "spent 2500 on plumbing at Kamau Gardens"
+   Works for agent, landlord and caretaker, each limited to their own landlords. The plain sentences work offline.
+   Anything it cannot read itself goes to the AI (/api/ai-actions) which turns it into the same steps. */
+(function(){
+  if(window.__rfBotAct) return; window.__rfBotAct=1;
+  var $=function(s){ return document.querySelector(s); };
+  var K=function(n){ return 'KSh '+Math.round(Number(n)||0).toLocaleString('en-KE'); };
+  var nm=function(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); };
+  var role=function(){ try{ return (session&&session.role)||''; }catch(e){ return ''; } };
+  var MS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], DW=['sun','mon','tue','wed','thu','fri','sat'];
+  var iso=function(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  var fromIso=function(s){ var p=String(s||'').split('-'); return new Date(+p[0],(+p[1]||1)-1,+p[2]||1); };
+  var nice=function(s){ var d=fromIso(s), t=new Date(); t.setHours(0,0,0,0); var n=Math.round((d-t)/864e5);
+    if(n===0) return 'today'; if(n===1) return 'tomorrow'; return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); };
+
+  function say(text,cls,acts){
+    var box=$('#ai-msgs'); if(!box) return null; var m=document.createElement('div'); m.className='ai-m '+cls; m.textContent=text;
+    if(acts&&acts.length){ var a=document.createElement('div'); a.className='ai-acts'; acts.forEach(function(x){ var b=document.createElement('button'); b.className='ai-act'; b.textContent=x.label; b.onclick=function(){ a.remove(); x.fn(); }; a.appendChild(b); }); m.appendChild(a); }
+    box.appendChild(m); box.scrollTop=box.scrollHeight; return m;
+  }
+  function save(){
+    try{ if(window.rfSaveData) rfSaveData(); else localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){}
+    try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
+    try{ var n=document.querySelector('#navItems .nav-item.active'); if(n) n.click(); }catch(e){}
+  }
+
+  /* ---- who the person may act on ---- */
+  function scope(){
+    var r=role(), L=(typeof DATA!=='undefined'&&DATA.landlords)||[];
+    if(r==='agent'||r==='finance') return L;
+    if(r==='landlord'||r==='caretaker') return L.filter(function(l){ return !session.landlordId||l.id===session.landlordId; });
+    return [];
+  }
+  function allTenants(){ var o=[]; scope().forEach(function(l){ (l.tenants||[]).forEach(function(t){ o.push({t:t,l:l}); }); }); return o; }
+  /* tenants named in the sentence: by first or last name, or "unit A2" */
+  function findTenants(text){
+    var Q=' '+nm(text)+' ', best=0, out=[];
+    allTenants().forEach(function(x){
+      var ws=nm(x.t.name).split(' ').filter(function(w){ return w.length>2; }), hit=ws.filter(function(w){ return Q.indexOf(' '+w+' ')>=0; }).length, s=hit*10+(hit&&hit===ws.length?5:0);
+      var u=nm(x.t.unit); if(u&&new RegExp('\\b(?:unit|house|room|flat|door)\\s+'+u.replace(/[^a-z0-9 ]/g,'')+'\\b').test(Q.trim())) s=Math.max(s,12);
+      if(s>best){ best=s; out=[x]; } else if(s&&s===best) out.push(x);
+    });
+    return out;
+  }
+
+  /* ---- reading the sentence ---- */
+  function amountIn(text){
+    var s=' '+text.toLowerCase()+' ';
+    s=s.replace(/\b(?:unit|house|room|flat|door)\s+[a-z]?\d+[a-z]?\b/g,' ').replace(/\b\d{1,2}(?:st|nd|rd|th)\b/g,' ').replace(/\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b/g,' ')
+         .replace(/\bin\s+\d+\s*(?:days?|weeks?|hours?|minutes?|mins?)\b/g,' ').replace(/\b\d{1,2}\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/g,' ').replace(/\b0[17]\d{8}\b|\+?254\d{9}/g,' ');
+    var m=s.match(/(?:ksh?s?|kes|sh|shillings?)?\s*\.?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|m|thousand)?\b/);
+    if(!m) return NaN; var n=parseFloat(m[1].replace(/,/g,'')); if(m[2]==='k'||m[2]==='thousand') n*=1000; if(m[2]==='m') n*=1e6; return n;
+  }
+  function whenIn(text){
+    var s=' '+text.toLowerCase()+' ', t=new Date(); t.setHours(0,0,0,0); var d=new Date(t), m;
+    if(/\b(day after tomorrow)\b/.test(s)){ d.setDate(d.getDate()+2); return iso(d); }
+    if(/\btomorrow\b/.test(s)){ d.setDate(d.getDate()+1); return iso(d); }
+    if(/\b(today|tonight|right now|this moment|at the moment|this very moment|shortly|later today|this (?:morning|afternoon|evening)|in a (?:few )?(?:minutes|hours?)|in an hour|now)\b/.test(s)) return iso(d);
+    if((m=s.match(/\bin\s+(\d+)\s*(day|week)s?\b/))){ d.setDate(d.getDate()+(+m[1])*(m[2]==='week'?7:1)); return iso(d); }
+    if((m=s.match(/\b(next\s+)?(sun|mon|tue|wed|thu|fri|sat)(?:day|sday|nesday|rsday|urday)?\b/))){ var dw=DW.indexOf(m[2]), delta=(dw-d.getDay()+7)%7; if(delta===0&&m[1]) delta=7; d.setDate(d.getDate()+delta); return iso(d); }
+    if((m=s.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/))){ var x=new Date(t.getFullYear(),MS.indexOf(m[2]),+m[1]); if(x<t) x.setFullYear(x.getFullYear()+1); return iso(x); }
+    if((m=s.match(/\b(\d{1,2})\/(\d{1,2})\b/))&&+m[2]<=12){ var y=new Date(t.getFullYear(),+m[2]-1,+m[1]); if(y<t) y.setFullYear(y.getFullYear()+1); return iso(y); }
+    if((m=s.match(/\b(?:on|by|before|around|until)?\s*(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\b/))){ var z=new Date(t.getFullYear(),t.getMonth(),+m[1]); if(z<t) z=new Date(t.getFullYear(),t.getMonth()+1,+m[1]); return iso(z); }
+    if(/\bnext week\b/.test(s)){ d.setDate(d.getDate()+7); return iso(d); }
+    if(/\bnext month\b/.test(s)) return iso(new Date(t.getFullYear(),t.getMonth()+1,1));
+    if(/\b(end of (?:the |this )?month|month[- ]?end|this month|by month end)\b/.test(s)) return iso(new Date(t.getFullYear(),t.getMonth()+1,0));
+    if(/\b(end of (?:the |this )?week|this week|weekend)\b/.test(s)){ d.setDate(d.getDate()+((5-d.getDay()+7)%7)); return iso(d); }
+    return null;
+  }
+  var viaOf=function(s){ return /m-?pesa|mpesa|paybill|till/i.test(s)?'M-Pesa':/bank|cheque|transfer|equity|kcb|coop/i.test(s)?'Bank':'Cash'; };
+  var QUESTION=/^\s*(who|what|which|when|where|why|how|is|are|does|do|did|can|could|should|show|list|tell me|give me|any)\b|\?\s*$/i;
+  var PROMISE=/\b(will|shall|is going to|are going to|am going to|promis(?:e|es|ed)|said (?:he|she|they)(?:'ll| will)|plans? to|agreed to|intends? to|expected to|to)\s+(?:be\s+)?(?:pay|paying|bring|send|clear|settle|deposit|come with|give)\b|\b(?:will|'ll)\s+(?:be\s+)?paid\b|\b(?:pay|pays|paying)\s+(?:on|by|tomorrow|today|tonight|next|this|in\s+\d)/i;
+  var PAID=/\b(paid|has paid|have paid|just paid|had paid|cleared|settled|brought|deposited|gave me|handed|sent (?:me )?(?:the )?(?:rent|money|\d)|payed)\b|\breceived\b.*\bfrom\b|\bgot\b.*\bfrom\b|\bpayment\b.*\bfrom\b/i;
+  var SPENT=/\b(spent|bought|paid for|purchased|expense)\b/i;
+
+  /* ---- doing it ---- */
+  var pending=null;
+  function recordPayment(x,amt,via,note){
+    var t=x.t, rent=Number(t.rent)||0, before=Number(t.paid)||0, now=Math.min(rent,before+amt);
+    t.paid=now; if(before+amt>rent) t.credit=(Number(t.credit)||0)+(before+amt-rent);
+    t.status=t.paid>=rent?'paid':(t.paid>0?'partial':'overdue');
+    var dl=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}), h=t.history&&t.history[0]; if(h){ h.paid=t.paid; h.status=t.status; h.date=dl; }
+    t.payLog=t.payLog||[]; t.payLog.unshift({receipt:(via==='Cash'?'CASH-':via==='M-Pesa'?'MP-':'PAY-')+Date.now().toString(36).toUpperCase(),amount:amt,at:new Date().toISOString(),via:via,by:(session&&session.name)||'',note:note||''});
+    try{ rfNotify({kind:'payment',text:((session&&session.name)||'Someone')+' recorded '+K(amt)+' '+via.toLowerCase()+' from '+t.name+' (unit '+t.unit+').',data:{acct:t.acct,amount:amt,via:via}}); }catch(e){}
+    return t;
+  }
+  function can(kind){
+    var r=role();
+    if(r==='tenant'||!r) return 'Sign in as the agent, landlord or caretaker to do that.';
+    if(r==='caretaker'&&window.rfCtCan){
+      if(kind==='rent'&&!rfCtCan('rent')) return 'Your landlord has not switched on rent collection for you.';
+      if(kind==='expense') return 'Caretaker expenses go through the Expenses page with a photo so your landlord can approve them. Open Expenses and add it there.';
+    }
+    return '';
+  }
+  function runStep(st,done){
+    var a=st.args||{}, before=JSON.stringify(DATA.landlords), undo=function(){ try{ DATA.landlords=JSON.parse(before); }catch(e){} save(); say('Undone.','bot'); };
+    var act=st.action;
+    if(act==='record_payment'||act==='mark_paid'||act==='promise_payment'||act==='remind'){
+      var deny=can('rent'); if(deny){ say(deny,'bot'); return; }
+      var hits=a._hit?[a._hit]:findTenants(a.tenant||a.name||a.text||'');
+      if(!hits.length){ say('I could not find a tenant matching "'+(a.tenant||'')+'" in your list.','bot'); return; }
+      if(hits.length>1){ say('Which '+(hits[0].t.name.split(' ')[0])+' do you mean?','bot',hits.slice(0,5).map(function(h){ return {label:h.t.name+' · unit '+h.t.unit+' · '+h.l.name,fn:function(){ var b=Object.assign({},a); b._hit=h; runStep({action:act,args:b},done); }}; })); return; }
+      var x=hits[0], t=x.t, rent=Number(t.rent)||0, bal=Math.max(0,rent-(Number(t.paid)||0)), amt=Number(a.amount);
+      if(act==='remind'){ if(window.rfRemind&&t.acct){ rfRemind(t.acct); say('Opening the reminder for '+t.name+'.','bot'); } else say('Reminders are not available here.','bot'); return; }
+      if(act==='mark_paid'||(act==='record_payment'&&(a.full||isNaN(amt)||amt<=0)&&a.full!==false&&(a.full||/full|clear|settle/.test(String(a.note||'')))) ){ amt=bal; }
+      if(act==='record_payment'){
+        if(isNaN(amt)||amt<=0){ if(bal<=0&&(Number(t.paid)||0)>=rent&&rent>0&&!a.amount){ say(t.name+' is already fully paid for this month.','bot'); return; } pending={step:st,hit:x,slot:'amount'}; say('How much did '+t.name+' pay?','bot',[{label:'Cancel',fn:function(){ pending=null; say('Okay, cancelled.','bot'); }}]); return; }
+        if(amt>Math.max(rent*3,50000)&&!st.confirmed){ say('That is '+K(amt)+' for rent of '+K(rent)+'. Record it anyway?','bot',[{label:'Yes, record it',fn:function(){ runStep({action:act,args:Object.assign({},a,{_hit:x}),confirmed:true},done); }},{label:'Cancel',fn:function(){ say('Okay, nothing changed.','bot'); }}]); return; }
+        if(bal<=0&&rent>0&&!st.confirmed){ say(t.name+' has already paid the full '+K(rent)+' this month. Record '+K(amt)+' as an advance on next month anyway?','bot',[{label:'Yes, record it',fn:function(){ runStep({action:act,args:Object.assign({},a,{_hit:x}),confirmed:true},done); }},{label:'Cancel',fn:function(){ say('Okay, nothing changed.','bot'); }}]); return; }
+        var via=a.via||'Cash'; recordPayment(x,amt,via,a.note);
+        var p=t.promise; if(p&&!p.kept&&((Number(t.paid)||0)-(Number(p.paid0)||0)>=p.amount*.99||(Number(t.paid)||0)>=rent)) p.kept=true;
+        save(); say('Recorded '+K(amt)+' '+via.toLowerCase()+' from '+t.name+' (unit '+t.unit+', '+x.l.name+'). '+(t.paid>=rent?'Rent is fully paid.':K(Math.max(0,rent-t.paid))+' is still owed.'),'bot',[{label:'Undo',fn:undo}]); if(done) done(); return;
+      }
+      if(act==='mark_paid'){ if(amt<=0){ say(t.name+' is already fully paid.','bot'); return; } recordPayment(x,amt,a.via||'Cash','Marked as paid in full'); save(); say(t.name+' is marked as paid in full ('+K(rent)+').','bot',[{label:'Undo',fn:undo}]); return; }
+      if(act==='promise_payment'){
+        var when=a.date||whenIn(a.when||'');
+        if(!when){ pending={step:st,hit:x,slot:'date'}; say('When will '+t.name.split(' ')[0]+' pay?','bot',[{label:'Today',fn:function(){ pending=null; runStep({action:act,args:Object.assign({},a,{_hit:x,date:iso(new Date())})}); }},{label:'Tomorrow',fn:function(){ pending=null; var d=new Date(); d.setDate(d.getDate()+1); runStep({action:act,args:Object.assign({},a,{_hit:x,date:iso(d)})}); }},{label:'End of month',fn:function(){ pending=null; var d=new Date(); runStep({action:act,args:Object.assign({},a,{_hit:x,date:iso(new Date(d.getFullYear(),d.getMonth()+1,0))})}); }},{label:'Cancel',fn:function(){ pending=null; say('Okay, cancelled.','bot'); }}]); return; }
+        if(isNaN(amt)||amt<=0) amt=bal||rent;
+        t.promise={amount:Math.round(amt),date:when,note:a.note||'',at:new Date().toISOString(),by:(session&&session.name)||'',paid0:Number(t.paid)||0};
+        t.promises=t.promises||[]; t.promises.unshift(Object.assign({},t.promise));
+        try{ rfNotify({kind:'promise',text:((session&&session.name)||'Someone')+' logged: '+t.name+' (unit '+t.unit+') will pay '+K(amt)+' '+nice(when)+'.',data:{acct:t.acct,amount:amt,date:when}}); }catch(e){}
+        save(); say('Noted. '+t.name+' will pay '+K(amt)+' '+nice(when)+'. I will list it under "who promised to pay" and it clears itself when the money is recorded.','bot',[{label:'Undo',fn:undo}]); return;
+      }
+    }
+    if(act==='add_expense'){
+      var d2=can('expense'); if(d2){ say(d2,'bot'); return; }
+      var Ls=scope(), l=a._l||null, q=nm(a.landlord||a.plot||a.text||'');
+      if(!l){ var m=Ls.filter(function(x){ return q&&(nm(x.name).indexOf(q)>=0||(x.plots||[]).some(function(p){ return q.indexOf(nm(p.name))>=0&&nm(p.name); })); }); if(!m.length&&q) m=Ls.filter(function(x){ return nm(x.name).split(' ').some(function(w){ return w.length>2&&(' '+q+' ').indexOf(' '+w+' ')>=0; })||(x.plots||[]).some(function(p){ return nm(p.name)&&(' '+q+' ').indexOf(' '+nm(p.name)+' ')>=0; }); });
+        if(m.length===1) l=m[0]; else if(Ls.length===1) l=Ls[0]; else { say('Which landlord is the '+(a.label||'expense')+' for?','bot',(m.length?m:Ls).slice(0,6).map(function(x){ return {label:x.name,fn:function(){ runStep({action:act,args:Object.assign({},a,{_l:x})}); }}; })); return; } }
+      var amt2=Number(a.amount), label=String(a.label||'').trim()||'Expense';
+      if(isNaN(amt2)||amt2<=0){ say('How much was the '+label.toLowerCase()+'?','bot'); return; }
+      l.expenses=l.expenses||[]; l.expenses.push({id:'e'+Date.now(),label:label.charAt(0).toUpperCase()+label.slice(1),amount:Math.round(amt2),date:new Date().toISOString()});
+      save(); say('Added expense '+label+' ('+K(amt2)+') for '+l.name+'.','bot',[{label:'Undo',fn:undo}]); return;
+    }
+    say('I do not know how to do that yet.','bot');
+  }
+
+  /* ---- listing promises ---- */
+  function promiseList(){
+    var rows=[], today=iso(new Date());
+    allTenants().forEach(function(x){ var p=x.t.promise; if(!p||p.kept) return; var rent=Number(x.t.rent)||0; if((Number(x.t.paid)||0)-(Number(p.paid0)||0)>=p.amount*.99||(Number(x.t.paid)||0)>=rent){ p.kept=true; return; } rows.push({x:x,p:p}); });
+    rows.sort(function(a,b){ return a.p.date<b.p.date?-1:1; });
+    if(!rows.length) return 'Nobody has an open promise to pay right now. Tell me things like "Otieno will pay 3000 on Friday" and I will keep track.';
+    return 'Promised payments ('+rows.length+'):\n'+rows.slice(0,12).map(function(r){ return '• '+r.x.t.name+' (unit '+r.x.t.unit+') '+K(r.p.amount)+' '+nice(r.p.date)+(r.p.date<today?' — overdue, not paid yet':''); }).join('\n');
+  }
+
+  /* ---- what the sentence means ---- */
+  function parse(text){
+    var t=text.trim(); if(!t||QUESTION.test(t)&&!/^(who|which)\b.*(promis|will pay|expected)/i.test(t)) return null;
+    if(/^(who|which)\b.*\b(promis|will pay|expected|said (?:they|he|she))/i.test(t)||/^(?:show|list)\b.*\bpromis/i.test(t)) return {list:true};
+    if(SPENT.test(t)&&!PAID.test(t)&&!PROMISE.test(t)&&!isNaN(amountIn(t))&&/\b(spent|bought|purchased|expense|paid for)\b/i.test(t)){
+      var lb=(t.match(/\b(?:on|for)\s+(?:the\s+|a\s+|some\s+)?(.+?)(?:\s+(?:at|in|to|under)\s+.+)?$/i)||[])[1]||'';
+      lb=lb.replace(/\b(?:ksh?s?|kes)?\s*\d[\d,]*k?\b/ig,'').replace(/\s+/g,' ').trim();
+      return {action:'add_expense',args:{amount:amountIn(t),label:lb||'Expense',text:t}};
+    }
+    var hits=findTenants(t);
+    if(PROMISE.test(t)&&!/\bpaid\b/i.test(t.replace(/will be paid|to be paid/ig,''))&&hits.length)
+      return {action:'promise_payment',args:{tenant:t,amount:amountIn(t),when:t,note:'',_hits:hits}};
+    if(PAID.test(t)&&hits.length){
+      var full=/\b(in full|fully|full rent|whole rent|all of (?:the )?rent|cleared|settled|the rent|his rent|her rent|their rent)\b/i.test(t), amt=amountIn(t);
+      if(isNaN(amt)&&!full) return {action:'record_payment',args:{tenant:t,amount:NaN,via:viaOf(t),_hits:hits}};
+      return {action:'record_payment',args:{tenant:t,amount:amt,via:viaOf(t),full:isNaN(amt)&&full,_hits:hits}};
+    }
+    return null;
+  }
+
+  /* ---- the AI route for sentences it could not read itself ---- */
+  async function askAI(text){
+    if(!window.rfApi) throw new Error('no ai');
+    var T=allTenants().slice(0,300).map(function(x){ return x.t.name+'|'+x.t.unit+'|'+x.l.name+'|rent '+(x.t.rent||0)+'|paid '+(x.t.paid||0); });
+    var now=new Date(), r=await window.rfApi('ai-actions',{body:{text:text,role:role(),today:iso(now),weekday:DW[now.getDay()],tenants:T,landlords:scope().map(function(l){ return l.name; })}});
+    if(r.error||!r.data) throw new Error('ai');
+    return r.data;
+  }
+  var passing=false;
+  function passThrough(inp,text){ passing=true; inp.value=text; ($('#ai-send')||{click(){}}).click(); passing=false; }
+  async function handle(text,inp,echo){
+    if(pending){
+      if(/^(cancel|stop|never ?mind|no)$/i.test(text)){ pending=null; say('Okay, cancelled.','bot'); return; }
+      var p=pending, st=p.step;
+      if(p.slot==='amount'){ var n=amountIn(text); if(!isNaN(n)&&n>0){ pending=null; runStep({action:st.action,args:Object.assign({},st.args,{amount:n,full:false,_hit:p.hit})}); return; } }
+      if(p.slot==='date'){ var dd=whenIn(text); if(dd){ pending=null; runStep({action:st.action,args:Object.assign({},st.args,{date:dd,_hit:p.hit})}); return; } }
+      pending=null;
+    }
+    var r=parse(text);
+    if(r&&r.list){ say(promiseList(),'bot'); return; }
+    if(r){
+      var a=r.args; a._hit=(a._hits&&a._hits.length===1)?a._hits[0]:null; if(a._hits&&a._hits.length>1) a.tenant=text;
+      if(r.action==='add_expense'&&a.label) a.label=a.label.replace(/^(?:the|a|an)\s+/i,'');
+      runStep({action:r.action,args:a}); return;
+    }
+    /* not a plain sentence: let the AI read it, but only when it is about money or tenants in this person's list */
+    var about=findTenants(text).length||/\b(expense|spent|rent|paid|pay|promis|arrears|owes?)\b/i.test(text);
+    if(about&&!QUESTION.test(text)&&window.rfApi){
+      var think=say('Working on it…','bot');
+      try{
+        var out=await askAI(text); if(think) think.remove();
+        var steps=(out.steps||[]).filter(function(s){ return s&&/^(record_payment|mark_paid|promise_payment|add_expense|remind)$/.test(s.action); });
+        if(steps.length){ steps.forEach(function(s){ runStep(s); }); return; }
+        if(out.reply){ say(out.reply,'bot'); return; }
+      }catch(e){ if(think) think.remove(); }
+    }
+    if(echo&&echo.remove) echo.remove();
+    passThrough(inp,text);
+  }
+  function wants(text){
+    if(!role()||role()==='tenant') return false;
+    if(pending) return true;
+    var r=null; try{ r=parse(text); }catch(e){}
+    return !!r;
+  }
+  function intercept(e){
+    if(passing) return;
+    var inp=$('#ai-in'); if(!inp) return;
+    if(e.type==='keydown'){ if(e.target!==inp||e.key!=='Enter') return; }
+    else{ var b=e.target&&e.target.closest&&e.target.closest('#ai-send'); if(!b) return; }
+    var text=(inp.value||'').trim(); if(!text) return;
+    var aiOk=false; try{ aiOk=role()&&role()!=='tenant'&&window.rfApi&&!/^(who|what|which|when|where|why|how|is|are|does|do|did|can|could|should|show|list|tell me|give me|any|go to|open|take me)\b|\?\s*$/i.test(text)&&(findTenants(text).length>0); }catch(e2){}
+    if(!wants(text)&&!aiOk) return;
+    e.stopImmediatePropagation(); e.preventDefault(); inp.value='';
+    var echo=say(text,'me'); handle(text,inp,echo);
+  }
+  document.addEventListener('keydown',intercept,true);
+  document.addEventListener('click',intercept,true);
+  window.rfBotAct={parse:parse,when:whenIn,amount:amountIn,promises:promiseList};
+})();

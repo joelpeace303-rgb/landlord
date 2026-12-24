@@ -168,6 +168,7 @@ style          id=rf-import-css                  shared/assistant/rf-import-css.
 script         id=rf-import-plus                 shared/assistant/rf-import-plus.js
 script         id=rf-invoices                    shared/finance/rf-invoices.js
 script         id=rf-reports                     shared/finance/rf-reports.js
+script         id=rf-botact                      shared/assistant/rf-botact.js
 script         id=rf-actions                     shared/assistant/rf-actions.js
 style          id=rf-forgot-css                  shared/auth/rf-forgot-css.css
 script         id=rf-forgot                      shared/auth/rf-forgot.js
