@@ -5,6 +5,8 @@ function getSystemTheme(){
   catch(e){ return 'light'; }
 }
 function getStoredTheme(){ try{ return localStorage.getItem('rf-theme'); }catch(e){ return null; } }
+function rfSyncFrames(theme){ (function walk(doc){ try{ doc.querySelectorAll('iframe').forEach(function(f){ try{ var d=f.contentDocument; if(!d||!d.documentElement) return; if(d.documentElement.getAttribute('data-theme')!==theme) d.documentElement.setAttribute('data-theme',theme); walk(d); }catch(e){} }); }catch(e){} })(document); }
+function rfSyncFrames(theme){ (function walk(doc){ try{ doc.querySelectorAll('iframe').forEach(function(f){ try{ var d=f.contentDocument; if(!d||!d.documentElement) return; if(d.documentElement.getAttribute('data-theme')!==theme) d.documentElement.setAttribute('data-theme',theme); walk(d); }catch(e){} }); }catch(e){} })(document); }
 function applyTheme(theme, persist=true){
   const root = document.documentElement;
   const first = !root.dataset.rfInit; root.dataset.rfInit = '1';
@@ -19,8 +21,8 @@ function applyTheme(theme, persist=true){
     if(!root.classList.contains('theme-anim')) requestAnimationFrame(()=>root.classList.remove('theme-switching'));
   };
   if(persist){ try{ localStorage.setItem('rf-theme', theme); }catch(e){} }
-  if(first){ swap(); return; }
-  root.classList.add('theme-switching');
+  if(first){ swap(); rfSyncFrames(theme); return; }
+  root.classList.add('theme-switching'); swap(); rfSyncFrames(theme); return;
   // phones and touch screens: swap the colours at once (the slow page-wide colour glide made the toggle lag there)
 //#if app
   if(window.matchMedia && window.matchMedia('(max-width:900px), (pointer:coarse)').matches){ requestAnimationFrame(swap); return; }
@@ -51,7 +53,7 @@ function applyTheme(theme, persist=true){
 }
 function toggleTheme(){
   if(window.event) window.event.stopPropagation();
-  const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
   applyTheme(current==='dark' ? 'light' : 'dark');
 }
 // Follow the OS setting until the user picks a theme themselves

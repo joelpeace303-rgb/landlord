@@ -668,11 +668,6 @@
                         <div class="ev-tile"><div class="l">Occupied units</div><div class="v">${occ}<small> of ${total}</small></div><div class="s">${vac ? vac + ' vacant' : 'Fully let'}</div></div>
                     </div>
                 </section>
-                <div class="ev-scs">
-                    ${sc('', paidN, 'Paid in full', paidN === 1 ? 'tenant settled this month' : 'tenants settled this month')}
-                    ${sc('med', partN, 'Partial', 'tenants part-paid')}
-                    ${sc('high', overN, 'Overdue', 'tenants with nothing paid')}
-                </div>
                 <div class="ev-pcs">
                     <button type="button" class="ev-pc amb go" onclick="switchCaretakerTab('expenses')"><div class="k">${ico.exp}Expenses<em>&rsaquo;</em></div><div class="v">${K(exps)}</div><div class="s">${expN} item${expN === 1 ? '' : 's'} this month</div><div class="ev-bar"><i data-w="${Math.min(100, expPct)}"></i></div><div class="ev-row"><span>Share of rent collected</span><b>${expPct}%</b></div></button>
                     <div class="ev-pc"><div class="k">${ico.dep}Deposits</div><div class="v">${K(dep)}</div><div class="s">${depN} of ${occ} tenant${occ === 1 ? '' : 's'} with a deposit</div><div class="ev-bar"><i data-w="${depPct}"></i></div><div class="ev-row"><span>Deposits recorded</span><b>${depPct}%</b></div></div>

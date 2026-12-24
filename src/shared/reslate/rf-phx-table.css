@@ -1,0 +1,53 @@
+/* Payment History: same table style as the agency Tenants table */
+#tab-history .phx-card{max-width:none;border-radius:24px;border:1px solid rgba(60,60,67,.12)}
+#tab-history .phx-top{padding:18px 22px}
+#tab-history .phx-t b{font-size:17px;font-weight:650}
+#tab-history .phx-n{background:#fff;border:1px solid #E3E3E6;color:#3A3A3C;font-size:12px;padding:3px 10px}
+#tab-history .phx-tbl{min-width:0;table-layout:auto;font-size:14.5px}
+#tab-history .phx-tbl th{background:#E9E9EC;color:#6B6B70;font-size:10.5px;font-weight:700;letter-spacing:.09em;padding:13px 22px}
+#tab-history .phx-tbl td{padding:18px 22px;border-top:1px solid #EDEDF0;font-size:14.5px;font-weight:450;color:#1D1D1F}
+#tab-history .phx-tbl tbody tr{transition:background .15s}
+#tab-history .phx-tbl tbody tr:hover td{background:#FAFAFB}
+#tab-history .phx-per{font-weight:500;font-size:14.5px}
+#tab-history .phx-soft{color:#8A8A90;font-size:14.5px}
+#tab-history .phx-d{font-size:14.5px}
+#tab-history .phx-tbl td small{font-size:11.5px;margin-top:3px}
+#tab-history .phx-acct{font:600 11px ui-monospace,Menlo,Consolas,monospace;padding:5px 9px;border-radius:8px;background:#E8E8EB;color:#5C5C62}
+#tab-history .phx-pd{font-size:14.5px;font-weight:600}
+#tab-history .phx-bar{width:110px;height:5px;margin-top:5px;background:#E4E4E7}
+#tab-history .phx-chip{font-size:12.5px;font-weight:600;padding:5px 12px}
+#tab-history .phx-chip i{width:5px;height:5px}
+@media(max-width:640px){#tab-history .phx-tbl td{padding:15px 14px}#tab-history .phx-tbl th{padding:11px 14px}}
+:root[data-theme="dark"] #tab-history .phx-eye{color:#8E8E93}
+:root[data-theme="dark"] #tab-history .phx-card{background:#1C1C1E;border-color:rgba(255,255,255,.08);box-shadow:none}
+:root[data-theme="dark"] #tab-history .phx-t b{color:#F2F2F4}
+:root[data-theme="dark"] #tab-history .phx-n{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1);color:#D6D6DA}
+:root[data-theme="dark"] #tab-history .phx-tbl th{background:#26262A;color:#98989F}
+:root[data-theme="dark"] #tab-history .phx-tbl td{background:transparent;border-top-color:rgba(255,255,255,.06);color:#EDEDF0}
+:root[data-theme="dark"] #tab-history .phx-tbl tbody tr:hover td{background:rgba(255,255,255,.03)}
+:root[data-theme="dark"] #tab-history .phx-soft{color:#98989F}
+:root[data-theme="dark"] #tab-history .phx-tbl td small{color:#8E8E93}
+:root[data-theme="dark"] #tab-history .phx-acct{background:rgba(255,255,255,.09);color:#B4B4BA}
+:root[data-theme="dark"] #tab-history .phx-pd{color:#F2F2F4}
+:root[data-theme="dark"] #tab-history .phx-bar{background:rgba(255,255,255,.1)}
+:root[data-theme="dark"] #tab-history .phx-bar i{background:#3F9B85}
+:root[data-theme="dark"] #tab-history .phx-bar i.partial,:root[data-theme="dark"] #tab-history .phx-bar i.part{background:#C9923A}
+:root[data-theme="dark"] #tab-history .phx-bar i.lp{background:#D0833A}
+:root[data-theme="dark"] #tab-history .phx-bar i.late{background:#C4543F}
+:root[data-theme="dark"] #tab-history .phx-bar i.due{background:#6B6B70}
+:root[data-theme="dark"] #tab-history .phx-chip{color:#6FD1B0;background:rgba(63,155,133,.16)}
+:root[data-theme="dark"] #tab-history .phx-chip.partial,:root[data-theme="dark"] #tab-history .phx-chip.part{color:#E0AE5C;background:rgba(201,146,58,.16)}
+:root[data-theme="dark"] #tab-history .phx-chip.lp{color:#E49A55;background:rgba(208,131,58,.16)}
+:root[data-theme="dark"] #tab-history .phx-chip.late{color:#E8806E;background:rgba(196,84,63,.16)}
+:root[data-theme="dark"] #tab-history .phx-chip.due{color:#B4B4BA;background:rgba(255,255,255,.08)}
+:root[data-theme="dark"] #tab-history .phx-empty{color:#98989F}
+/* grey diagonal-line texture, same as the agency Tenants panel */
+#tab-history .phx-card{background-color:#E6E6E8;background-image:repeating-linear-gradient(135deg,rgba(29,29,31,.035) 0 2px,transparent 2px 4px)}
+#tab-history .phx-tbl td{background:transparent}
+#tab-history .phx-tbl th{background:#D9D9DC}
+#tab-history .phx-tbl tbody tr:hover td{background:rgba(255,255,255,.4)}
+#tab-history .phx-top{background:none}
+#tab-history .phx-bar{background:rgba(29,29,31,.12)}
+:root[data-theme="dark"] #tab-history .phx-bar{background:rgba(255,255,255,.1)}
+:root[data-theme="dark"] #tab-history .phx-card{background-color:#191919;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)}
+:root[data-theme="dark"] #tab-history .phx-tbl th{background:#242427}

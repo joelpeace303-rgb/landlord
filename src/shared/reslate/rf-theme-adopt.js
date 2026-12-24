@@ -1,0 +1,3 @@
+(function(){function pt(){try{return parent.document.documentElement.getAttribute('data-theme');}catch(e){return null;}}
+function adopt(){var t=pt()||document.documentElement.getAttribute('data-theme')||'dark',r=document.documentElement;if(r.getAttribute('data-theme')!==t)r.setAttribute('data-theme',t);}
+adopt();setInterval(adopt,300);addEventListener('focus',adopt);document.addEventListener('visibilitychange',adopt);})();

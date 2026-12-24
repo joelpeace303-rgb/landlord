@@ -15,6 +15,11 @@ style          id=ev-css                         shared/reslate/ev-css.css
 style          id=evt-css                        shared/reslate/evt-css.css
 style          -                                 shared/reslate/expense-composer-popup.portal.css
 script         -                                 shared/reslate/expense-composer.portal.js
+style          id=rf-ct-polish                   shared/reslate/rf-ct-polish.css
+style          id=rf-tn-dark                     shared/reslate/rf-tn-dark.css
+style          id=rf-phx-table                   shared/reslate/rf-phx-table.css
+ws             '\n\n'
+style          id=rf-tn-texture                  shared/reslate/rf-tn-texture.css
 html           shared/reslate/markup/body-open.html
 html           tenant/reslate/markup/view-plots.html
 html           tenant/reslate/markup/view-units.html
@@ -40,4 +45,10 @@ script         id=rs-ui2-js                      shared/reslate/rs-ui2-js.js
 style          id=rs-ov-css                      shared/reslate/rs-ov-css.css
 style          id=rs-ov2-css                     shared/reslate/rs-ov2-css.css
 script-inline  -                                 shared/reslate/expense-composer-init.portal.js
+ws             ''
+script-inline  id=rf-theme-adopt                 shared/reslate/rf-theme-adopt.js
+style-inline   id=rfcal-css                      shared/v23/rfcal.css
+script         id=rfcal-js                       shared/v23/rfcal.js
+script         id=rf-bills-month                 shared/reslate/rf-bills-month.js
+ws             '\n'
 html           shared/reslate/markup/end.portal.html

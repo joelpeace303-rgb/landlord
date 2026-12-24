@@ -551,7 +551,6 @@
 //#endif
   }
   function openPreview(L,t){
-    try{ if(window.rsPreviewTenant&&window.rsPreviewTenant(L.id,t.acct)) return; }catch(e){ console.warn(e); }
     var old=$('#rfTpPrev'); if(old) old.remove();
     var d=document.createElement('div'); d.id='rfTpPrev';
 //#if app
@@ -584,7 +583,11 @@
     fill(); selL.onchange=function(){ acct=null; fill(); };
     var cur=function(){ var L=DATA.landlords.find(function(l){ return l.id===selL.value; }); return {L:L,t:(L.tenants||[])[+selT.value]}; };
     $('#tpX',b).onclick=b.close;
-    $('#tpPv',b).onclick=function(){ var c=cur(); if(!c.t){ msg('Choose a tenant.'); return; } b.close(); openPreview(c.L,c.t); };
+//#if app
+    $('#tpPv',b).onclick=function(){ var c=cur(); if(!c.t){ msg('Choose a tenant.'); return; } b.close(); if(window.rfTpOpen&&c.t.acct) rfTpOpen(c.L.id,c.t.acct); else openPreview(c.L,c.t); };
+//#else
+    $('#tpPv',b).onclick=function(){ var c=cur(); if(!c.t){ msg('Choose a tenant.'); return; } b.close(); rfTpSwap(c.L,c.t); };
+//#endif
     $('#tpGo',b).onclick=async function(){
       var c=cur(), email=($('#tpE',b).value||'').trim().toLowerCase(), pass=$('#tpP',b).value;
       if(!c.t){ msg('Choose a tenant.'); return; } if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg('Enter a valid email address.'); return; } if(pass.length<8){ msg('The password needs at least 8 characters.'); return; }

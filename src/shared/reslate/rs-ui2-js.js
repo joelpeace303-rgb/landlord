@@ -28,7 +28,7 @@
     var go=function(){ try{ parent.toggleTheme(); }catch(e){ try{ parent.postMessage({rs:'theme'},'*'); }catch(x){} } };
     sw.addEventListener('click',function(e){ e.stopPropagation(); go(); });
     sw.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
-    var sync=function(){ var dk=document.documentElement.getAttribute('data-theme')==='dark'; sw.classList.toggle('dark',dk); sw.setAttribute('aria-checked',dk?'true':'false'); };
+    var sync=function(){ var _t=document.documentElement.getAttribute('data-theme'); var dk=_t?_t==='dark':true; sw.classList.toggle('dark',dk); sw.setAttribute('aria-checked',dk?'true':'false'); };
     sync(); new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     var viewId=C.mode==='tenant'?'view-portal':'view-caretaker';
     var place=function(){

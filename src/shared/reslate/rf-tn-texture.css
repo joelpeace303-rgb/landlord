@@ -1,0 +1,4 @@
+/* all tenant pages: grey diagonal-line cards, like the agency Tenants panel */
+.portal-tab .shadow-soft.bg-white{background-color:#E6E6E8!important;background-image:repeating-linear-gradient(135deg,rgba(29,29,31,.035) 0 2px,transparent 2px 4px)!important}
+:root[data-theme="dark"] .portal-tab .shadow-soft.bg-white{background-color:#191919!important;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)!important}
+html:root[data-theme="dark"] .portal-tab .shadow-soft.bg-white,html:root[data-theme="dark"] #tab-home .grid>button,html:root[data-theme="dark"] #tab-home .shadow-soft{background-color:#19191B!important;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)!important}

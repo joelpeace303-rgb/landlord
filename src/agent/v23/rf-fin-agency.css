@@ -1,0 +1,46 @@
+.fa-sub{color:var(--ink-soft);font-size:14px;margin:-14px 0 16px}
+.fa-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.fa-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:start}
+.fa-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(20,25,40,.04)}
+.fa-stat{padding:18px 20px 0;display:flex;flex-direction:column;min-height:132px}
+.fa-stat .l{font-size:13.5px;color:var(--ink-soft);font-weight:500}
+.fa-stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px;line-height:1.1}
+.fa-stat .s{font-size:12.5px;color:var(--ink-soft)}
+.fa-stat .f{margin-top:auto;padding:11px 0 13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:7px;margin-top:14px}
+.fa-stat .f svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fa-stat .f.up{color:var(--teal-ink)}.fa-stat .f.warn{color:#B7791F}
+:root[data-theme="dark"] .fa-stat .f.warn{color:#E0AE5C}
+.fa-cash{padding:20px 22px 16px;margin-bottom:16px}
+.fa-cash h3,.fa-bk h3{margin:0;font-size:16px;font-weight:650;color:var(--ink)}
+.fa-cash-in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:center;margin:14px 0 12px}
+.fa-donut{position:relative;width:240px;height:240px;margin:0 auto}
+.fa-donut svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 6px 14px rgba(63,168,138,.18))}
+.fa-donut circle{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.fa-donut .tr{stroke:var(--line);opacity:.6}
+.fa-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fa-dc b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.01em}.fa-dc>span{font-size:12.5px;color:var(--ink-soft)}
+.fa-bars{display:flex;flex-direction:column;gap:20px}
+.fa-br .h{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--ink);font-weight:500}
+.fa-br .h i{width:9px;height:9px;border-radius:50%;flex:none}
+.fa-br .h .a{margin-left:auto;font-weight:600}.fa-br .h .p{width:52px;text-align:right;color:var(--ink-soft);font-weight:500}
+.fa-br .t{height:7px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.fa-br .t b{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fa-foot{border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--ink-soft)}
+.fa-bk{overflow:hidden}
+.fa-bk .hd{display:flex;align-items:center;gap:12px;padding:18px 20px 14px}
+.fa-bk .ic{width:30px;height:30px;flex:none;display:grid;place-items:center}
+.fa-bk .ic svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fa-bk .hd small{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px}
+.fa-bk .ok{margin-left:auto;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(63,168,138,.14);color:var(--teal-ink);white-space:nowrap}
+.fa-row{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.fa-row i.d{width:8px;height:8px;border-radius:50%;flex:none}
+.fa-row .m{width:34%;max-width:210px;height:5px;border-radius:99px;background:var(--line);margin-left:auto;overflow:hidden;flex:none}
+.fa-row .m b{display:block;height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fa-row .a{min-width:96px;text-align:right;font-weight:500;margin-left:auto}
+.fa-row .m+.a{margin-left:0}
+.fa-row.tot{background:var(--panel-2);font-weight:700;font-size:15px;padding:14px 20px}
+.fa-row.tot .a{margin-left:auto;font-weight:700}
+.fa-click{cursor:pointer;transition:box-shadow .2s,transform .2s}.fa-click:hover{box-shadow:0 10px 26px -14px rgba(20,25,40,.25)}
+.fa-inc .hd{padding:16px 20px 8px;font-size:16px;font-weight:650;color:var(--ink)}
+@media(max-width:1000px){.fa-grid3,.fa-grid2{grid-template-columns:1fr}.fa-cash-in{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.fa-stat .v{font-size:26px}.fa-row .m{display:none}.fa-row .a{margin-left:auto}.fa-donut{width:210px;height:210px}}

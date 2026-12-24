@@ -1,0 +1,41 @@
+/* ===== Tenant portal: Apple-style dark mode ===== */
+:root[data-theme="dark"]{--ap-blue:#0A84FF;--ap-blue-ink:#64B5FF;--ap-green-ink:#5EE07F;--ap-orange-ink:#FFB340;--ap-teal-ink:#5AD1E6;--ap-sec:rgba(235,235,245,.62);--ap-ter:rgba(235,235,245,.38);--ap-hair:rgba(255,255,255,.075);--ap-elev:#1C1C1E;--ap-elev2:#232326}
+:root[data-theme="dark"] #desktop-page-title{font-size:30px;letter-spacing:-.035em;font-weight:700;line-height:1.1}
+:root[data-theme="dark"] #desktop-page-subtitle{color:var(--ap-sec)!important;font-size:14px}
+:root[data-theme="dark"] #view-portal header .rounded-full.bg-white,:root[data-theme="dark"] #desktop-status-pill{color:var(--ap-sec)!important}
+:root[data-theme="dark"] #view-portal .inline-flex.rounded-full.bg-white{background:rgba(255,255,255,.06)!important;border:1px solid var(--ap-hair)!important;box-shadow:none!important;backdrop-filter:saturate(180%) blur(20px)}
+/* hero */
+/* hero: same look as light mode, just dimmer in dark mode */
+:root[data-theme="dark"] #tab-home>div:first-child{background:linear-gradient(135deg,#0D1630 0%,#121E3D 55%,#1B2E57 100%)!important;box-shadow:0 18px 36px -26px rgba(0,0,0,.8)!important}
+:root[data-theme="dark"] #tab-home>div:first-child>div:first-of-type{opacity:.25}
+:root[data-theme="dark"] #pay-rent-primary-btn{filter:brightness(.84) saturate(.92);box-shadow:none}
+:root[data-theme="dark"] #tab-home>div:first-child button:not(#pay-rent-primary-btn){filter:brightness(.9)}
+:root[data-theme="dark"] #rent-status-badge{filter:brightness(.9)}
+:root[data-theme="dark"] #tab-home .grid>button:hover{background:#202023!important}
+/* quick actions */
+:root[data-theme="dark"] #tab-home .grid>button{background:var(--ap-elev)!important;border:1px solid var(--ap-hair)!important;border-radius:24px!important;box-shadow:none!important;padding:20px!important;transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s,border-color .2s}
+:root[data-theme="dark"] #tab-home .grid>button:hover{background:var(--ap-elev2)!important;border-color:rgba(255,255,255,.14)!important;transform:translateY(-3px)!important}
+:root[data-theme="dark"] #tab-home .grid>button>div:first-child{width:46px;height:46px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+:root[data-theme="dark"] #tab-home .grid>button>div:first-child svg{width:22px;height:22px}
+:root[data-theme="dark"] #tab-home .grid>button:nth-child(1)>div:first-child{background:rgba(10,132,255,.16)!important;color:var(--ap-blue-ink)!important}
+:root[data-theme="dark"] #tab-home .grid>button:nth-child(2)>div:first-child{background:rgba(255,159,10,.16)!important;color:var(--ap-orange-ink)!important}
+:root[data-theme="dark"] #tab-home .grid>button:nth-child(3)>div:first-child{background:rgba(48,209,88,.16)!important;color:var(--ap-green-ink)!important}
+:root[data-theme="dark"] #tab-home .grid>button:nth-child(4)>div:first-child{background:rgba(64,200,224,.16)!important;color:var(--ap-teal-ink)!important}
+:root[data-theme="dark"] #tab-home .grid>button .text-sm{font-size:15px;font-weight:600;letter-spacing:-.01em}
+:root[data-theme="dark"] #tab-home .grid>button>div:last-child>div:last-child{color:var(--ap-sec)!important;font-weight:500}
+:root[data-theme="dark"] #tab-home .grid>button #home-utilities-total{color:var(--ap-blue-ink)!important}
+:root[data-theme="dark"] #tab-home .grid>button #home-receipt-count{color:var(--ap-green-ink)!important}
+/* notices */
+:root[data-theme="dark"] #tab-home>div:last-child{background:var(--ap-elev)!important;border:1px solid var(--ap-hair)!important;border-radius:28px!important;box-shadow:none!important}
+:root[data-theme="dark"] #tab-home>div:last-child h2{font-size:19px;letter-spacing:-.02em}
+:root[data-theme="dark"] #tab-home>div:last-child p{color:var(--ap-sec)!important}
+:root[data-theme="dark"] #tab-home>div:last-child span.rounded-full{background:rgba(255,255,255,.08)!important;color:var(--ap-sec)!important}
+:root[data-theme="dark"] #tenant-notices-list>*{background:rgba(255,255,255,.045)!important;border:1px solid var(--ap-hair)!important;border-radius:18px!important;color:var(--ap-sec)}
+/* other tenant tabs: same hairline cards, no heavy shadows */
+:root[data-theme="dark"] #view-portal main .bg-white{border:1px solid var(--ap-hair)!important;box-shadow:none!important}
+:root[data-theme="dark"] #view-portal main .bg-surface{background:rgba(255,255,255,.045)!important}
+:root[data-theme="dark"] #view-portal main .text-ink-muted{color:var(--ap-sec)!important}
+@keyframes tnUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+:root[data-theme="dark"] #tab-home>*{animation:tnUp .6s cubic-bezier(.16,1,.3,1) both}
+:root[data-theme="dark"] #tab-home>*:nth-child(2){animation-delay:.07s}:root[data-theme="dark"] #tab-home>*:nth-child(3){animation-delay:.14s}
+@media (prefers-reduced-motion:reduce){:root[data-theme="dark"] #tab-home>*{animation:none}}

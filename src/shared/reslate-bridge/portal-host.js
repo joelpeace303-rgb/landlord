@@ -16,8 +16,8 @@
   addEventListener('storage',function(e){ if(e.key==='rf_data'){ pull(); try{ if(window.rfSyncSoon) rfSyncSoon(); }catch(x){} } });
 
   function close(){
-    var h=document.getElementById('rfPortalHost'); if(!h) return false;
-    h.remove(); try{ localStorage.removeItem(KEY); localStorage.removeItem('rf_child_session'); }catch(e){}
+    var h=document.getElementById('rfPortalHost'); if(!h) return false; var _pt=null; try{ _pt=h.querySelector('iframe').contentDocument.documentElement.getAttribute('data-theme'); }catch(x){}
+    h.id='rfPortalHostOut'; h.classList.remove('rf-show'); setTimeout(function(){ try{ h.remove(); }catch(x){} },420); try{ localStorage.removeItem(KEY); localStorage.removeItem('rf_child_session'); }catch(e){}
     pull(); put('rf_data',DATA.landlords);
     try{ accounts=get('rf_accounts')||[]; applyTheme(localStorage.getItem('rf-theme')||'dark'); }catch(e){}
     return true;
@@ -31,13 +31,17 @@
     if(preview){
       var l=DATA.landlords.filter(function(x){return x.id===s.landlordId;})[0]||{};
       var bar=document.createElement('div'); bar.className='bar';
-      var t=document.createElement('span'); t.textContent='Viewing '+(s.role==='tenant'?(s.name||'tenant'):(l.name||'landlord'))+' \u00b7 '+s.role+' portal';
+      var t=document.createElement('span'); t.textContent='Viewing '+(s.tenantName||l.name||'landlord')+' \u00b7 '+s.role+' portal';
       var b=document.createElement('button'); b.type='button'; b.textContent='Back to agency';
       b.onclick=function(){ close(); try{ enterApp(); if(s.landlordId) renderLandlordDrilldown(s.landlordId); }catch(e){ console.warn(e); } };
       bar.appendChild(t); bar.appendChild(b); h.appendChild(bar);
     }
     var f=document.createElement('iframe'); f.title='Landlord, caretaker and tenant portal'; f.allow='clipboard-write; microphone';
-    f.style.visibility='hidden'; h.appendChild(f); document.body.appendChild(h);
+    var ld=document.createElement('div'); ld.className='rf-ld'; ld.innerHTML='<i></i><span>Opening '+(s.role==='caretaker'?'caretaker':s.role==='tenant'?'tenant':'landlord')+' portal\u2026</span>'; h.appendChild(ld);
+    h.appendChild(f); document.body.appendChild(h);
+    var shown=false; function reveal(){ if(shown) return; shown=true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('rf-ready'); }); }); setTimeout(function(){ try{ ld.remove(); }catch(x){} },900); }
+    void h.offsetWidth; requestAnimationFrame(function(){ h.classList.add('rf-show'); });
+    setTimeout(reveal,6000);
     f.addEventListener('load',function(){
       var w=f.contentWindow; if(!w||typeof w.enterApp!=='function') return;
       try{
@@ -46,7 +50,8 @@
         var out=w.signOut;
         w.signOut=function(){ out.apply(w,arguments); close(); if(preview){ enterApp(); } else { signOut(); } };
       }catch(e){ console.warn(e); }
-      f.style.visibility='visible';
+      try{ var _mt=document.documentElement.getAttribute('data-theme'); if(_mt&&w&&w.applyTheme&&w.document.documentElement.getAttribute('data-theme')!==_mt) w.applyTheme(_mt,false); }catch(x){}
+      setTimeout(reveal,120);
     });
     source().then(function(html){ f.srcdoc=html; }).catch(function(e){ console.warn(e); close(); alert('This browser cannot open the portal. Please update it.'); });
   }
@@ -59,17 +64,18 @@
   };
   /* the agency's "Landlord portal" and "Caretaker portal" buttons */
   window.rfViewAs=function(id,as,acct){
-    if(!session||session.role!=='agent') return;
+    if(!session||(session.role!=='agent'&&session.role!=='finance')) return;
     var l=DATA.landlords.filter(function(x){return x.id===id;})[0]; if(!l) return;
-    if(as==='tenant'){
-      var t=(l.tenants||[]).filter(function(x){return String(x.acct)===String(acct);})[0]; if(!t) return;
-      if(window.rsPreviewTenant&&window.rsPreviewTenant(id,t.acct)) return;
-      open({role:'tenant',landlordId:id,name:t.name,email:'',phone:'',agencyName:'',viewAs:true,demo:true,demoAcct:t.acct});
-      return;
-    }
+    if(as==='tenant'&&acct){ var tn=(l.tenants||[]).filter(function(x){return x.acct===acct;})[0]; if(!tn) return;
+      open({role:'tenant',landlordId:id,name:tn.name,tenantName:tn.name,demo:true,demoAcct:acct,email:'',phone:'',agencyName:'',viewAs:true}); return; }
     var role=as==='caretaker'?'caretaker':'landlord';
     open({role:role,landlordId:id,name:role==='caretaker'?'Caretaker':l.name,email:'',phone:'',agencyName:'',viewAs:true});
   };
+  /* the agency's "Tenant portal" button opens the same tenant portal a tenant sees */
+  var oTpOpen=window.rfTpOpen;
+  window.rfTpOpen=function(lid,acct){ if(session&&(session.role==='agent'||session.role==='finance')) window.rfViewAs(lid,'tenant',acct); else if(oTpOpen) oTpOpen(lid,acct); };
+  /* get the portal source ready while the app is idle, so opening it is instant */
+  addEventListener('load',function(){ var warm=function(){ try{ source().catch(function(){}); }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(warm,{timeout:2500}); else setTimeout(warm,1200); });
   /* on each landlord's page the agent can open any tenant's own portal */
   (function(){
     var o=window.renderLandlordDrilldown; if(typeof o!=='function') return;

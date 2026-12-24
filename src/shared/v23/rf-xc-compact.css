@@ -1,0 +1,14 @@
+.exp-dd-menu.xc-menu{width:min(300px,calc(100vw - 24px))!important;border-radius:18px}
+.xc-menu .xc-body{padding:10px 10px 9px}
+.xc-menu .xc-quick{gap:6px;margin-bottom:9px}
+.xc-menu .xc-q{min-height:28px;font-size:12px;border-radius:99px}
+.xc-menu .xc-yr{margin-bottom:8px;gap:6px}
+.xc-menu .xc-yt b{font-size:15px}.xc-menu .xc-yt small{font-size:10.5px}
+.xc-menu .xc-nav{width:26px;height:26px}.xc-menu .xc-nav svg{width:14px;height:14px}
+.xc-menu .xc-grid{gap:5px}
+.xc-menu .xc-m{min-height:42px;border-radius:11px;gap:1px}
+.xc-menu .xc-n{font-size:12.5px}.xc-menu .xc-v{font-size:10px;min-height:12px}
+.xc-menu .xc-m.now::after{top:5px;right:7px;width:5px;height:5px}
+.xc-menu .xc-foot{margin-top:8px;font-size:10px}
+.xc-menu .exp-dd-head{padding-top:8px;padding-bottom:6px}.xc-menu .exp-dd-head b{font-size:13px}
+@media(max-width:640px){.exp-dd-menu.xc-menu{width:auto!important;border-radius:20px 20px 0 0}.xc-menu .xc-m{min-height:46px}}

@@ -43,6 +43,8 @@ script-inline  -                                 shared/boot/theme-from-storage.
 html           shared/markup/head-fonts.html
 style          id=human-type                     shared/boot/human-type.css
 style          id=collections-hover              shared/properties/collections-hover.css
+html           shared/markup/head-icon.html
+style-inline   id=rf-ct-nocards                  caretaker/v23/rf-ct-nocards.portal.css
 html           shared/markup/head-end-body-open.html
 html           shared/markup/auth-screen.html
 html           shared/markup/app-shell.html
@@ -426,4 +428,13 @@ style          id=rf-ct-rent-fix                 caretaker/caretaker/rf-ct-rent-
 script         id=rf-ct-rent-fix-js              caretaker/caretaker/rf-ct-rent-fix-js.portal.js
 script         id=rf-tqa-plus                    tenant/tenant-portal/rf-tqa-plus.portal.js
 style-inline   id=rf-brand                       shared/theme-and-motion/rf-brand.portal.css
+ws             ''
+style          id=rf-chips-light                 shared/v23/rf-chips-light.css
+style-inline   id=rfcal-css                      shared/v23/rfcal.css
+script         id=rfcal-js                       shared/v23/rfcal.js
+style          id=rf-xc-compact                  shared/v23/rf-xc-compact.css
+script         id=rf-tp-swap                     tenant/tenant-portal/rf-tp-swap.portal.js
+style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css
+script         id=rf-tenhero-js                  shared/v23/rf-tenhero.js
+ws             '\n'
 html           shared/markup/end.html

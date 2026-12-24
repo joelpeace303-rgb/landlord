@@ -408,4 +408,13 @@ ws             '\n\n'
 style          -                                 shared/reslate-bridge/portal-host.css
 script-inline  type=text/plain,id=rfPortalSrc    shared/reslate-bridge/rfPortalSrc.txt
 script         -                                 shared/reslate-bridge/portal-host.js
+script         id=rf-agency-tenants              agent/v23/rf-agency-tenants.js
+style          id=rf-chips-light                 shared/v23/rf-chips-light.css
+style-inline   id=rfcal-css                      shared/v23/rfcal.css
+script         id=rfcal-js                       shared/v23/rfcal.js
+style          id=rf-xc-compact                  shared/v23/rf-xc-compact.css
+style          id=rf-fin-agency-css              agent/v23/rf-fin-agency.css
+script         id=rf-fin-agency-js               agent/v23/rf-fin-agency.js
+style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css
+script         id=rf-tenhero-js                  shared/v23/rf-tenhero.js
 html           shared/markup/end.html

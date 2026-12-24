@@ -1,0 +1,88 @@
+/* ===== Caretaker portal polish ===== */
+#ev-root{container-type:inline-size;container-name:ev;display:flex;flex-direction:column;gap:16px}
+@keyframes evUp{from{opacity:0;transform:translate3d(0,16px,0) scale(.99)}to{opacity:1;transform:none}}
+@keyframes evPop{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+.ev-hero{padding:30px 32px;gap:34px;box-shadow:0 18px 40px -22px rgba(14,60,52,.65),inset 0 1px 0 rgba(255,255,255,.18);animation:evUp .65s cubic-bezier(.16,1,.3,1) both}
+.ev-hero::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ev-left{flex:0 0 260px}
+.ev-gnum b{font-size:26px}
+.ev-title{font-size:19px}
+.ev-badge{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16)}
+.ev-tiles{gap:12px}
+.ev-tile{container-type:inline-size;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;transition:transform .25s ease,background .25s ease;animation:evPop .6s cubic-bezier(.16,1,.3,1) both}
+.ev-tile:nth-child(1){animation-delay:.12s}.ev-tile:nth-child(2){animation-delay:.18s}.ev-tile:nth-child(3){animation-delay:.24s}.ev-tile:nth-child(4){animation-delay:.3s}
+.ev-tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.ev-tile .l{font-size:10.5px;letter-spacing:.1em;line-height:1.35;opacity:.9}
+.ev-tile .v{margin-top:10px;font-size:clamp(16px,11.5cqw,28px);line-height:1.1}
+.ev-tile .v small{font-size:.55em}
+.ev-tile .s{font-size:12px;opacity:.9}
+@container ev (max-width:1099px){
+  .ev-tiles{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:380px}
+}
+/* large screens: fill the width, scale everything up */
+@container ev (min-width:1100px){
+  .ev-hero{padding:40px 44px;gap:48px;flex-wrap:nowrap}
+  .ev-left{flex:0 0 330px}
+  .ev-gauge{width:300px}
+  .ev-gnum b{font-size:32px}.ev-gnum span{font-size:13.5px}
+  .ev-title{font-size:22px}.ev-sub{font-size:14px}
+  .ev-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1 1 0}
+  .ev-tile{min-height:140px;padding:22px 26px}
+  .ev-tile .l{font-size:11.5px}
+  .ev-tile .v{font-size:clamp(18px,9cqw,40px);margin-top:12px}
+  .ev-tile .s{font-size:13px}
+  .ev-pcs{gap:18px}
+  .ev-pc{min-height:210px;padding:26px 28px}
+  .ev-pc .k{font-size:12.5px}
+  .ev-pc .v{font-size:40px}
+  .ev-pc .s{font-size:14px}
+  .ev-bar{height:8px}.ev-row{font-size:14px}
+}
+@container ev (min-width:1500px){
+  .ev-tile{min-height:160px}.ev-pc{min-height:230px}
+  .ev-left{flex-basis:370px}.ev-gauge{width:330px}
+}
+@container ev (max-width:640px){
+  .ev-hero{padding:22px 18px;gap:22px}
+  .ev-left{flex:1 1 100%}
+  .ev-tiles{flex-basis:100%;gap:10px}
+  .ev-tile{min-height:104px;padding:14px}
+}
+.ev-pcs{gap:14px}
+.ev-pc{min-height:156px;display:flex;flex-direction:column;box-shadow:0 14px 30px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;animation:evUp .65s cubic-bezier(.16,1,.3,1) both}
+.ev-pc:nth-child(1){animation-delay:.2s}.ev-pc:nth-child(2){animation-delay:.28s}.ev-pc:nth-child(3){animation-delay:.36s}
+.ev-pc .ev-bar{margin-top:auto}.ev-pc .ev-row{margin-top:10px}
+.ev-pc .s{margin-bottom:12px}
+.ev-pc .k{opacity:.95}
+.ev-pc.go:hover{transform:translateY(-4px);box-shadow:0 24px 40px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2)}
+.ev-pc.go .k em{transition:transform .25s ease}.ev-pc.go:hover .k em{transform:translateX(4px);opacity:1}
+.ev-pc .v{font-size:30px}
+@container ev (max-width:700px){.ev-pcs{grid-template-columns:1fr}.ev-pc{min-height:0}}
+/* page header */
+#caretaker-page-title{font-size:30px!important;letter-spacing:-.03em!important;line-height:1.1}
+#caretaker-page-subtitle{font-size:14px!important;opacity:.8}
+.caretaker-tab{animation:evPop .45s cubic-bezier(.16,1,.3,1) both}
+/* buttons: softer press and hover */
+button{-webkit-tap-highlight-color:transparent}
+.ev-btn,.ev-chip{transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.ev-btn:hover,.ev-chip:hover{transform:translateY(-1px)}
+.ev-btn:active,.ev-chip:active{transform:scale(.97)}
+.ev-card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s}
+.ev-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(0,0,0,.7);border-color:rgba(94,211,168,.35)}
+.ev-search:focus{box-shadow:0 0 0 4px rgba(46,107,98,.22)}
+/* calmer lighting: darker gradient ends, softer glare, subtler glass */
+.ev-hero,.ev-pc:not(.amb){background:linear-gradient(135deg,#183F3A 0%,#235A52 45%,#2F7165 80%,#3F8576 100%)}
+.ev-pc.amb{background:linear-gradient(135deg,#4A3314 0%,#6A4A21 50%,#8A6230 100%)}
+.ev-hero::before,.ev-pc::before{background:radial-gradient(320px 190px at 88% -25%,rgba(255,255,255,.07),transparent 62%),radial-gradient(240px 170px at -10% 120%,rgba(255,255,255,.03),transparent 60%)}
+.ev-hero{box-shadow:0 16px 34px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+.ev-hero::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ev-pc{box-shadow:0 12px 26px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.ev-pc.go:hover{box-shadow:0 20px 36px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.ev-tile{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+.ev-tile:hover{background:rgba(255,255,255,.08)}
+.ev-badge{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
+.ev-trk{stroke:rgba(255,255,255,.18)}
+.ev-val{stroke:rgba(255,255,255,.92)}
+.ev-gnum span,.ev-sub,.ev-tile .s,.ev-pc .s{color:rgba(255,255,255,.78)}
+.ev-bar{background:rgba(255,255,255,.14)}.ev-bar i{background:rgba(255,255,255,.9)}
+@media (prefers-reduced-motion:reduce){.ev-hero,.ev-tile,.ev-pc,.caretaker-tab{animation:none!important}.ev-tile,.ev-pc,.ev-card{transition:none!important}}
