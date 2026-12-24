@@ -436,5 +436,7 @@ style          id=rf-xc-compact                  shared/v23/rf-xc-compact.css
 script         id=rf-tp-swap                     tenant/tenant-portal/rf-tp-swap.portal.js
 style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css
 script         id=rf-tenhero-js                  shared/v23/rf-tenhero.js
-ws             '\n'
+style          id=rf-botplus-css                 shared/v28/rf-botplus.css
+script         id=rf-botplus-js                  shared/v28/rf-botplus.js
+ws             '\n\n'
 html           shared/markup/end.html

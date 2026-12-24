@@ -1,7 +1,7 @@
 /* ---------- demo data ---------- */
 const DATA = {
   landlords: [
-    { id:'l1', name:'Wanjiru Kamau', phone:'0723510969', plots:[{id:'l1p1',name:'Kamau Gardens',houses:3,county:'Kiambu'},{id:'l1p2',name:'Riverside Court',houses:3,county:'Nairobi'}], commissionRate:0.10, caretakerRate:0.03,
+    { id:'l1', name:'Wanjiru Kamau', phone:'0723510969', paybill:'400222', plots:[{id:'l1p1',name:'Kamau Gardens',houses:3,county:'Kiambu'},{id:'l1p2',name:'Riverside Court',houses:3,county:'Nairobi'}], commissionRate:0.10, caretakerRate:0.03,
       expenses: [
         {id:'l1e1', label:'Water', amount:1800},
         {id:'l1e2', label:'Garbage collection', amount:1200},
@@ -48,7 +48,7 @@ const DATA = {
           {month:'Jun 2026', due:13000, paid:13000, status:'paid', date:'Jun 3'},
         ]},
     ]},
-    { id:'l2', name:'Daniel Mwangi', phone:'0734445987', plots:[{id:'l2p1',name:'Mwangi Heights',houses:2,county:'Nyeri'},{id:'l2p2',name:'Mwangi Annex',houses:2,county:'Nyeri'}], commissionRate:0.08, caretakerRate:0.025,
+    { id:'l2', name:'Daniel Mwangi', phone:'0734445987', paybill:'497686', plots:[{id:'l2p1',name:'Mwangi Heights',houses:2,county:'Nyeri'},{id:'l2p2',name:'Mwangi Annex',houses:2,county:'Nyeri'}], commissionRate:0.08, caretakerRate:0.025,
       expenses: [
         {id:'l2e1', label:'Water', amount:1500},
         {id:'l2e2', label:'Garbage collection', amount:900},
@@ -80,7 +80,7 @@ const DATA = {
           {month:'Jun 2026', due:14000, paid:14000, status:'paid', date:'Jun 12'},
         ]},
     ]},
-    { id:'l3', name:'Grace Njoroge', phone:'0722715596', plots:[{id:'l3p1',name:'Njoroge Place',houses:5,county:"Murang'a"}], commissionRate:0.12, caretakerRate:0.03,
+    { id:'l3', name:'Grace Njoroge', phone:'0722715596', paybill:'550155', plots:[{id:'l3p1',name:'Njoroge Place',houses:5,county:"Murang'a"}], commissionRate:0.12, caretakerRate:0.03,
       expenses: [
         {id:'l3e1', label:'Water', amount:2000},
         {id:'l3e2', label:'Garbage collection', amount:1400},
@@ -112,7 +112,7 @@ const DATA = {
           {month:'Jun 2026', due:11500, paid:8000, status:'partial', date:'Jun 22'},
         ]},
     ]},
-    { id:'l4', name:'Peter Otieno', phone:'0721546865', plots:[{id:'l4p1',name:'Otieno Villas',houses:4,county:'Kisumu'},{id:'l4p2',name:'Lakeview Apartments',houses:5,county:'Kisumu'},{id:'l4p3',name:'Otieno Court',houses:3,county:'Homa Bay'}], commissionRate:0.09, caretakerRate:0.03,
+    { id:'l4', name:'Peter Otieno', phone:'0721546865', paybill:'477956', plots:[{id:'l4p1',name:'Otieno Villas',houses:4,county:'Kisumu'},{id:'l4p2',name:'Lakeview Apartments',houses:5,county:'Kisumu'},{id:'l4p3',name:'Otieno Court',houses:3,county:'Homa Bay'}], commissionRate:0.09, caretakerRate:0.03,
       expenses: [
         {id:'l4e1', label:'Water', amount:2600},
         {id:'l4e2', label:'Garbage collection', amount:1600},
@@ -181,7 +181,7 @@ const DATA = {
           {month:'Jun 2026', due:10000, paid:5000, status:'partial', date:'Jun 17'},
         ]},
     ]},
-    { id:'l5', name:'Mary Wambui', phone:'0768202512', plots:[{id:'l5p1',name:'Wambui Estate',houses:6,county:'Nakuru'}], commissionRate:0.1, caretakerRate:0.025,
+    { id:'l5', name:'Mary Wambui', phone:'0768202512', paybill:'536086', plots:[{id:'l5p1',name:'Wambui Estate',houses:6,county:'Nakuru'}], commissionRate:0.1, caretakerRate:0.025,
       expenses: [
         {id:'l5e1', label:'Water', amount:1400},
         {id:'l5e2', label:'Garbage collection', amount:900},
@@ -219,7 +219,7 @@ const DATA = {
           {month:'Jun 2026', due:9500, paid:9500, status:'paid', date:'Jun 11'},
         ]},
     ]},
-    { id:'l6', name:'Samuel Kiprop', phone:'0757740961', plots:[{id:'l6p1',name:'Kiprop Flats',houses:5,county:'Uasin Gishu'},{id:'l6p2',name:'Kiprop Terrace',houses:4,county:'Uasin Gishu'}], commissionRate:0.11, caretakerRate:0.03,
+    { id:'l6', name:'Samuel Kiprop', phone:'0757740961', paybill:'447530', plots:[{id:'l6p1',name:'Kiprop Flats',houses:5,county:'Uasin Gishu'},{id:'l6p2',name:'Kiprop Terrace',houses:4,county:'Uasin Gishu'}], commissionRate:0.11, caretakerRate:0.03,
       expenses: [
         {id:'l6e1', label:'Water', amount:2200},
         {id:'l6e2', label:'Garbage collection', amount:1500},
@@ -275,7 +275,7 @@ const DATA = {
           {month:'Jun 2026', due:15500, paid:0, status:'overdue'},
         ]},
     ]},
-    { id:'l7', name:'Esther Akinyi', phone:'0757076912', plots:[{id:'l7p1',name:'Akinyi Residences',houses:4,county:'Kisii'},{id:'l7p2',name:'Akinyi Lane',houses:3,county:'Migori'}], commissionRate:0.12, caretakerRate:0.035,
+    { id:'l7', name:'Esther Akinyi', phone:'0757076912', paybill:'447776', plots:[{id:'l7p1',name:'Akinyi Residences',houses:4,county:'Kisii'},{id:'l7p2',name:'Akinyi Lane',houses:3,county:'Migori'}], commissionRate:0.12, caretakerRate:0.035,
       expenses: [
         {id:'l7e1', label:'Water', amount:1700},
         {id:'l7e2', label:'Garbage collection', amount:1100},
@@ -319,7 +319,7 @@ const DATA = {
           {month:'Jun 2026', due:9000, paid:9000, status:'paid', date:'Jun 7'},
         ]},
     ]},
-    { id:'l8', name:'Joseph Maina', phone:'0745178015', plots:[{id:'l8p1',name:'Maina Plaza',houses:8,county:'Machakos'}], commissionRate:0.08, caretakerRate:0.03,
+    { id:'l8', name:'Joseph Maina', phone:'0745178015', paybill:'460842', plots:[{id:'l8p1',name:'Maina Plaza',houses:8,county:'Machakos'}], commissionRate:0.08, caretakerRate:0.03,
       expenses: [
         {id:'l8e1', label:'Water', amount:2800},
         {id:'l8e2', label:'Garbage collection', amount:1800},

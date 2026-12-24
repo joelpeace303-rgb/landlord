@@ -1,0 +1,8 @@
+#ai-panel{width:min(420px,calc(100vw - 24px))}
+#ai-chips{flex-wrap:wrap;overflow:visible;max-height:98px;overflow-y:auto;padding:8px 14px 6px}
+#ai-chips button{font-size:13.5px;padding:6px 12px;transition:background .15s,border-color .15s,transform .15s}
+#ai-chips button:hover{background:color-mix(in srgb,var(--teal) 12%,var(--panel-2));transform:translateY(-1px)}
+#ai-msgs .ai-m{animation:rfBpIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rfBpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#ai-in::placeholder{color:var(--ink-faint)}
+#ai-panel .rf-bp-who{display:block;font-size:12.5px;font-weight:600;color:var(--ink-faint);letter-spacing:.01em;margin-top:1px}

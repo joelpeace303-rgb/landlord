@@ -19,7 +19,7 @@
     var h=document.getElementById('rfPortalHost'); if(!h) return false; var _pt=null; try{ _pt=h.querySelector('iframe').contentDocument.documentElement.getAttribute('data-theme'); }catch(x){}
     h.id='rfPortalHostOut'; h.classList.remove('rf-show'); setTimeout(function(){ try{ h.remove(); }catch(x){} },420); try{ localStorage.removeItem(KEY); localStorage.removeItem('rf_child_session'); }catch(e){}
     pull(); put('rf_data',DATA.landlords);
-    try{ accounts=get('rf_accounts')||[]; applyTheme(localStorage.getItem('rf-theme')||'dark'); }catch(e){}
+    try{ accounts=get('rf_accounts')||[]; applyTheme(_pt||localStorage.getItem('rf-theme')||'dark'); }catch(e){}
     return true;
   }
   function open(s){
@@ -43,15 +43,17 @@
     void h.offsetWidth; requestAnimationFrame(function(){ h.classList.add('rf-show'); });
     setTimeout(reveal,6000);
     f.addEventListener('load',function(){
-      var w=f.contentWindow; if(!w||typeof w.enterApp!=='function') return;
+      var w=f.contentWindow; if(!w||typeof w.enterApp!=='function'){ reveal(); return; }
       try{
         if(s.role) w.eval('session='+JSON.stringify(Object.assign({},s,{cloud:false}))+'; enterApp();');
-        if(s.role==='tenant'&&s.demoAcct&&w.rfTp&&w.rfTp.as){ try{ w.rfTp.as(s.demoAcct); }catch(e){ console.warn(e); } }
         var out=w.signOut;
         w.signOut=function(){ out.apply(w,arguments); close(); if(preview){ enterApp(); } else { signOut(); } };
       }catch(e){ console.warn(e); }
       try{ var _mt=document.documentElement.getAttribute('data-theme'); if(_mt&&w&&w.applyTheme&&w.document.documentElement.getAttribute('data-theme')!==_mt) w.applyTheme(_mt,false); }catch(x){}
-      setTimeout(reveal,120);
+      /* tenant portal: wait until its inner screen and side column are built, so nothing pops in after the reveal */
+      function rfTenReady(){ try{ for(var i=0;i<w.frames.length;i++){ var d=w.frames[i].document; if(d&&d.getElementById('ha-aside')&&d.fonts&&d.fonts.status!=='loading') return true; } }catch(x){} return false; }
+      if(s.role==='tenant'){ var t0=Date.now(), iv=setInterval(function(){ if(rfTenReady()||Date.now()-t0>3500){ clearInterval(iv); setTimeout(reveal,80); } },60); }
+      else setTimeout(reveal,120);
     });
     source().then(function(html){ f.srcdoc=html; }).catch(function(e){ console.warn(e); close(); alert('This browser cannot open the portal. Please update it.'); });
   }
@@ -59,7 +61,7 @@
   /* landlord, caretaker and tenant sign-ins go to the portal */
   var enter=window.enterApp;
   window.enterApp=function(){
-    if(session&&ROLES[session.role]&&!session.viewAs&&!(session.role==='tenant'&&session.demoAcct&&window.rsPreviewTenant)){ document.getElementById('auth').style.display='none'; open(Object.assign({},session)); return; }
+    if(session&&ROLES[session.role]&&!session.viewAs){ document.getElementById('auth').style.display='none'; open(Object.assign({},session)); return; }
     return enter.apply(this,arguments);
   };
   /* the agency's "Landlord portal" and "Caretaker portal" buttons */
@@ -76,27 +78,6 @@
   window.rfTpOpen=function(lid,acct){ if(session&&(session.role==='agent'||session.role==='finance')) window.rfViewAs(lid,'tenant',acct); else if(oTpOpen) oTpOpen(lid,acct); };
   /* get the portal source ready while the app is idle, so opening it is instant */
   addEventListener('load',function(){ var warm=function(){ try{ source().catch(function(){}); }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(warm,{timeout:2500}); else setTimeout(warm,1200); });
-  /* on each landlord's page the agent can open any tenant's own portal */
-  (function(){
-    var o=window.renderLandlordDrilldown; if(typeof o!=='function') return;
-    window.renderLandlordDrilldown=function(id){
-      var r=o.apply(this,arguments);
-      try{
-        var l=DATA.landlords.filter(function(x){return x.id===id;})[0], main=document.getElementById('main'), row=main&&(main.querySelector('.topline')||main.querySelector('.stat-row'));
-        var ts=((l&&l.tenants)||[]).filter(function(t){ return t.acct!=null&&t.acct!==''; });
-        if(row&&ts.length&&session&&session.role==='agent'&&!document.getElementById('rfTenantPortalPick')){
-          var d=document.createElement('div'); d.id='rfTenantPortalPick'; d.className='panel'; d.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin:0 0 14px';
-          var lab=document.createElement('span'); lab.textContent='Tenant portal'; lab.style.cssText='font-weight:600';
-          var sel=document.createElement('select'); sel.style.cssText='flex:1;min-width:160px;padding:9px 10px;border-radius:10px;background:var(--surface-2,#1f232b);color:inherit;border:1px solid rgba(255,255,255,.12)';
-          ts.forEach(function(t){ var op=document.createElement('option'); op.value=t.acct; op.textContent=(t.name||'Tenant')+(t.unit?' \u00b7 '+t.unit:''); sel.appendChild(op); });
-          var go=document.createElement('button'); go.type='button'; go.className='btn'; go.textContent='Open'; go.style.cssText='padding:9px 16px;border-radius:10px;cursor:pointer';
-          go.onclick=function(){ rfViewAs(id,'tenant',sel.value); };
-          d.style.marginTop='14px'; d.appendChild(lab); d.appendChild(sel); d.appendChild(go); row.parentNode.insertBefore(d,row.nextSibling);
-        }
-      }catch(e){ console.warn(e); }
-      return r;
-    };
-  })();
   /* keep the portal open after a refresh, and open caretaker invite links */
   addEventListener('load',function(){
     var s=get(KEY), me=get('rf_session');

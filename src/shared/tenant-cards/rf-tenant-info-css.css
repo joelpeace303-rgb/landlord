@@ -35,4 +35,6 @@
 .ti-t b{font-size:16px;font-weight:700}
 .ti-hist{width:100%;margin-top:14px;height:46px;border-radius:14px;border:0;background:var(--teal);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .ti-hist:hover{filter:brightness(1.08)}
+.ti-tp{width:100%;margin-top:10px;height:46px;border-radius:14px;border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);background:color-mix(in srgb,var(--teal) 10%,transparent);color:var(--teal-ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ti-tp:hover{background:color-mix(in srgb,var(--teal) 18%,transparent)}
 @media(max-width:520px){#tenInfo{align-items:flex-end;padding:0}#tenInfo .ti-card{max-width:none;border-radius:24px 24px 0 0;max-height:92vh}}

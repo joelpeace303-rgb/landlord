@@ -37,14 +37,14 @@
       +'<div class="ti-t"><small>Rent due</small><b>'+(t.due?'Day '+Ex(t.due)+' of month':'—')+'</b></div>'
       +'<div class="ti-t"><small>Deposit</small><b>'+(amt>0?money(amt):'None recorded')+'</b></div>'
       +'<div class="ti-t"><small>Deposit paid on</small><b>'+Ex(d.paidOn||'—')+'</b></div></div>'
-      +'<button class="ti-hist" type="button">View payment history</button>'
+      +'<button class="ti-hist" type="button">View payment history</button>'+'<button class="ti-tp" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Tenant portal</button>'
       +(t.moveOut&&t.moveOut.status==='refunded'?'':'<button class="ti-leave'+(t.moveOut?' going':'')+'" type="button"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M4 12h10M10 8l4 4-4 4"/></svg>'+(t.moveOut?(t.moveOut.status==='leaving'?'Continue move-out':'View settlement'):'Leave')+'</button>')
       +'</div></div>';
     document.body.appendChild(o);
     o.addEventListener('click',function(e){ if(e.target===o) close(); });
     o.querySelector('.ti-x').onclick=close;
     var lb=o.querySelector('.ti-leave'); if(lb) lb.onclick=function(){ document.removeEventListener('keydown',esc); rfLv.open(t.acct); };
-    o.querySelector('.ti-hist').onclick=function(){ close(); try{ showTenantHistory(t.acct); }catch(e){} };
+    o.querySelector('.ti-hist').onclick=function(){ close(); try{ showTenantHistory(t.acct); }catch(e){} }; o.querySelector('.ti-tp').onclick=function(){ close(); try{ if(window.rfTpSwap) rfTpSwap(l,t); else rfTpOpenAcct(t.acct); }catch(e){} };
     document.addEventListener('keydown',esc);
     requestAnimationFrame(function(){ o.classList.add('on'); });
   };

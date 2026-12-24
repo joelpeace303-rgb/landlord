@@ -6,7 +6,6 @@ function getSystemTheme(){
 }
 function getStoredTheme(){ try{ return localStorage.getItem('rf-theme'); }catch(e){ return null; } }
 function rfSyncFrames(theme){ (function walk(doc){ try{ doc.querySelectorAll('iframe').forEach(function(f){ try{ var d=f.contentDocument; if(!d||!d.documentElement) return; if(d.documentElement.getAttribute('data-theme')!==theme) d.documentElement.setAttribute('data-theme',theme); walk(d); }catch(e){} }); }catch(e){} })(document); }
-function rfSyncFrames(theme){ (function walk(doc){ try{ doc.querySelectorAll('iframe').forEach(function(f){ try{ var d=f.contentDocument; if(!d||!d.documentElement) return; if(d.documentElement.getAttribute('data-theme')!==theme) d.documentElement.setAttribute('data-theme',theme); walk(d); }catch(e){} }); }catch(e){} })(document); }
 function applyTheme(theme, persist=true){
   const root = document.documentElement;
   const first = !root.dataset.rfInit; root.dataset.rfInit = '1';

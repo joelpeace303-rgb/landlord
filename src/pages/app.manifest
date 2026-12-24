@@ -38,6 +38,7 @@ script-inline  -                                 shared/boot/theme-from-storage.
 html           shared/markup/head-fonts.html
 style          id=human-type                     shared/boot/human-type.css
 style          id=collections-hover              shared/properties/collections-hover.css
+html           shared/markup/head-icon.app.html
 html           shared/markup/head-end-body-open.html
 html           shared/markup/auth-screen.html
 html           shared/markup/app-shell.html
@@ -413,6 +414,9 @@ style          id=rf-chips-light                 shared/v23/rf-chips-light.css
 style-inline   id=rfcal-css                      shared/v23/rfcal.css
 script         id=rfcal-js                       shared/v23/rfcal.js
 style          id=rf-xc-compact                  shared/v23/rf-xc-compact.css
+style          id=rf-botplus-css                 shared/v28/rf-botplus.css
+script         id=rf-botplus-js                  shared/v28/rf-botplus.js
+ws             '\n\n'
 style          id=rf-fin-agency-css              agent/v23/rf-fin-agency.css
 script         id=rf-fin-agency-js               agent/v23/rf-fin-agency.js
 style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css

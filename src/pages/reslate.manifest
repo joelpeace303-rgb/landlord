@@ -50,4 +50,6 @@ script-inline  id=rf-theme-adopt                 shared/reslate/rf-theme-adopt.j
 style-inline   id=rfcal-css                      shared/v23/rfcal.css
 script         id=rfcal-js                       shared/v23/rfcal.js
 script         id=rf-bills-month                 shared/reslate/rf-bills-month.js
+style          id=rf-ha-css                      shared/reslate/rf-ha.css
+script         id=rf-ha-js                       shared/reslate/rf-ha.js
 html           shared/reslate/markup/end.html
