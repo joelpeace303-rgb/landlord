@@ -77,16 +77,10 @@
     var r=askExpense(); return r;
   }
   function startExpense(raw,q){
-//#if app
-    if(role()!=='caretaker') return {title:'Record an expense',text:'Expenses are recorded by the caretaker only. Ask your caretaker to add it from their portal.'};
-//#endif
     var t=findT(raw)[0], l=Ls()[0], low=q.toLowerCase(), whole=/\b(whole|entire|general|common|compound|estate|building)\b|\b(for|on|of) (the )?plot\b|\bplot\b/.test(low);
     W={target:null,label:labelOf(raw),amount:amountOf(raw),l:l};
     if(t){ W.target=t; W.l=t.l; } else if(whole){ var pl=(l&&l.plots&&l.plots[0])||{}; W.target={plot:pl.name||''}; }
     if(!W.label){ var rest=stripTargets(raw).replace(/\b(record|register|add|log|enter|save|new|an|a|the|expense|expenses|spent|spend|paid|bought|for|on|of|whole|entire|general|common|compound|estate|building|plot|unit|ksh|kes|to|i|we|please|pls)\b|[\d,.]+|\bk\b/ig,' ').trim(); if(rest&&/[a-z]{3}/i.test(rest)&&rest.split(/\s+/).length<=4) W.label=title(rest); }
-//#if app
-    return askExpense();
-//#else
     var pre=W; W=null; setTimeout(function(){ expForm(pre); },700);
     return {title:'Record an expense',text:'I opened the expense form for you.',actions:[A('Open it again',function(){ expForm(pre); })]};
   }
@@ -191,7 +185,6 @@
     };
     if(pre&&pre.label&&pre.amount){ var pc=QUICK.indexOf(pre.label)>-1?pre.label:'Other'; items.push({id:'i0',cat:pc,label:pre.label,amount:Math.round(+pre.amount)||0}); }
     draw();
-//#endif
   }
 
 //#if portal
@@ -286,7 +279,7 @@
 
   /* ---------- the entry point the chat calls first ---------- */
   window.rfSmart=function(raw,q,name){
-    var r=role(); if(r!=='caretaker'&&r!=='landlord') return null;
+    var r=role(); if(r!=='caretaker'&&r!=='landlord'&&r!=='agent') return null;
     var low=String(q).toLowerCase();
     if(W){ if(/\b(sign off|leaving|portal|brief|who|how much)\b/.test(low)&&!/^\s*(other|\d)/.test(low)&&!labelOf(raw)) W=null; else return wizStep(raw,q); }
     if(W2){ var am=amountOf(raw); if(am){ var x=W2.x,rs=W2.reason; return confirmDamage(x,rs,am); } if(/^\s*(cancel|stop|no)\s*$/.test(low)){ W2=null; return {text:'Okay, nothing was saved.'}; } W2=null; }
