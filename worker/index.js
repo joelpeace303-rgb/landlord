@@ -85,15 +85,50 @@ async function aiActions(req, env) {
   return json({ steps: Array.isArray(out.steps) ? out.steps.slice(0, 5) : [], reply: String(out.reply || '') });
 }
 
+/* ---- SMS through Africa's Talking (invoices, reminders, receipts) ---- */
+function kePhone(x) {
+  let s = String(x || '').replace(/[^\d+]/g, '');
+  if (/^\+?254[17]\d{8}$/.test(s)) return '+' + s.replace(/^\+/, '');
+  if (/^0[17]\d{8}$/.test(s)) return '+254' + s.slice(1);
+  if (/^[17]\d{8}$/.test(s)) return '+254' + s;
+  return '';
+}
+async function sendSms(req, env) {
+  if (!env.AT_API_KEY) return json({ error: 'SMS is not set up yet (missing Africa\'s Talking key).' }, 503);
+  const b = await req.json();
+  const message = String(b.message || '').trim().slice(0, 640);
+  const list = (Array.isArray(b.to) ? b.to : [b.to]).map(kePhone).filter(Boolean);
+  const to = [...new Set(list)].slice(0, 50);
+  if (!message) return json({ error: 'Write a message first.' }, 400);
+  if (!to.length) return json({ error: 'No valid Kenyan phone number to send to.' }, 400);
+  const user = env.AT_USERNAME || 'sandbox';
+  const host = user === 'sandbox' ? 'api.sandbox.africastalking.com' : 'api.africastalking.com';
+  const form = new URLSearchParams({ username: user, to: to.join(','), message });
+  if (env.AT_SENDER_ID && user !== 'sandbox') form.set('from', env.AT_SENDER_ID);
+  const r = await fetch('https://' + host + '/version1/messaging', {
+    method: 'POST',
+    headers: { apiKey: env.AT_API_KEY, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form,
+  });
+  const txt = await r.text();
+  let d; try { d = JSON.parse(txt); } catch (e) { return json({ error: 'SMS provider said: ' + txt.slice(0, 160) }, 502); }
+  const rec = (d.SMSMessageData && d.SMSMessageData.Recipients) || [];
+  const ok = rec.filter((x) => /success|sent|queued/i.test(x.status || '') || x.statusCode === 101);
+  if (!r.ok || !rec.length) return json({ error: 'SMS provider refused it (' + r.status + ').' }, 502);
+  if (!ok.length) return json({ error: 'Not sent: ' + (rec[0].status || 'unknown reason') }, 502);
+  return json({ sent: ok.length, failed: rec.length - ok.length, cost: (d.SMSMessageData && d.SMSMessageData.Message) || '' });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
-    if (!env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
+    if (!env.GROQ_API_KEY && url.pathname !== '/api/send-sms') return json({ error: 'AI is not set up yet (missing key).' }, 503);
     if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
     try {
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
+      if (url.pathname === '/api/send-sms') return await sendSms(req, env);
       if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
       if (url.pathname === '/api/groq-extract') return await groqExtract(req, env);
       return json({ error: 'Not found' }, 404);

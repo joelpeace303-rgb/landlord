@@ -6,10 +6,9 @@
   function toast(t){ if(window.sToast) sToast(t); }
   function human(e){ var m=String((e&&e.message)||e||''); if(/Failed to fetch|NetworkError|FunctionsFetch/i.test(m)) return 'Could not reach the SMS service. Check your internet.'; if(/not found|404/i.test(m)) return 'SMS service is not deployed yet.'; return m||'SMS failed'; }
   window.rfSendSms=async function(to,message,kind){
-    var sb=window.rfSupabase?await window.rfSupabase():null;
-    if(!sb) throw new Error('Sign in with your online account to send SMS.');
-    var r=await sb.functions.invoke('send-sms',{body:{to:to,message:message,kind:kind||'message'}});
-    if(r.error){ var msg=r.error.message; try{ if(r.error.context&&r.error.context.json){ var j=await r.error.context.json(); if(j&&j.error) msg=j.error; } }catch(e){} throw new Error(msg); }
+    if(!window.rfApi) throw new Error('SMS service is not available.');
+    var r=await window.rfApi('send-sms',{body:{to:to,message:message,kind:kind||'message'}});
+    if(r.error) throw new Error((r.error&&r.error.message)||String(r.error));
     if(r.data&&r.data.error) throw new Error(r.data.error);
     return r.data;
   };
