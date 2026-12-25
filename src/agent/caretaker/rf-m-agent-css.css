@@ -2,14 +2,16 @@
 .ovm-chips,.ovm-hero,.ovm-alert,#rfMTabs,.rf-m-pill{display:none}
 @media (max-width:700px){
   /* header */
-  body.rf-agent .mobile-topbar{gap:8px;padding-left:12px;padding-right:12px}
+  body.rf-agent .mobile-topbar{gap:10px;min-height:60px;padding-left:12px;padding-right:12px}
   body.rf-agent .mobile-topbar .hamburger{display:none!important}
-  body.rf-agent .brand-mini{flex:none;gap:9px;cursor:pointer}
+  body.rf-agent .brand-mini{flex:1 1 0;min-width:0;gap:10px;cursor:pointer}
+  body.rf-agent .brand-mini span{min-width:0;overflow:hidden}
+  body.rf-agent .brand-mini span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.rf-agent .brand-mini span{display:block!important;font-weight:700;font-size:14.5px;line-height:1.1;letter-spacing:-.01em}
   body.rf-agent .brand-mini span small{display:block;font-weight:500;font-size:10.5px;color:var(--ink-soft);letter-spacing:0;margin-top:1px}
-  body.rf-agent .rf-m-pill{display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-soft)}
-  body.rf-agent .mobile-topbar .topbar-theme{zoom:.6;margin-left:0}
-  body.rf-agent .mobile-topbar .rf-bell,body.rf-agent .mobile-topbar .av-btn{width:34px!important;height:34px!important}
+  body.rf-agent .rf-m-pill{display:none!important;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-soft)}
+  body.rf-agent .mobile-topbar .topbar-theme{zoom:.56;margin-left:0;flex:none}
+  body.rf-agent .mobile-topbar .rf-bell,body.rf-agent .mobile-topbar .av-btn{width:38px!important;height:38px!important;flex:none}
   body.rf-agent .brand-mini .mark{width:32px;height:32px}
   body.rf-agent .mobile-topbar .av-btn{position:relative}
   body.rf-agent .mobile-topbar .av-btn::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#3fcf8e;border:2px solid var(--bg,#0b0f14)}
@@ -73,4 +75,3 @@
   #rfMTabs button i{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--bg,#0b0f14);border:1px solid var(--line);color:var(--ink);font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center}
   body.rf-agent #ai-fab{bottom:104px!important}
 }
-@media (max-width:410px){ body.rf-agent .brand-mini span small{display:none} }

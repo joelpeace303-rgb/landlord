@@ -31,7 +31,7 @@
   function header(){
     var bar=document.querySelector('.mobile-topbar'); if(!bar) return;
     var bm=bar.querySelector('.brand-mini'), sp=bm&&bm.querySelector('span');
-    if(sp&&!sp.querySelector('small')) sp.innerHTML='RentFlow<small>Agency Management</small>';
+    var nm=String(session.name||'Agent'); if(sp){ var sm=sp.querySelector('small'); if(!sm||sm.textContent!=='Agent \u00b7 '+nm) sp.innerHTML='RentFlow<small></small>', sp.querySelector('small').textContent='Agent \u00b7 '+nm; }
     if(bm&&!bm.__rfm){ bm.__rfm=1; bm.addEventListener('click',function(){ try{ toggleSidebar(); }catch(e){} }); }
     var txt='Agent: '+(session.name||'Agent')+(window.innerWidth>=430?' \u00b7 Build '+String(window.RF_BUILD||'').replace(/^build\s*/i,''):'');
     var pill=bar.querySelector('.rf-m-pill');
