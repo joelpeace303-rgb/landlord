@@ -4,6 +4,7 @@
    Anything it cannot read itself goes to the AI (/api/ai-actions) which turns it into the same steps. */
 (function(){
   if(window.__rfBotAct) return; window.__rfBotAct=1;
+  var lastUndo=null;
   var $=function(s){ return document.querySelector(s); };
   var K=function(n){ return 'KSh '+Math.round(Number(n)||0).toLocaleString('en-KE'); };
   var nm=function(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); };
@@ -16,7 +17,7 @@
 
   function say(text,cls,acts){
     var box=$('#ai-msgs'); if(!box) return null; var m=document.createElement('div'); m.className='ai-m '+cls; m.textContent=text;
-    if(acts&&acts.length){ var a=document.createElement('div'); a.className='ai-acts'; acts.forEach(function(x){ var b=document.createElement('button'); b.className='ai-act'; b.textContent=x.label; b.onclick=function(){ a.remove(); x.fn(); }; a.appendChild(b); }); m.appendChild(a); }
+    if(acts&&acts.length){ acts.forEach(function(x){ if(x.label==='Undo'){ var f0=x.fn; x.fn=function(){ lastUndo=null; f0(); }; lastUndo=f0; } }); var a=document.createElement('div'); a.className='ai-acts'; acts.forEach(function(x){ var b=document.createElement('button'); b.className='ai-act'; b.textContent=x.label; b.onclick=function(){ a.remove(); x.fn(); }; a.appendChild(b); }); m.appendChild(a); }
     box.appendChild(m); box.scrollTop=box.scrollHeight; return m;
   }
   function save(){
@@ -88,6 +89,7 @@
   function can(kind){
     var r=role();
     if(r==='tenant'||!r) return 'Sign in as the agent, landlord or caretaker to do that.';
+    if(kind==='rentchange'&&r!=='agent'&&r!=='landlord') return 'Only the agent or the landlord can change rent.';
     if(r==='caretaker'&&window.rfCtCan){
       if(kind==='rent'&&!rfCtCan('rent')) return 'Your landlord has not switched on rent collection for you.';
       if(kind==='expense') return 'Caretaker expenses go through the Expenses page with a photo so your landlord can approve them. Open Expenses and add it there.';
@@ -124,6 +126,20 @@
         save(); say('Noted. '+t.name+' will pay '+K(amt)+' '+nice(when)+'. I will list it under "who promised to pay" and it clears itself when the money is recorded.','bot',[{label:'Undo',fn:undo}]); return;
       }
     }
+    if(act==='change_rent'){
+      var dr=can('rentchange'); if(dr){ say(dr,'bot'); return; }
+      var list=a._list||[]; if(!list.length){ say('I could not find who to change the rent for.','bot'); return; }
+      var rows=list.map(function(x){ var cur=Number(x.t.rent)||0, nv=a.mode==='pct'?Math.round(cur*(1+a.value/100)/50)*50:(a.mode==='by'?cur+a.value:a.value); return {x:x,cur:cur,nv:Math.max(0,nv)}; });
+      var owed=rows.filter(function(r){ return (Number(r.x.t.paid)||0)>=r.cur&&r.cur>0&&r.nv>r.cur; }).length;
+      var go=function(){ rows.forEach(function(r){ r.x.t.rent=r.nv; var rt=r.x.t; rt.status=(Number(rt.paid)||0)>=rt.rent?'paid':((Number(rt.paid)||0)>0?'partial':'overdue'); rt.rentChanges=rt.rentChanges||[]; rt.rentChanges.unshift({from:r.cur,to:r.nv,at:new Date().toISOString(),by:(session&&session.name)||''}); }); save(); say('Rent updated for '+rows.length+' tenant'+(rows.length>1?'s':'')+'.','bot',[{label:'Undo',fn:undo}]); };
+      say((rows.length===1?rows[0].x.t.name+': '+K(rows[0].cur)+' → '+K(rows[0].nv):rows.length+' tenants, e.g. '+rows[0].x.t.name+' '+K(rows[0].cur)+' → '+K(rows[0].nv))+'.'+(owed?' '+owed+' of them already paid this month and will show the difference as owed.':'')+' Apply it?','bot',[{label:'Yes, change rent',fn:go},{label:'Cancel',fn:function(){ say('Okay, nothing changed.','bot'); }}]); return;
+    }
+    if(act==='bulk_remind'){ if(window.rfBulk){ say('Opening reminders for everyone who has not paid. Check the list and send.','bot'); rfBulk(); } else say('Bulk reminders are not available here.','bot'); return; }
+    if(act==='invoice'){
+      if(a._hit||a.tenant){ var iv=a._hit||findTenants(a.tenant)[0]; if(iv&&window.rfInvoice){ say('Opening the invoice for '+iv.t.name.replace(/\.$/,'')+'.','bot'); rfInvoice(iv.t.acct); return; } }
+      if(window.rfInvoiceBulk){ say('Opening invoices for everyone who owes rent.','bot'); rfInvoiceBulk(); return; }
+      say('Invoices are not available here.','bot'); return;
+    }
     if(act==='add_expense'){
       var d2=can('expense'); if(d2){ say(d2,'bot'); return; }
       var Ls=scope(), l=a._l||null, q=nm(a.landlord||a.plot||a.text||'');
@@ -146,9 +162,52 @@
     return 'Promised payments ('+rows.length+'):\n'+rows.slice(0,12).map(function(r){ return '• '+r.x.t.name+' (unit '+r.x.t.unit+') '+K(r.p.amount)+' '+nice(r.p.date)+(r.p.date<today?' — overdue, not paid yet':''); }).join('\n');
   }
 
+  /* ---- numbers about money, straight from the data ---- */
+  function bal(x){ return Math.max(0,(Number(x.t.rent)||0)-(Number(x.t.paid)||0)); }
+  function insights(q){
+    var T=allTenants(); if(!T.length) return null;
+    var l=q.toLowerCase(), top=l.match(/\btop\s+(\d+)/);
+    if(/\b(owe|owes|owing|arrears|behind|unpaid|debtors?)\b/.test(l)&&/\b(most|biggest|highest|largest|top|worst)\b/.test(l)){
+      var n=top?Math.min(15,+top[1]):5, rows=T.filter(function(x){ return bal(x)>0; }).sort(function(a,b){ return bal(b)-bal(a); }).slice(0,n);
+      if(!rows.length) return 'Nobody owes anything right now. Every tenant is paid up.';
+      var tot=T.reduce(function(s,x){ return s+bal(x); },0);
+      return 'Biggest balances ('+K(tot)+' owed in total):\n'+rows.map(function(x,i){ return (i+1)+'. '+x.t.name+' (unit '+x.t.unit+', '+x.l.name+') '+K(bal(x)); }).join('\n');
+    }
+    if(/\b(collection|collected|collecting)\b/.test(l)&&/\b(rate|percent|%|so far|this month|how much|total)\b/.test(l)||/\bhow much (rent )?(have we|has been|did we|have i|did i) (collect|receiv|got)/.test(l)){
+      var exp=T.reduce(function(s,x){ return s+(Number(x.t.rent)||0); },0), got=T.reduce(function(s,x){ return s+Math.min(Number(x.t.rent)||0,Number(x.t.paid)||0); },0);
+      var by=scope().map(function(L){ var e=0,g=0; (L.tenants||[]).forEach(function(t){ e+=Number(t.rent)||0; g+=Math.min(Number(t.rent)||0,Number(t.paid)||0); }); return {n:L.name,e:e,g:g}; }).filter(function(r){ return r.e>0; }).sort(function(a,b){ return a.g/a.e-b.g/b.e; });
+      return 'Collected '+K(got)+' of '+K(exp)+' this month ('+(exp?Math.round(got/exp*100):0)+'%).'+(by.length>1?'\nLowest: '+by.slice(0,3).map(function(r){ return r.n+' '+Math.round(r.g/r.e*100)+'%'; }).join(', ')+'.':'');
+    }
+    if(/\b(expect|expected|forecast|coming in|incoming|due)\b/.test(l)&&/\b(week|7 days|seven days|soon|today|tomorrow)\b/.test(l)&&/\b(money|payments?|rent|income|collect|how much|cash)\b/.test(l)){
+      var end=new Date(); end.setDate(end.getDate()+7); var e7=iso(end), sum=0, rows2=[];
+      T.forEach(function(x){ var p=x.t.promise; if(p&&!p.kept&&p.date<=e7){ sum+=p.amount; rows2.push(x.t.name+' '+K(p.amount)+' '+nice(p.date)); } });
+      var owing=T.reduce(function(s,x){ return s+bal(x); },0);
+      return rows2.length?'Promised in the next 7 days: '+K(sum)+' from '+rows2.length+' tenant'+(rows2.length>1?'s':'')+' ('+rows2.slice(0,6).join('; ')+'). Total still owed: '+K(owing)+'.':'Nobody has promised money for the next 7 days. Total still owed: '+K(owing)+'.';
+    }
+    return null;
+  }
+
   /* ---- what the sentence means ---- */
   function parse(text){
-    var t=text.trim(); if(!t||QUESTION.test(t)&&!/^(who|which)\b.*(promis|will pay|expected)/i.test(t)) return null;
+    var t=text.trim(); if(!t) return null;
+    if(role()&&role()!=='tenant'){ var ins0=insights(t); if(ins0) return {say:ins0}; }
+    if(QUESTION.test(t)&&!/^(who|which)\b.*(promis|will pay|expected)/i.test(t)) return null;
+    if(/^(undo|undo that|undo it|revert|revert that|take it back)\W*$/i.test(t)) return {undo:true};
+    if(/\b(remind|chase|nudge|text|sms|message)\b/i.test(t)&&/\b(everyone|everybody|all|those|anyone|tenants|people)\b/i.test(t)&&/\b(owe|owing|unpaid|not paid|haven.?t paid|hasn.?t paid|late|overdue|arrears|behind|pending)\b/i.test(t)&&role()!=='tenant') return {action:'bulk_remind',args:{}};
+    if(/\binvoice/i.test(t)&&/\b(send|create|make|generate|prepare|print|give|issue|bill|raise)\b/i.test(t)&&role()!=='tenant'){ var ih=findTenants(t); if(ih.length===1) return {action:'invoice',args:{_hit:ih[0]}}; if(!ih.length&&/\b(everyone|everybody|all|those|owing|unpaid|tenants)\b/i.test(t)) return {action:'invoice',args:{}}; }
+    if(/\b(remind|nudge|chase)\b/i.test(t)&&role()!=='tenant'){ var rh=findTenants(t); if(rh.length===1) return {action:'remind',args:{tenant:t,_hits:rh}}; }
+    var rc=t.match(/\b(raise|increase|hike|reduce|lower|decrease|cut|set|change|update|make|put)\b.*\brent\b|\brent\b.*\b(up|down|increase|raise|reduce|lower)\b/i);
+    if(rc&&role()!=='tenant'){
+      var pct=t.match(/(\d+(?:\.\d+)?)\s*(?:%|percent|per cent)/i), neg=/\b(reduce|lower|decrease|cut|down|drop|less)\b/i.test(t), mode,val;
+      if(pct){ mode='pct'; val=parseFloat(pct[1])*(neg?-1:1); }
+      else { var am=amountIn(t); if(isNaN(am)) return null; if(/\b(by|with|plus|minus)\s+(?:ksh?s?|kes)?\s*\d/i.test(t)){ mode='by'; val=am*(neg?-1:1); } else { mode='to'; val=am; } }
+      var who=findTenants(t), list, q=nm(t), pl=[];
+      scope().forEach(function(L){ (L.plots||[]).forEach(function(p){ if(nm(p.name)&&(' '+q+' ').indexOf(' '+nm(p.name)+' ')>=0) pl.push({L:L,p:p}); }); });
+      if(pl.length){ list=[]; pl.forEach(function(x){ (x.L.tenants||[]).forEach(function(tn){ if(tn.plot===x.p.id) list.push({t:tn,l:x.L}); }); }); }
+      else if(who.length===1) list=who;
+      else if(!who.length&&mode!=='to'&&/\b(all|every|everyone|everybody|tenants|all rents)\b/i.test(t)) list=allTenants();
+      if(list&&list.length&&!(mode==='to'&&list.length>1)) return {action:'change_rent',args:{mode:mode,value:val,_list:list}};
+    }
     if(/^(who|which)\b.*\b(promis|will pay|expected|said (?:they|he|she))/i.test(t)||/^(?:show|list)\b.*\bpromis/i.test(t)) return {list:true};
     if(SPENT.test(t)&&!PAID.test(t)&&!PROMISE.test(t)&&!isNaN(amountIn(t))&&/\b(spent|bought|purchased|expense|paid for)\b/i.test(t)){
       var lb=(t.match(/\b(?:on|for)\s+(?:the\s+|a\s+|some\s+)?(.+?)(?:\s+(?:at|in|to|under)\s+.+)?$/i)||[])[1]||'';
@@ -166,6 +225,12 @@
     return null;
   }
 
+  function parseMulti(text){
+    var parts=text.split(/\s*(?:;|\bthen\b|\band also\b|\bplus\b|\band\b(?=\s+[A-Za-z]+\s+(?:paid|will|promised|cleared|settled|brought|has|is|spent)))\s*/i).map(function(s){ return s.trim(); }).filter(Boolean);
+    if(parts.length<2||parts.length>6) return null;
+    var out=[]; for(var i=0;i<parts.length;i++){ var r=parse(parts[i]); if(!r||!r.action||r.action==='bulk_remind'||r.action==='invoice'||r.action==='change_rent'||r.action==='remind') return null; out.push(r); }
+    return out;
+  }
   /* ---- the AI route for sentences it could not read itself ---- */
   async function askAI(text){
     if(!window.rfApi) throw new Error('no ai');
@@ -184,7 +249,11 @@
       if(p.slot==='date'){ var dd=whenIn(text); if(dd){ pending=null; runStep({action:st.action,args:Object.assign({},st.args,{date:dd,_hit:p.hit})}); return; } }
       pending=null;
     }
+    var multi=parseMulti(text);
+    if(multi){ multi.forEach(function(m){ var a2=m.args; a2._hit=(a2._hits&&a2._hits.length===1)?a2._hits[0]:null; runStep({action:m.action,args:a2}); }); return; }
     var r=parse(text);
+    if(r&&r.undo){ if(lastUndo){ var u=lastUndo; lastUndo=null; u(); } else say('There is nothing to undo.','bot'); return; }
+    if(r&&r.say){ say(r.say,'bot'); return; }
     if(r&&r.list){ say(promiseList(),'bot'); return; }
     if(r){
       var a=r.args; a._hit=(a._hits&&a._hits.length===1)?a._hits[0]:null; if(a._hits&&a._hits.length>1) a.tenant=text;
@@ -208,7 +277,7 @@
   function wants(text){
     if(!role()||role()==='tenant') return false;
     if(pending) return true;
-    var r=null; try{ r=parse(text); }catch(e){}
+    var r=null; try{ r=parse(text)||parseMulti(text); }catch(e){}
     return !!r;
   }
   function intercept(e){
@@ -224,5 +293,17 @@
   }
   document.addEventListener('keydown',intercept,true);
   document.addEventListener('click',intercept,true);
+  /* when the assistant opens, mention promises that are due today or overdue (once per day) */
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('#ai-fab'); if(!b||!role()||role()==='tenant') return;
+    setTimeout(function(){
+      try{
+        var key='rf_botnudge_'+iso(new Date())+'_'+((session&&(session.landlordId||session.name))||''); if(localStorage.getItem(key)) return;
+        var today=iso(new Date()), due=[]; allTenants().forEach(function(x){ var p=x.t.promise; if(!p||p.kept) return; if((Number(x.t.paid)||0)-(Number(p.paid0)||0)>=p.amount*.99||(Number(x.t.paid)||0)>=(Number(x.t.rent)||0)){ p.kept=true; return; } if(p.date<=today) due.push({x:x,p:p}); });
+        if(!due.length||!$('#ai-msgs')) return; localStorage.setItem(key,'1');
+        say(due.length+' promised payment'+(due.length>1?'s are':' is')+' due or overdue: '+due.slice(0,4).map(function(d){ return d.x.t.name+' '+K(d.p.amount)+(d.p.date<today?' (was '+nice(d.p.date)+')':' (today)'); }).join('; ')+'. Tell me when the money arrives, e.g. "'+due[0].x.t.name.split(' ')[0]+' paid '+Math.round(due[0].p.amount)+'", or I can remind them.','bot');
+      }catch(e2){}
+    },900);
+  },true);
   window.rfBotAct={parse:parse,when:whenIn,amount:amountIn,promises:promiseList};
 })();
