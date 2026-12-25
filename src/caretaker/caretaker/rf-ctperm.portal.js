@@ -27,6 +27,7 @@
   window.rfSetPermAll=function(mode){ (DATA.landlords||[]).forEach(function(l){ var all=mode==='full'; l.ctPerm={rent:all,expenses:true,moveout:all,requests:all}; sync(l); });
     try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
     if(window.sToast) sToast(mode==='full'?'Full access for every caretaker':'Every caretaker is on expenses only'); try{ renderSettings('caretaker'); }catch(e){} };
+  window.ctpFilter=function(id){ window.__ctpF=id; try{ renderSettings('caretaker'); }catch(e){} };
   window.rfPermRows=function(l){ var p=derive(l);
     var R=[['rent','Collect rent','See units and tenants, record cash payments and send M-Pesa requests. Rent amounts are visible.'],['expenses','Record expenses','Add expenses with photos. You approve them before they count in your finances.'],['moveout','Help with move-outs','Leaving notices, inspections, damages and deposits.'],['requests','Handle tenant requests','See maintenance requests, post notices to tenants and keep helper contacts.']];
     return R.map(function(r){ return '<button type="button" class="pm-row'+(p[r[0]]?' on':'')+'" role="switch" aria-checked="'+!!p[r[0]]+'" onclick="rfCare.perm(\''+r[0]+'\')"><div><b>'+r[1]+'</b><span class="pm-d">'+r[2]+'</span></div><i class="pm-sw"></i></button>'; }).join('')
