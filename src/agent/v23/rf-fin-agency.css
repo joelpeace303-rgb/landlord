@@ -16,7 +16,7 @@
 .fa-donut{position:relative;width:240px;height:240px;margin:0 auto}
 .fa-donut svg{width:100%;height:100%;transform:rotate(-90deg);filter:none}
 :root[data-theme="dark"] .fa-donut svg{filter:saturate(.72) brightness(.82)}
-:root[data-theme="dark"] .fa-br .h i,:root[data-theme="dark"] .fa-br .bar i,:root[data-theme="dark"] .fa-br [class*=bar] i{filter:saturate(.72) brightness(.85);box-shadow:none}
+:root[data-theme="dark"] .fa-br .h i,:root[data-theme="dark"] .fa-br .t b{filter:saturate(.72) brightness(.85);box-shadow:none}
 .fa-donut circle{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
 .fa-donut .tr{stroke:var(--line);opacity:.6}
 .fa-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
