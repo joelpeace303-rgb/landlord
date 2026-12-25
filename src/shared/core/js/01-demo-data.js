@@ -372,4 +372,5 @@ const DATA = {
     ]},
   ]
 };
-
+/* demo deposits, remembered so demo tenants saved earlier (without one) get theirs too */
+try{ window.RF_DEMO_DEP={}; DATA.landlords.forEach(function(l){ (l.tenants||[]).forEach(function(t){ if(t.deposit) window.RF_DEMO_DEP[t.acct+'|'+t.name]=JSON.parse(JSON.stringify(t.deposit)); }); }); }catch(e){}
