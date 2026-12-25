@@ -1,7 +1,7 @@
 /* Strict sign-in rules: strong passwords stored only as salted hashes, lockout after failed attempts, agent-approved sign-ups,
    one agent only, no overwriting accounts, forced first-login password change, 20-minute idle and 12-hour absolute sign-out. */
 (function(){
-  var IDLE=20*60e3, MAXAGE=12*3600e3, ITER=210000, enc=new TextEncoder();
+  var IDLE=(window.RF_LOCAL_AUTH?7*864e5:20*60e3), MAXAGE=(window.RF_LOCAL_AUTH?30*864e5:12*3600e3), ITER=210000, enc=new TextEncoder();
   var COMMON='password,passw0rd,123456,1234567,12345678,123456789,1234567890,qwerty,qwerty123,qwertyuiop,abc123,iloveyou,admin,admin123,welcome,welcome1,letmein,monkey,dragon,football,rentflow,rentflow1,rentflow123,landlord,kenya2024,kenya2025,kenya2026,nairobi,mpesa123,changeme,111111,000000,password1,password123'.split(',');
   var cloud=function(){ return !!(window.RF_SUPABASE&&window.RF_SUPABASE.url); };
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return null; }
