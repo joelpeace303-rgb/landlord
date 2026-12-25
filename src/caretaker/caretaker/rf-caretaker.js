@@ -56,7 +56,6 @@
   };
   window.ctDel=id=>{ const l=myLl(), i=l.expenses.findIndex(e=>e.id===id); if(i<0) return; if(!confirm('Remove this expense?')) return; l.expenses.splice(i,1); persist(); renderCaretaker(); };
   window.ctPolicy=v=>{ SET.agency.evidence=v; setSave(); sToast('Saved'); };
-  window.ctAccessSet=(id,v)=>{ const l=(DATA.landlords||[]).find(x=>x.id===id); if(!l) return; l.ctAccess=(v==='full'?'full':'expenses'); try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){} sToast(l.name+': caretaker '+(l.ctAccess==='full'?'has full access':'can only record expenses')); try{ renderSettings('caretaker'); }catch(e){} };
   window.ctAssign=(email,id)=>{ const a=accounts.find(x=>x.email===email); if(a){ a.landlordId=id; saveAccounts(); sToast('Caretaker linked'); } };
 //#if app
   window.ctView=(lid,eid)=>{ const l=DATA.landlords.find(x=>x.id===lid), e=l&&l.expenses.find(x=>x.id===eid); if(!e||!e.photo) return;

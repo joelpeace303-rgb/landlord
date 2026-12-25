@@ -21,6 +21,9 @@
   window.rfSetPerm=function(k){ var l=myL(); if(!l||KEYS.indexOf(k)<0) return; sync(l); l.ctPerm[k]=!l.ctPerm[k]; sync(l);
     try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
     if(window.sToast) sToast({rent:'Collect rent',expenses:'Record expenses',moveout:'Move-outs',requests:'Tenant requests'}[k]+(l.ctPerm[k]?' is on':' is off')); };
+  window.rfSetPermFor=function(id,k){ var l=(DATA.landlords||[]).filter(function(x){ return x.id===id; })[0]; if(!l||KEYS.indexOf(k)<0) return; sync(l); l.ctPerm[k]=!l.ctPerm[k]; sync(l);
+    try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
+    if(window.sToast) sToast(l.name+': '+{rent:'units and rent',expenses:'expenses',moveout:'move-outs and deposits'}[k]+(l.ctPerm[k]?' unlocked':' locked')); try{ renderSettings('caretaker'); }catch(e){} };
   window.rfPermRows=function(l){ var p=derive(l);
     var R=[['rent','Collect rent','See units and tenants, record cash payments and send M-Pesa requests. Rent amounts are visible.'],['expenses','Record expenses','Add expenses with photos. You approve them before they count in your finances.'],['moveout','Help with move-outs','Leaving notices, inspections, damages and deposits.'],['requests','Handle tenant requests','See maintenance requests, post notices to tenants and keep helper contacts.']];
     return R.map(function(r){ return '<button type="button" class="pm-row'+(p[r[0]]?' on':'')+'" role="switch" aria-checked="'+!!p[r[0]]+'" onclick="rfCare.perm(\''+r[0]+'\')"><div><b>'+r[1]+'</b><span class="pm-d">'+r[2]+'</span></div><i class="pm-sw"></i></button>'; }).join('')
