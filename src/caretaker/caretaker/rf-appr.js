@@ -25,9 +25,7 @@
   window.rfCtAuto=function(on){ (DATA.landlords||[]).forEach(function(l){ l.ctAuto=!!on; }); if(on){ rfApproveAll(); } else save(); refresh(); };
   function when(d){ try{ return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }catch(e){ return ''; } }
   function panel(){
-    var list=pendingAll(); var auto=(DATA.landlords||[]).some(function(l){ return l.ctAuto; });
-    if(!list.length&&!auto) return '<div class="ap" style="padding:0"><div class="ap-f" style="border:0;padding:12px 16px"><label><input type="checkbox" onchange="rfCtAuto(this.checked)"> Count caretaker expenses in my finances automatically</label></div></div>';
-    if(!list.length) return '<div class="ap" style="padding:0"><div class="ap-f" style="border:0;padding:12px 16px"><label><input type="checkbox" checked onchange="rfCtAuto(this.checked)"> Count caretaker expenses in my finances automatically</label></div></div>';
+    var list=pendingAll(); if(!list.length) return ''; var auto=(DATA.landlords||[]).some(function(l){ return l.ctAuto; });
     return '<div class="ap"><div class="ap-h"><b>Waiting for your approval</b><span>'+list.length+'</span></div><div class="ap-sub">Your caretaker recorded these. They are not in your finances until you approve them.</div>'
       +list.sort(function(a,b){ return new Date(b.e.date||0)-new Date(a.e.date||0); }).map(function(x){ var e=x.e,l=x.l;
         return '<div class="ap-r"><button type="button" class="ap-th" '+(e.photo?'onclick="ctView(\''+esc(l.id)+'\',\''+esc(e.id)+'\')" aria-label="View photo"':'disabled')+'>'+(e.photo?'<img src="'+e.photo+'" alt="Evidence">':'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>')+'</button>'
