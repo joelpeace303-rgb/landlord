@@ -91,8 +91,12 @@ function renderSettings(sub){
 //#else
     h=head('Caretaker')+(window.rfCtSettingsHTML&&session.role==='landlord'?rfCtSettingsHTML():'')+`<div class="sg-t">Photo evidence</div><div class="sg"><label class="sg-field"><span>When a caretaker records an expense</span><span class="sg-in"><select onchange="ctPolicy(this.value)"><option value="off"${pol==='off'?' selected':''}>No photo needed</option><option value="optional"${pol==='optional'?' selected':''}>Photo is optional</option><option value="required"${pol==='required'?' selected':''}>Photo is required</option></select></span></label></div>
 //#endif
+//#if portal
     <div class="sg-t">Caretaker logins</div><div class="sg">${cts.length?cts.map(a=>`<label class="sg-field"><span>${SE(a.name)}<br><small>${SE(a.email)}</small></span><span class="sg-in"><select onchange="ctAssign('${SE(a.email)}',this.value)">${DATA.landlords.map(l=>`<option value="${l.id}"${a.landlordId===l.id?' selected':''}>${SE(l.name)}</option>`).join('')}</select></span></label>`).join(''):`<div class="empty-note">No caretaker accounts yet. A caretaker registers on the sign-in page and picks the Caretaker role. Then choose their landlord here.</div>`}</div>
     <p class="pf-note">Caretakers only see and add expenses for the landlord you choose. They can remove their own entries for 24 hours.</p>`;
+//#else
+    `;
+//#endif
   } else if(sub==='payments'){
     h=head('Payments')+`<p class="pf-note" style="margin-top:0">Each landlord has their own Paybill number. Every unit gets its own account number, which tenants type when they pay. Account numbers must be different for every unit.</p>${window.rfMpesaAgencyBox&&session.role==='agent'?rfMpesaAgencyBox():''}`
     +DATA.landlords.map(l=>`<div class="sg-t">${SE(l.name)}</div>${window.rfMpesaLandlordBox?rfMpesaLandlordBox(l):''}<div class="sg"><label class="sg-field"><span>Paybill number</span><span class="sg-in"><input type="text" inputmode="numeric" maxlength="7" placeholder="e.g. 247247" value="${SE(l.paybill||'')}" onchange="sPaybill('${l.id}',this)"></span></label>`
