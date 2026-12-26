@@ -39,14 +39,12 @@ function buildNav(){
       <div class="nav-item" onclick="renderAgentEarnings()"><span class="dot"></span>Earnings</div>
       <div class="nav-item" onclick="renderAgentExpenses()"><span class="dot"></span>Expenses</div>
       <div class="nav-item" onclick="renderAgentFinance()"><span class="dot"></span>Finance</div>
-      <div class="nav-item" onclick="renderRisk()"><span class="dot"></span>Risk analysis</div>
       <div class="nav-item" onclick="renderSettings()"><span class="dot"></span>Settings</div>`;
   } else if(session.role==='finance'){
     nav.innerHTML = `
       <div class="nav-item active" onclick="renderAgentFinance()"><span class="dot"></span>Finance</div>
       <div class="nav-item" onclick="renderAgentCollections()"><span class="dot"></span>Collections</div>
       <div class="nav-item" onclick="renderAgentExpenses()"><span class="dot"></span>Expenses</div>
-      <div class="nav-item" onclick="renderRisk()"><span class="dot"></span>Risk analysis</div>
       <div class="nav-item" onclick="renderSettings()"><span class="dot"></span>Settings</div>`;
   } else if(session.role==='caretaker'){
     nav.innerHTML = `<div class="nav-item active" onclick="renderCaretaker()"><span class="dot"></span>Expenses</div>`;
