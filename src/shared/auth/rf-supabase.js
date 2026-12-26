@@ -144,12 +144,12 @@
   /* ---------- sign in / register ---------- */
   function setBusy(on){
     var b=$('authBtn'); if(!b) return; b.disabled=!!on; b.style.opacity=on?'.7':''; 
-    setT(b,on?'Please wait…':(authMode==='signup'?'Register':'Sign in'));
+    setT(b,on?'Please wait…':(authMode==='signup'?'Register':'Log in'));
   }
   function friendly(e){
     var m=String((e&&e.message)||e||'');
     if(/invalid login/i.test(m)) return 'Wrong email or password.';
-    if(/already registered|already exists/i.test(m)) return 'An account with that email already exists. Sign in instead.';
+    if(/already registered|already exists/i.test(m)) return 'An account with that email already exists. Log in instead.';
     if(/password/i.test(m)&&/(least|short|weak)/i.test(m)) return 'Use a stronger password (at least 8 characters).';
     if(/rate limit|too many/i.test(m)) return 'Too many attempts. Wait a minute and try again.';
     if(/fetch|network|lib|failed/i.test(m)) return 'Could not reach the server. Check your connection and try again.';
@@ -206,16 +206,49 @@
         r=await sb.auth.signUp({email:email,password:pw,options:{data:{name:name||email.split('@')[0],agency:name?name+"'s agency":'My agency',account_type:(window.__rfAcctType==='caretaker'?'caretaker':'landlord'),join_code:((document.getElementById('ctCodeInput')||{}).value||'')}}});
 //#endif
         if(r.error) throw r.error;
-        if(!r.data.session){ showAuthError('Check your email to confirm your account, then sign in.'); return; }
+        if(!r.data.session){ showAuthError('Check your email to confirm your account, then log in.'); return; }
       } else {
         r=await sb.auth.signInWithPassword({email:email,password:pw});
         if(r.error) throw r.error;
       }
       await finishLogin(r.data.user,email,false);
-    }catch(e){ showAuthError(friendly(e)); }
+    }catch(e){
+      if(!signup&&/invalid login/i.test(String((e&&e.message)||e))){
+        try{ var ex=await sb.rpc('rf_email_exists',{p_email:email}); if(ex&&ex.data===false){ noAccount(email); showAuthError(''); return; } }catch(x){}
+      }
+      showAuthError(friendly(e));
+    }
     finally{ setBusy(false); }
   };
   if(!LOCAL) window.doAuth=cloudDoAuth;
+
+  /* ---------- "no account" pop-up on Log in ---------- */
+  function noAccount(email){
+    var old=document.getElementById('na-back'); if(old) old.remove();
+    if(!document.getElementById('na-css')){
+      var st=document.createElement('style'); st.id='na-css';
+      st.textContent='#na-back{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:naf .18s ease}@keyframes naf{from{opacity:0}to{opacity:1}}'
+        +'#na-card{width:100%;max-width:380px;background:#fff;color:#1a2b27;border-radius:20px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:inherit}'
+        +'html[data-theme="dark"] #na-card,body.dark #na-card{background:#1c1d1f;color:#f1f1f1}'
+        +'#na-card .na-ic{width:52px;height:52px;border-radius:50%;margin:0 auto 12px;background:rgba(46,109,100,.14);color:#2e6d64;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}'
+        +'#na-card h3{margin:0 0 6px;font-size:19px}#na-card p{margin:0 0 18px;font-size:14px;line-height:1.5;opacity:.75;word-break:break-word}'
+        +'#na-card button{width:100%;height:48px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}'
+        +'#na-reg{background:#2e6d64;color:#fff}#na-x{background:transparent;color:inherit;opacity:.7;margin-top:6px}';
+      document.head.appendChild(st);
+    }
+    var d=document.createElement('div'); d.id='na-back';
+    d.innerHTML='<div id="na-card" role="dialog" aria-modal="true"><div class="na-ic">!</div><h3>You don\u2019t have an account here</h3><p>We could not find an account for <b></b>. Please register to get started.</p><button type="button" id="na-reg">Register</button><button type="button" id="na-x">Try another email</button></div>';
+    d.querySelector('b').textContent=email;
+    document.body.appendChild(d);
+    function close(){ d.remove(); }
+    d.onclick=function(ev){ if(ev.target===d) close(); };
+    document.getElementById('na-x').onclick=function(){ close(); var i=$('phoneInput'); if(i){ i.focus(); i.select&&i.select(); } };
+    document.getElementById('na-reg').onclick=function(){
+      close();
+      try{ setAuthMode('signup'); }catch(x){}
+      setTimeout(function(){ var i=$('phoneInput'); if(i&&!i.value) i.value=email; },850);
+    };
+  }
 
   window.googleSignIn=async function(){
     showAuthError('');
@@ -292,7 +325,7 @@
     try{
       var r=await sb.auth.getSession(), s=r.data&&r.data.session;
       if(!s){ if(oauthBack){ var em=(/error_description=([^&]+)/.exec(location.search+location.hash)||[])[1]; try{ history.replaceState(null,'',location.pathname); }catch(e){} showAuthError(em?decodeURIComponent(em.replace(/\+/g,' ')):'Google sign-in did not finish. Try again.'); return; }
-        if(session){ session=null; signOut(); showAuthError('Please sign in again.'); } return; }
+        if(session){ session=null; signOut(); showAuthError('Please log in again.'); } return; }
       if(!session){                                             /* not signed in locally: only continue when returning from Google */
         if(oauthBack){ try{ history.replaceState(null,'',location.pathname); }catch(e){} setBusy(true); try{ await finishLogin(s.user,s.user.email,false); }finally{ setBusy(false); } }
         return;

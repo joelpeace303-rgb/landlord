@@ -16,23 +16,23 @@ function showAuthError(msg){
 
 const AUTH_COPY = {
 //#if app
-  agent:{signin:['Sign in to RentFlow Agency',"Collect rent and pay landlords from one place."],
+  agent:{signin:['Log in to RentFlow Agency',"Collect rent and pay landlords from one place."],
          signup:['Create your agency account','Add your landlords, collect rent and track your commission.']},
-  finance:{signin:['Sign in to RentFlow Agency',"Collections, expenses and payouts for the agency."],
+  finance:{signin:['Log in to RentFlow Agency',"Collections, expenses and payouts for the agency."],
            signup:['Create your finance account','Your agent will approve you and link you to the agency.']},
 //#else
-  agent:{signin:['Sign in to RentFlow','Run rent collection for all the landlords you manage.'],
+  agent:{signin:['Log in to RentFlow','Run rent collection for all the landlords you manage.'],
          signup:['Create your agent account','Manage properties for landlords and give each one their own portal.']},
 //#endif
-  landlord:{signin:['Sign in to RentFlow',"Track your rent and payouts in one place."],
+  landlord:{signin:['Log in to RentFlow',"Track your rent and payouts in one place."],
 //#if app
             signup:['Create your landlord account','See your rent and payouts as they come in. Your agent links you to your properties.']},
 //#else
             signup:['Create your landlord account','See your rent and payouts as they come in.']},
 //#endif
-  tenant:{signin:['Sign in to your rent portal','Use the login your landlord gave you.'],
-          signup:['Tenant accounts come from your landlord','Ask your landlord for a login, then sign in here.']},
-  caretaker:{signin:['Sign in to RentFlow','Record expenses for the property you look after.'],
+  tenant:{signin:['Log in to your rent portal','Use the login your landlord gave you.'],
+          signup:['Tenant accounts come from your landlord','Ask your landlord for a login, then log in here.']},
+  caretaker:{signin:['Log in to RentFlow','Record expenses for the property you look after.'],
              signup:['Create your caretaker account','Record expenses like water and repairs for a property.']}
 };
 const ROLE_PLACEHOLDER = '<span class="ro-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span class="ro-tx"><b class="ph">Select your role</b></span><span class="rt-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
@@ -104,9 +104,9 @@ function setAuthMode(mode){
   else { rf.classList.remove('settled'); toggleRoleMenu(false); }
   document.getElementById('nameField').classList.toggle('open', mode==='signup');
   if(window.rfLinkRender) rfLinkRender(true);
-  setT(document.getElementById('authBtn'), mode==='signin' ? 'Sign in' : 'Register');
+  setT(document.getElementById('authBtn'), mode==='signin' ? 'Log in' : 'Register');
   setT(document.getElementById('asT'), mode==='signin' ? 'New here?' : 'Already have an account?');
-  setT(document.getElementById('asA'), mode==='signin' ? 'Create an account' : 'Sign in');
+  setT(document.getElementById('asA'), mode==='signin' ? 'Create an account' : 'Log in');
   showAuthError('');
   document.getElementById('phoneInput').style.borderColor = '';
   document.getElementById('passInput').style.borderColor = '';
