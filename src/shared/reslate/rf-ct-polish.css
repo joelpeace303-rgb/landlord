@@ -86,3 +86,9 @@ button{-webkit-tap-highlight-color:transparent}
 .ev-gnum span,.ev-sub,.ev-tile .s,.ev-pc .s{color:rgba(255,255,255,.78)}
 .ev-bar{background:rgba(255,255,255,.14)}.ev-bar i{background:rgba(255,255,255,.9)}
 @media (prefers-reduced-motion:reduce){.ev-hero,.ev-tile,.ev-pc,.caretaker-tab{animation:none!important}.ev-tile,.ev-pc,.ev-card{transition:none!important}}
+/* Rent page plot filter: bigger, easier to tap */
+html #collPlots{gap:10px;padding:4px 2px 12px}
+html #collPlots .cp-tab{height:48px!important;padding:0 22px!important;gap:10px;font-size:16px!important;font-weight:650;border-radius:99px}
+html #collPlots .cp-tab i{width:12px;height:12px}
+html #collPlots .cp-tab em{font-size:13.5px;padding:2px 10px;min-width:26px;text-align:center}
+@media(max-width:640px){html #collPlots .cp-tab{height:46px!important;padding:0 18px!important;font-size:15.5px!important}}

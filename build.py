@@ -34,7 +34,7 @@ import argparse, ast, base64, gzip, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 DIST = os.path.join(ROOT, 'dist')
-PAGES = ('app', 'portal', 'reslate', 'reslate-portal')
+PAGES = ('reslate', 'reslate-portal', 'portal', 'app')   # nested pages first, so the pages that embed them are never stale
 OUTPUT_NAME = {'app': 'RentFlow.html', 'portal': 'portal.html', 'reslate': 'reslate.html', 'reslate-portal': 'reslate-portal.html'}
 PLACEHOLDER = re.compile(r'\{\{(base64|gzip-base64):([a-z0-9_-]+)\}\}')
 
