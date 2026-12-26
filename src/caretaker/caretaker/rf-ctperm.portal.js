@@ -21,7 +21,7 @@
   window.rfSetPerm=function(k){ var l=myL(); if(!l||KEYS.indexOf(k)<0) return; sync(l); l.ctPerm[k]=!l.ctPerm[k]; sync(l);
     try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
     if(window.sToast) sToast({rent:'Collect rent',expenses:'Record expenses',moveout:'Move-outs',requests:'Tenant requests'}[k]+(l.ctPerm[k]?' is on':' is off')); };
-  window.rfSetPermFor=function(id,k){ var l=(DATA.landlords||[]).filter(function(x){ return x.id===id; })[0]; if(!l||KEYS.indexOf(k)<0) return; sync(l); l.ctPerm[k]=!l.ctPerm[k]; sync(l);
+  window.rfSetPermFor=function(id,k){ var l=(DATA.landlords||[]).filter(function(x){ return x.id===id; })[0]; if(!l||KEYS.indexOf(k)<0) return; sync(l); l.ctPerm[k]=!l.ctPerm[k]; l.ctPerm.requests=!!(l.ctPerm.rent||l.ctPerm.moveout); sync(l);
     try{ localStorage.setItem('rf_data',JSON.stringify(DATA.landlords)); }catch(e){} try{ if(window.rfSyncNow) rfSyncNow(); }catch(e){}
     if(window.sToast) sToast(l.name+': '+{rent:'units and rent',expenses:'expenses',moveout:'move-outs and deposits'}[k]+(l.ctPerm[k]?' unlocked':' locked')); try{ renderSettings('caretaker'); }catch(e){} };
   window.rfSetPermAll=function(mode){ (DATA.landlords||[]).forEach(function(l){ var all=mode==='full'; l.ctPerm={rent:all,expenses:true,moveout:all,requests:all}; sync(l); });

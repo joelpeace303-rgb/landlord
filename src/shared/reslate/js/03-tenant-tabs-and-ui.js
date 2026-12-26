@@ -488,6 +488,22 @@
             });
             if (mb && mb.parentElement) mb.parentElement.classList.add('ev-mnav');
         }
+        /* the agent or landlord can lock jobs for the caretaker: hide what is locked, and never land on it */
+        const EV_NEED = { overview: 'rent', plots: 'rent', rent: 'rent', tenants: 'rent', payout: 'rent', expenses: 'expenses', maintenance: 'requests', notices: 'requests', helpers: 'requests' };
+        const EV_ORDER = ['overview', 'plots', 'rent', 'tenants', 'payout', 'expenses', 'past', 'maintenance', 'notices', 'helpers'];
+        function evCan(tab) {
+            const P = (window.__RS_CFG || {}).perm; if (!P) return true;
+            if (tab === 'past') return !!(P.rent || P.moveout);
+            const k = EV_NEED[tab]; return !k || !!P[k];
+        }
+        function evApplyPerm() {
+            const P = (window.__RS_CFG || {}).perm; if (!P) return;
+            document.querySelectorAll('[data-ctab]').forEach(b => { if (!evCan(b.dataset.ctab)) b.style.display = 'none'; });
+            document.querySelectorAll('button[onclick*="openRecordExpenseModal"]').forEach(b => { if (!P.expenses) b.style.display = 'none'; });
+            document.querySelectorAll('button[onclick*="openAddUnitModal"]').forEach(b => { if (!P.rent) b.style.display = 'none'; });
+            const cur = document.querySelector('.caretaker-tab:not(.hidden)'), id = cur && cur.id.replace('ctab-', '');
+            if (!id || !evCan(id)) { const f = EV_ORDER.find(evCan); if (f) switchCaretakerTab(f); }
+        }
         function evRenderTab(t) {
             if (t === 'tenants') evTenants(); else if (t === 'past') evPast(); else if (t === 'payout') evPayout();
         }
@@ -621,6 +637,7 @@
 
         function renderCaretakerEarnings() {
             try { evBuildNav(); } catch (err) { console.warn('nav', err); }
+            try { evApplyPerm(); } catch (err) { console.warn('perm', err); }
             const root = document.getElementById('ev-root');
             if (!root) return;
             const CFG = window.__RS_CFG || {};
@@ -1377,6 +1394,7 @@
         }
 
         function switchCaretakerTab(tabName) {
+            if (!evCan(tabName)) { const f = EV_ORDER.find(evCan); if (f && f !== tabName) return switchCaretakerTab(f); }
             try { evRenderTab(tabName); } catch (err) { console.warn(err); }
             document.querySelectorAll('.caretaker-tab').forEach(tab => tab.classList.add('hidden'));
             const target = document.getElementById(`ctab-${tabName}`);

@@ -206,7 +206,7 @@
     }
     var s=sess()||{}, link=joinLink(ctL||mine||{id:''});
     var cfg={mode:M.kind,step:M.step,plot:M.plot,fromLink:!!M.fromLink,preview:!!(M.preview||(sess()||{}).__real==='landlord'),theme:themeVars(),logo:(function(){var e=document.querySelector('.lmk');return e?getComputedStyle(e).backgroundImage:'';})(),role:((sess()||{}).__real==='landlord'||M.preview)?'Caretaker view':'Caretaker',enter:enter,link:link,name:s.name||'Caretaker',est:plots.length,
-      ct:(ctL&&ctL.caretakerName)||'Your caretaker',ctp:(ctL&&(ctL.caretakerPhone||ctL.phone))||'',rate:(ctL&&(+ctL.caretakerRate||+ctL._ctRate))||0,full:!(window.rfCtLimited&&rfCtLimited())};
+      ct:(ctL&&ctL.caretakerName)||'Your caretaker',ctp:(ctL&&(ctL.caretakerPhone||ctL.phone))||'',rate:(ctL&&(+ctL.caretakerRate||+ctL._ctRate))||0,full:!(window.rfCtLimited&&rfCtLimited()),perm:(function(){ try{ return (M.kind==='caretaker'&&ctL&&window.rfCtPermsFor)?rfCtPermsFor(ctL):null; }catch(e){ return null; } })()};
     return {state:{plotsData:plots,maintenanceTickets:tickets,expensesData:exps,noticesData:notices,activityFeed:act,helperContacts:helpers,staged:staged,past:(window.rfPastList&&mine&&M.kind==='caretaker')?(function(){ try{ return rfPastList(mine); }catch(e){ return []; } })():[]},cfg:cfg,umap:umap,pmap:pmap};
   }
   function rsDoc(st){
