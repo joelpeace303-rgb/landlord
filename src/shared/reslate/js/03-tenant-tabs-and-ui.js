@@ -1075,6 +1075,23 @@
             renderTenantHelpers();
         }
 
+        function helperRowHTML(h) {
+            const nm = String(h.name).replace(/'/g, "\\'");
+            return `
+                <div class="group w-full bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] flex items-center gap-4 sm:gap-5">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${getHelperCategoryBadge(h.category)} flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-ink truncate">${h.name}</h3>
+                        <p class="text-xs sm:text-sm text-ink-muted mt-1 truncate">${h.category} \u2022 ${h.phone} \u2022 ${h.area || 'All Estates'}</p>
+                        ${h.note ? `<p class="text-xs text-ink-subtle mt-1 truncate">${h.note}</p>` : ''}
+                    </div>
+                    <button type="button" onclick="showToast('Opening SMS to ${nm}...')" aria-label="Message ${nm}" class="circle-chevron-btn"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8z"/></svg></button>
+                    <button type="button" onclick="showToast('Dialing ${nm}...')" aria-label="Call ${nm}" class="circle-chevron-btn" style="background:#2e6d64;color:#fff"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102A1.125 1.125 0 005.872 2.25H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></button>
+                </div>`;
+        }
+
         function renderCaretakerHelpers() {
             const filterContainer = document.getElementById('caretaker-helper-filters');
             const listContainer = document.getElementById('caretaker-helpers-list');
@@ -1084,23 +1101,7 @@
                 <button type="button" onclick="setCaretakerHelperFilter('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shrink-0 transition-all ${caretakerHelperFilter === cat ? 'bg-espresso text-white shadow-sm' : 'bg-white border border-black/[0.06] text-ink-muted hover:text-ink'}">${cat}</button>
             `).join('');
             const filtered = caretakerHelperFilter === 'All' ? helperContacts : helperContacts.filter(h => h.category === caretakerHelperFilter);
-            listContainer.innerHTML = filtered.map(h => `
-                <div class="bg-white rounded-[1.5rem] p-5 shadow-soft border border-black/[0.04] flex flex-col justify-between gap-4">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getHelperCategoryBadge(h.category)}">${h.category}</span>
-                            <span class="text-[11px] text-ink-subtle truncate">${h.area || 'All Estates'}</span>
-                        </div>
-                        <h3 class="text-sm font-bold text-ink truncate">${h.name}</h3>
-                        <p class="text-xs text-ink-muted tabular-nums mt-0.5">${h.phone}</p>
-                        ${h.note ? `<p class="text-xs text-ink-subtle mt-2">${h.note}</p>` : ''}
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="showToast('Dialing ${h.name}...')" class="py-2 rounded-xl bg-espresso text-white text-xs font-semibold">Call</button>
-                        <button type="button" onclick="showToast('Opening SMS to ${h.name}...')" class="py-2 rounded-xl bg-surface text-ink text-xs font-semibold">Message</button>
-                    </div>
-                </div>
-            `).join('') || `<div class="col-span-full p-6 rounded-2xl bg-white text-center text-xs text-ink-subtle">No helpers found.</div>`;
+            listContainer.innerHTML = filtered.map(h => helperRowHTML(h)).join('') || `<div class="col-span-full p-6 rounded-2xl bg-white text-center text-xs text-ink-subtle">No helpers found.</div>`;
         }
 
         function renderCaretakerAll() {
@@ -1202,32 +1203,7 @@
                 return;
             }
 
-            listContainer.innerHTML = filtered.map(h => `
-                <div class="rounded-2xl bg-surface/80 p-5 border border-black/[0.04] flex flex-col justify-between gap-4">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getHelperCategoryBadge(h.category)}">${h.category}</span>
-                            <span class="text-[11px] text-ink-subtle truncate">${h.area || 'All Estates'}</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 border border-black/[0.04]">
-                                <svg class="w-4 h-4 text-ink-muted" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <h3 class="text-sm font-bold text-ink truncate">${h.name}</h3>
-                                <p class="text-xs text-ink-muted tabular-nums">${h.phone}</p>
-                            </div>
-                        </div>
-                        ${h.note ? `<p class="text-xs text-ink-subtle mt-2.5 leading-relaxed">${h.note}</p>` : ''}
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="showToast('Dialing ${h.name}...')" class="py-2 rounded-xl bg-espresso hover:bg-espresso-hover text-white text-xs font-semibold transition-all active:scale-95">Call</button>
-                        <button type="button" onclick="showToast('Opening SMS to ${h.name}...')" class="py-2 rounded-xl bg-white hover:bg-[#EAE7E0] border border-black/[0.05] text-ink text-xs font-semibold transition-all active:scale-95">Message</button>
-                    </div>
-                </div>
-            `).join('');
+            listContainer.innerHTML = filtered.map(h => helperRowHTML(h)).join('');
         }
 
         function openAddUnitModal() {
