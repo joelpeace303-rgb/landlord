@@ -17,6 +17,13 @@ function sSet(path,el){ const p=path.split('.'); let o=SET; for(let i=0;i<p.leng
 function sPaybill(id,el){
   const l=DATA.landlords.find(x=>x.id===id); if(!l) return; const v=el.value.replace(/\D/g,'');
   if(v&&(v.length<5||v.length>7)){ alert('A Paybill number has 5 to 7 digits.'); el.value=l.paybill||''; return; }
+  if(l.payMode!=='own'){
+    /* agency Paybill: one number for everyone, the account number tells landlords and tenants apart */
+    try{ SET.agency.paybill=v; setSave(); }catch(e){}
+    DATA.landlords.forEach(x=>{ if(x.payMode!=='own') x.paybill=v; });
+    rfSaveData(); sToast(v?'Agency Paybill saved for all landlords':'Paybill cleared'); try{ renderSettings('system'); }catch(e){}
+    return;
+  }
   const dup=v&&DATA.landlords.find(x=>x.id!==id&&x.paybill===v);
   if(dup&&!confirm(dup.name+' already uses this Paybill. Use it for '+l.name+' too?')){ el.value=l.paybill||''; return; }
   l.paybill=v; el.value=v; rfSaveData(); sToast(v?'Paybill saved':'Paybill cleared');

@@ -11,6 +11,23 @@
       return (L.units||[]).some(function(x){ return K(x.acct)===k&&!(L===l&&uk&&U(x.unit)===uk); });
     });
   };
+  /* one Paybill for the whole agency; and the system itself makes every account number unique */
+  window.rfFixAccts=function(){
+    var fixed=0, seen={}, L=(typeof DATA!=='undefined'&&DATA.landlords)||[];
+    try{ var ap=(typeof SET!=='undefined')&&SET.agency&&SET.agency.paybill; if(ap) L.forEach(function(l){ if(l.payMode!=='own'&&l.paybill!==ap){ l.paybill=ap; fixed++; } }); }catch(e){}
+    L.forEach(function(l){ (l.units||[]).forEach(function(u){ if(u.acct) seen[K(u.acct)]=1; }); });
+    L.forEach(function(l){ (l.tenants||[]).forEach(function(t){
+      if(!t.acct) return; var k=K(t.acct);
+      if(seen[k]&&!(l.units||[]).some(function(u){ return K(u.acct)===k&&U(u.unit)===U(t.unit); })){
+        var base=String(t.acct).toUpperCase().replace(/\s+/g,''), n=2, a=base+'-'+n;
+        while(seen[K(a)]||rfAcctUsed(a,l,t.unit)) a=base+'-'+(++n);
+        t.acct=a; k=K(a); fixed++;
+      }
+      seen[k]=1;
+    }); });
+    return fixed;
+  };
+  setInterval(function(){ try{ if(typeof DATA!=='undefined'&&rfFixAccts()&&window.rfSaveData) rfSaveData(); }catch(e){} },5000);
   window.rfUnitAcct=function(l,unit){ if(!l||!unit) return null; var uk=U(unit), x=(l.units||[]).filter(function(u){ return U(u.unit)===uk; })[0]; return x?x.acct:null; };
   /* which plot a tenant belongs to (tenants without one count towards the first plot) */
   function plotOf(l,t){ var ps=l.plots||[]; return (t.plot&&ps.some(function(p){ return p.id===t.plot; }))?t.plot:(ps[0]&&ps[0].id); }
