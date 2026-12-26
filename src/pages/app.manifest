@@ -221,8 +221,6 @@ script         id=rf-join                        shared/auth/rf-join.js
 style          id=rf-tcode-css                   shared/auth/rf-tcode-css.css
 script         id=rf-tcode                       shared/auth/rf-tcode.js
 script         id=rf-roledemo                    shared/auth/rf-roledemo.js
-style          id=rf-first-css                   shared/boot/rf-first-css.css
-script         id=rf-firstrun                    shared/boot/rf-firstrun.js
 ws             '\n\n\n\n'
 style          id=rf-ct-cards3                   caretaker/caretaker/rf-ct-cards3.css
 ws             '\n\n'
