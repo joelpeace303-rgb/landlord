@@ -36,6 +36,7 @@ function buildNav(){
       <div class="nav-item active" onclick="renderAgentOverview()"><span class="dot"></span>Overview</div>
       <div class="nav-item" onclick="renderAgentLandlords()"><span class="dot"></span>Landlords</div>
       <div class="nav-item" onclick="renderAgentCollections()"><span class="dot"></span>Collections</div>
+      <div class="nav-item" onclick="renderWorkers()"><span class="dot"></span>Workers</div>
       <div class="nav-item" onclick="rfTL.open()"><span class="dot"></span>Tenant sign-ups<span class="tl-badge" data-tl-badge></span></div>
       <div class="nav-item" onclick="renderAgentEarnings()"><span class="dot"></span>Earnings</div>
       <div class="nav-item" onclick="renderAgentExpenses()"><span class="dot"></span>Expenses</div>
