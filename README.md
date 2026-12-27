@@ -79,3 +79,11 @@ Agencies, landlords and caretakers never enter keys. Set these once as **secrets
 | `GROQ_API_KEY` | AI assistant |
 
 Safaricom calls `https://<site>/api/mpesa-callback?k=<MPESA_CALLBACK_KEY>` automatically; no registration is needed for STK push.
+
+### Go-live checklist (developer)
+1. Add the secrets above. Set `MPESA_CALLBACK_KEY` to a long secret you choose; the tools below use it as `?k=`.
+2. `https://<site>/api/setup-status?k=KEY` shows which secrets are still missing and whether Safaricom accepts the Daraja keys.
+3. `https://<site>/api/mpesa-setup?k=KEY` registers the Paybill callbacks (once per shortcode / environment).
+4. Sandbox only: `https://<site>/api/mpesa-simulate?k=KEY&acct=A1-KAM&amount=500` pretends a tenant paid the Paybill.
+5. `https://<site>/api/reminders-run?k=KEY` shows who would get a reminder now (dry run, sends nothing). Reminders go out by themselves every 30 minutes between 08:00 and 17:30 Nairobi time, at most one per tenant per day.
+How it works: tenants pay the Paybill with their account number; Safaricom calls `/api/mpesa-c2b`, which adds the payment to the tenant's balance and logs it. Duplicate receipts are ignored.
