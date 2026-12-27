@@ -1,7 +1,13 @@
-/* shows which version is live (testing). Remove this block before going live. */
-(function(){ window.RF_BUILD='build 1128-coll'; var o=window.enterApp; if(typeof o!=='function') return;
-//#if app
-  window.enterApp=function(){ var r=o.apply(this,arguments); try{ var e=document.getElementById('whoRole'); if(e&&!/build/.test(e.textContent)) e.textContent+=' \u00b7 '+window.RF_BUILD; }catch(x){} return r; }; })();
-//#else
-  window.enterApp=function(){ var r=o.apply(this,arguments); try{ var e=document.getElementById('whoRole'); if(e&&!/build/.test(e.textContent)) {} }catch(x){} return r; }; })();
-//#endif
+/* Build stamp. When it changes, stale copies kept by the browser from older versions are cleared once
+   (cached data and old caches). Cloud data is reloaded from Supabase after sign-in, so nothing is lost. Bump it on big releases. */
+(function(){
+  window.RF_BUILD='2026-12-27-a';
+  try{
+    if(localStorage.getItem('rf_build')!==window.RF_BUILD){
+      ['rf_data','rf_settings','rf_portal','rf_host_open','rf_host_rates','rf_child_session'].forEach(function(k){ localStorage.removeItem(k); });
+      localStorage.setItem('rf_build',window.RF_BUILD);
+      if(window.caches&&caches.keys) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    }
+  }catch(e){}
+})();
