@@ -367,5 +367,5 @@
   }
   window.rfPullNow=pullNow;
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) pullNow(); });
-  setInterval(function(){ if(!document.hidden&&ctx&&ctx.role!=='caretaker') pullNow(); },20000);
+  setInterval(function(){ if(!document.hidden&&ctx&&ctx.role!=='caretaker') pullNow(); },45000);
 })();

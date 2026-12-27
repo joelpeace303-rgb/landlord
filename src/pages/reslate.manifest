@@ -2,9 +2,7 @@
 # Syntax: see build.py. "+" lines continue the previous entry.
 
 html           shared/reslate/markup/head-open.html
-script-inline  src=https://cdn.tailwindcss.com   -
 html           shared/reslate/markup/head-fonts.html
-script         -                                 shared/reslate/tailwind-config.js
 ws             '\n    '
 style          -                                 shared/reslate/base.css
 style          id=rs-cptabs                      shared/reslate/rs-cptabs.css
