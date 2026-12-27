@@ -156,6 +156,7 @@
                 (t.unitId === currentUnit.id || (!t.unitId && t.unit && t.unit.startsWith(currentUnit.name)))
             );
 
+            if (!container) { if (homeSub) { const n = displayTickets.filter(t => t.status !== 'Resolved').length; homeSub.textContent = n ? `${n} active ticket${n > 1 ? 's' : ''}` : 'Report an issue'; } return; }
             if (homeSub) {
                 const openCount = displayTickets.filter(t => t.status !== 'Resolved').length;
                 homeSub.textContent = openCount ? `${openCount} active ticket${openCount > 1 ? 's' : ''}` : 'Report an issue';
