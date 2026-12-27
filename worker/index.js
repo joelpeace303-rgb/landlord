@@ -119,18 +119,116 @@ async function sendSms(req, env) {
   return json({ sent: ok.length, failed: rec.length - ok.length, cost: (d.SMSMessageData && d.SMSMessageData.Message) || '' });
 }
 
+/* ---- M-Pesa (Safaricom Daraja). One set of developer credentials, held only as Worker secrets:
+   MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_PASSKEY, MPESA_ENV (sandbox|live),
+   MPESA_CALLBACK_KEY (any long random text), SUPABASE_SERVICE_KEY. Nothing is stored per agency. ---- */
+const mpHost = (env) => (env.MPESA_ENV === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke');
+const mpReady = (env) => !!(env.MPESA_CONSUMER_KEY && env.MPESA_CONSUMER_SECRET && env.MPESA_SHORTCODE && env.MPESA_PASSKEY);
+async function mpToken(env) {
+  const r = await fetch(mpHost(env) + '/oauth/v1/generate?grant_type=client_credentials', {
+    headers: { Authorization: 'Basic ' + btoa(env.MPESA_CONSUMER_KEY + ':' + env.MPESA_CONSUMER_SECRET) },
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) throw new Error('Safaricom refused the developer keys (' + r.status + ').');
+  return j.access_token;
+}
+const sbRest = (env, path, init, key, jwt) => fetch(SUPABASE_URL + '/rest/v1/' + path, {
+  ...init,
+  headers: { apikey: key, Authorization: 'Bearer ' + (jwt || key), 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init && init.headers) },
+});
+
+async function mpesaConfig(req, env) {
+  const b = await req.json().catch(() => ({}));
+  if (b.action === 'status') {
+    const info = mpReady(env) ? { env: env.MPESA_ENV === 'live' ? 'live' : 'sandbox', shortcode: String(env.MPESA_SHORTCODE), updated_at: new Date().toISOString(), managed: true } : null;
+    return json({ agency: info, landlords: {}, managed: true, ready: !!info });
+  }
+  if (b.action === 'test') {
+    if (!mpReady(env)) return json({ ok: false, error: 'M-Pesa is not set up yet. The developer adds the Daraja keys as Cloudflare secrets.' });
+    try { await mpToken(env); return json({ ok: true, env: env.MPESA_ENV === 'live' ? 'live' : 'sandbox' }); }
+    catch (e) { return json({ ok: false, error: e.message }); }
+  }
+  return json({ error: 'M-Pesa keys are managed by RentFlow. Nothing to save here.' }, 400);
+}
+
+async function mpesaStk(req, env) {
+  if (!mpReady(env)) return json({ error: 'M-Pesa is not set up yet. The developer adds the Daraja keys as Cloudflare secrets.' }, 503);
+  if (!env.SUPABASE_SERVICE_KEY || !env.MPESA_CALLBACK_KEY) return json({ error: 'M-Pesa is not finished: SUPABASE_SERVICE_KEY or MPESA_CALLBACK_KEY is missing.' }, 503);
+  const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  const b = await req.json().catch(() => ({}));
+  const amount = Math.round(Number(b.amount));
+  const phone = kePhone(b.phone).replace('+', '');
+  if (!(amount >= 1 && amount <= 250000)) return json({ error: 'Enter an amount between 1 and 250,000.' }, 400);
+  if (!phone) return json({ error: 'Enter a valid Safaricom number, like 0712 345 678.' }, 400);
+  // who is being paid for: staff name a tenant account (database rules check they may see it); a tenant pays for their own unit
+  let tenant = null, uid = null;
+  const u = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + jwt } }).then((r) => r.json()).catch(() => ({}));
+  uid = u && u.id;
+  if (b.acct) {
+    const r = await sbRest(env, 'tenants?acct=eq.' + encodeURIComponent(String(b.acct)) + '&select=id,acct,agency_id&limit=1', { method: 'GET' }, SUPABASE_KEY, jwt);
+    const rows = await r.json().catch(() => []);
+    tenant = Array.isArray(rows) ? rows[0] : null;
+    if (!tenant) return json({ error: 'Tenant account not found, or you cannot collect for it.' }, 404);
+  } else {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/tenant_pay_target', { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + jwt, 'Content-Type': 'application/json' }, body: '{}' });
+    tenant = await r.json().catch(() => null);
+    if (!tenant || !tenant.acct) return json({ error: 'Your account is not linked to a unit yet.' }, 404);
+  }
+  const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14);
+  const tok = await mpToken(env);
+  const origin = new URL(req.url).origin;
+  const r = await fetch(mpHost(env) + '/mpesa/stkpush/v1/processrequest', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      BusinessShortCode: env.MPESA_SHORTCODE, Password: btoa(env.MPESA_SHORTCODE + env.MPESA_PASSKEY + ts), Timestamp: ts,
+      TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: env.MPESA_SHORTCODE, PhoneNumber: phone,
+      CallBackURL: origin + '/api/mpesa-callback?k=' + encodeURIComponent(env.MPESA_CALLBACK_KEY),
+      AccountReference: String(tenant.acct).slice(0, 12), TransactionDesc: 'Rent',
+    }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.ResponseCode !== '0') return json({ error: 'Safaricom said: ' + (d.errorMessage || d.ResponseDescription || ('error ' + r.status)) }, 502);
+  const ins = await sbRest(env, 'mpesa_payments', {
+    method: 'POST',
+    body: JSON.stringify({ agency_id: tenant.agency_id || null, tenant_acct: tenant.acct, tenant_id: tenant.id, tenant_cid: d.CheckoutRequestID, phone, amount, status: 'pending', applied: false, checkout_id: d.CheckoutRequestID, user_id: b.acct ? null : uid }),
+  }, env.SUPABASE_SERVICE_KEY);
+  const row = await ins.json().catch(() => null);
+  if (!ins.ok || !row || !row[0]) return json({ error: 'The prompt was sent but the payment could not be recorded. Please tell your agent.' }, 502);
+  return json({ id: row[0].id, cid: d.CheckoutRequestID });
+}
+
+async function mpesaCallback(req, env) {
+  const k = new URL(req.url).searchParams.get('k') || '';
+  if (!env.MPESA_CALLBACK_KEY || k !== env.MPESA_CALLBACK_KEY || !env.SUPABASE_SERVICE_KEY) return json({ ResultCode: 1, ResultDesc: 'Rejected' }, 403);
+  const body = await req.json().catch(() => ({}));
+  const cb = (body.Body || {}).stkCallback || {};
+  if (!cb.CheckoutRequestID) return json({ ResultCode: 1, ResultDesc: 'Bad request' }, 400);
+  const meta = {}; ((cb.CallbackMetadata || {}).Item || []).forEach((i) => { meta[i.Name] = i.Value; });
+  const code = Number(cb.ResultCode);
+  const patch = code === 0
+    ? { status: 'paid', receipt: String(meta.MpesaReceiptNumber || ''), amount: Number(meta.Amount) || undefined, paid_at: new Date().toISOString(), result_desc: cb.ResultDesc || '' }
+    : { status: code === 1032 ? 'cancelled' : 'failed', result_desc: cb.ResultDesc || '' };
+  await sbRest(env, 'mpesa_payments?checkout_id=eq.' + encodeURIComponent(cb.CheckoutRequestID) + '&status=eq.pending', { method: 'PATCH', body: JSON.stringify(patch) }, env.SUPABASE_SERVICE_KEY);
+  return json({ ResultCode: 0, ResultDesc: 'Accepted' });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
-    if (!env.GROQ_API_KEY && url.pathname !== '/api/send-sms') return json({ error: 'AI is not set up yet (missing key).' }, 503);
-    if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
     try {
+      if (url.pathname === '/api/mpesa-callback') return await mpesaCallback(req, env);   // Safaricom calls this; guarded by the secret key in the link
+      if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
+      const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract'].includes(url.pathname);
+      if (ai && !env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
+      if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
       if (url.pathname === '/api/send-sms') return await sendSms(req, env);
       if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
       if (url.pathname === '/api/groq-extract') return await groqExtract(req, env);
+      if (url.pathname === '/api/mpesa-stk') return await mpesaStk(req, env);
+      if (url.pathname === '/api/mpesa-config') return await mpesaConfig(req, env);
       return json({ error: 'Not found' }, 404);
     } catch (e) { return json({ error: String((e && e.message) || e) }, 502); }
   },

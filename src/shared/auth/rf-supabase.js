@@ -134,6 +134,12 @@
     var seed=false;
     if(r.data.length){ DATA.landlords=r.data; }
     else if(ctx.role==='agent'){ DATA.landlords=JSON.parse(window.__RF_DEMO||'[]'); seed=true; }
+    else if(ctx.role==='landlord'&&!ctx.landlord){
+      /* a landlord who registered on their own starts with an empty book of their own */
+      var nid='l'+Date.now().toString(36);
+      DATA.landlords=[{id:nid,name:ctx.name||'My properties',commissionRate:0,caretakerRate:0,paybill:'',phone:'',plots:[],tenants:[],expenses:[],pendingExp:[]}];
+      ctx.landlord=ctx.pre+nid; seed=true;
+    }
     else return false;
     var st=(r.agency&&r.agency.settings)||{};
     try{ for(var k in SET_DEF){ if(st[k]) Object.assign(SET[k],st[k]); } setSave(); }catch(e){}

@@ -12,8 +12,8 @@
       }
 //#endif
       var sb=await rfSupabase(); if(!sb||!cx()) return {err:'Sign in with your cloud account first. M-Pesa prompts only work when you are connected.'};
-      var r=await sb.functions.invoke(fn,{body:body});
-      if(r.error){ var m=r.error.message||'Request failed'; try{ var j=await r.error.context.json(); if(j&&j.error) m=j.error; }catch(e){} if(/Failed to send|fetch/i.test(m)) m='Could not reach the M-Pesa function. Check that '+fn+' is deployed in Supabase.'; return {err:m}; }
+      var r=await window.rfApi(fn,{body:body});
+      if(r.error){ var m=r.error.message||'Request failed'; if(/Failed to fetch|NetworkError/i.test(m)) m='Could not reach the payment service. Check your connection and try again.'; return {err:m}; }
       if(r.data&&r.data.error) return {err:r.data.error};
       return {data:r.data};
     }catch(e){ return {err:String(e&&e.message||e)}; }
@@ -27,22 +27,17 @@
 
   /* ---------- settings blocks ---------- */
   function form(scope,lid,own){
-    return '<div class="mp-form" data-form="1"><div class="mp-f"><span>Environment</span><select data-k="env"><option value="sandbox">Sandbox (testing)</option><option value="live">Live (real money)</option></select></div>'
-      +'<div class="mp-f"><span>Paybill / shortcode</span><input data-k="shortcode" inputmode="numeric" maxlength="7" placeholder="e.g. 174379"></div>'
-      +'<div class="mp-f"><span>Consumer key</span><input data-k="consumer_key" autocomplete="off" placeholder="from Daraja"></div>'
-      +'<div class="mp-f"><span>Consumer secret</span><input data-k="consumer_secret" type="password" autocomplete="new-password" placeholder="from Daraja"></div>'
-      +'<div class="mp-f"><span>Passkey</span><input data-k="passkey" type="password" autocomplete="new-password" placeholder="Lipa Na M-Pesa passkey"></div>'
-      +'<div class="mp-acts"><button type="button" class="pri" onclick="rfMp.save(this)">Save</button><button type="button" onclick="rfMp.test(this)">Test connection</button><button type="button" onclick="rfMp.sandbox(this)">Fill sandbox test values</button><button type="button" class="red" onclick="rfMp.remove(this)">Remove</button></div><div class="mp-msg"></div></div>';
+    return '<div class="mp-form" data-managed="1"><div class="mp-note" style="margin:0">M-Pesa is connected by RentFlow. You do not need to enter any keys. Tenants pay to the Paybill shown above with their own account number, and the payment is matched to the right unit automatically.</div><div class="mp-acts"><button type="button" onclick="rfMp.test(this)">Check connection</button></div><div class="mp-msg"></div></div>';
   }
   window.rfMpesaAgencyBox=function(){
     return '<div class="sg-t">Agency Paybill · M-Pesa STK push</div><div class="mp-box" data-scope="agency"><div class="mp-head"><b>Shared Paybill for the whole agency</b><span class="mp-st">Checking…</span></div><div class="mp-note">Landlords set to "Agency Paybill" are paid through this one. Tenants use their own account number (like A2-KAM) so each payment is matched to the right unit.</div>'+form('agency','',false)+'</div>';
   };
   window.rfMpIcon=function(sz){ return '<svg viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="11" height="19" rx="3"/><path d="M9.5 5.5h3"/><path d="M8.5 10h5M8.5 13h3"/><circle cx="17.5" cy="17" r="4.6" fill="#fff" stroke="none"/><path d="M15.4 17.1l1.5 1.5 2.7-3" stroke="#17884A" stroke-width="1.9"/></svg>'; };
   window.rfMpesaLandlordBox=function(l){
-    var solo=!!(session&&session.role==='landlord'); if(solo) l.payMode='own';
-    var own=l.payMode==='own';
+    var solo=!!(session&&session.role==='landlord'); l.payMode='agency';
+    var own=false;
     return '<div class="mp-box" data-scope="landlord" data-lid="'+E(l.id)+'"><div class="mp-head"><span class="mp-hl"><span class="mp-logo sm">'+rfMpIcon(18)+'</span><b>'+(solo?'Your Paybill':'How '+E(l.name)+'’s tenants pay')+'</b></span><span class="mp-st">Checking…</span></div>'
-      +(solo?'':'<div class="mp-seg"><button type="button" data-m="agency" class="'+(own?'':'on')+'" onclick="rfMp.mode(this)">Agency Paybill</button><button type="button" data-m="own" class="'+(own?'on':'')+'" onclick="rfMp.mode(this)">Own Paybill</button></div>')
+      +('' &&'<div class="mp-seg"><button type="button" data-m="agency" class="'+(own?'':'on')+'" onclick="rfMp.mode(this)">Agency Paybill</button><button type="button" data-m="own" class="'+(own?'on':'')+'" onclick="rfMp.mode(this)">Own Paybill</button></div>')
       +'<div class="mp-note" data-note="1"></div>'+(own?form('landlord',l.id,true):'')+'</div>';
   };
   function boxOf(el){ return el.closest('.mp-box'); }
@@ -52,7 +47,7 @@
     if(st){ info=scope==='agency'?st.agency:(st.landlords||{})[c.pre+box.dataset.lid]; }
     var own=scope==='agency'||(lById(box.dataset.lid)||{}).payMode==='own';
     if(own){ stEl.textContent=info?(info.env==='live'?'Live':'Sandbox')+' · Paybill '+info.shortcode:'Not set up'; stEl.className='mp-st'+(info?' ok':''); }
-    var f=box.querySelector('[data-form]');
+    var f=null;
     if(f&&info){ f.querySelector('[data-k=env]').value=info.env; f.querySelector('[data-k=shortcode]').value=info.shortcode; ['consumer_key','consumer_secret','passkey'].forEach(function(k){ var el=f.querySelector('[data-k='+k+']'); if(document.activeElement===el) return; el.placeholder='Saved'; el.value=MASK; el.dataset.saved='1'; }); var mm=box.querySelector('.mp-msg'); if(mm&&!mm.textContent){ var dt=''; try{ dt=new Date(info.updated_at).toLocaleString('en-KE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){} mm.textContent='✓ Saved'+(dt?' on '+dt:'')+'. Keys are stored encrypted. Type new values only to change them.'; mm.className='mp-msg ok'; } }
     var note=box.querySelector('[data-note]');
     if(note&&scope==='landlord'){
@@ -60,7 +55,7 @@
       else { var ag=st&&st.agency; note.textContent=ag?'Rent goes to the agency Paybill '+ag.shortcode+'. Account numbers tell the system which landlord and tenant it belongs to.':'Rent goes to the agency Paybill. Set that up first, under Agency Paybill.'; if(!own){ stEl.textContent=ag?'Agency Paybill '+ag.shortcode:'Agency Paybill not set up'; stEl.className='mp-st'+(ag?' ok':''); } }
     }
   }
-  async function hydrate(){ var boxes=document.querySelectorAll('.mp-box'); if(!boxes.length) return; await status(); document.querySelectorAll('.mp-box').forEach(paint); }
+  async function hydrate(){ var boxes=document.querySelectorAll('.mp-box'); if(!boxes.length) return; await status(); try{ if(ST&&ST.agency&&ST.agency.shortcode&&String(SET.agency.paybill)!==String(ST.agency.shortcode)) syncPaybill('agency','',ST.agency.shortcode); }catch(e){} document.querySelectorAll('.mp-box').forEach(paint); }
   function msg(box,t,kind){ var m=box.querySelector('.mp-msg'); if(m){ m.textContent=t||''; m.className='mp-msg'+(kind?' '+kind:''); } }
   function body(box){
     var f=box.querySelector('[data-form]'), b={scope:box.dataset.scope,landlord_id:box.dataset.scope==='landlord'?cx().pre+box.dataset.lid:undefined};

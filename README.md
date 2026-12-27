@@ -64,3 +64,18 @@ Finding something: `grep -rl "someFunction" src/`
   base files would remove the order-dependence, but needs testing, so I left them as they were.
 - A few big files are one large closure and could not be split by moving text alone:
   `assistant/ai-assistant.js`, `tenant-portal/rf-tenant-portal.js`, `reslate-bridge/rs-portals.js`, `caretaker/rf-ctunits.js`.
+
+## Developer setup: credentials live only in Cloudflare (Workers > landlord > Settings > Variables and Secrets)
+
+Agencies, landlords and caretakers never enter keys. Set these once as **secrets**:
+
+| Secret | What |
+|---|---|
+| `AT_API_KEY`, `AT_USERNAME`, `AT_SENDER_ID` | Africa's Talking SMS (username `sandbox` for testing) |
+| `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`, `MPESA_SHORTCODE`, `MPESA_PASSKEY` | Safaricom Daraja app |
+| `MPESA_ENV` | `sandbox` or `live` |
+| `MPESA_CALLBACK_KEY` | any long random text; guards the Safaricom callback link |
+| `SUPABASE_SERVICE_KEY` | Supabase secret key, used only by the Worker to record payments |
+| `GROQ_API_KEY` | AI assistant |
+
+Safaricom calls `https://<site>/api/mpesa-callback?k=<MPESA_CALLBACK_KEY>` automatically; no registration is needed for STK push.

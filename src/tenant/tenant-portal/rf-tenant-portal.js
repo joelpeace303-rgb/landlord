@@ -323,10 +323,10 @@
     box.innerHTML='<div class="tp-wait"><div class="tp-spin"></div><b>Sending request…</b></div>';
 //#if app
     var guest=!(window.rfCtx&&rfCtx()&&rfCtx().role==='tenant');
-    var sbp; rfSupabase().then(function(sb){ sbp=sb; return sb.functions.invoke(guest?'tenant-stk':'mpesa-stk',{body:guest?{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}:{amount:amt,phone:ph}}); }).then(async function(r){
+    var sbp; rfSupabase().then(function(sb){ sbp=sb; return guest?sb.functions.invoke('tenant-stk',{body:{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}}):window.rfApi('mpesa-stk',{body:{amount:amt,phone:ph}}); }).then(async function(r){
 //#else
     var direct=!!(window.rsDirectOn&&window.rsDirectOn()&&!preview); var guest=direct||!(window.rfCtx&&rfCtx()&&rfCtx().role==='tenant');
-    var sbp; (direct?window.rsDirectPush(amt,ph,P):rfSupabase().then(function(sb){ sbp=sb; return sb.functions.invoke(guest?'tenant-stk':'mpesa-stk',{body:guest?{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}:{amount:amt,phone:ph}}); })).then(async function(r){
+    var sbp; (direct?window.rsDirectPush(amt,ph,P):rfSupabase().then(function(sb){ sbp=sb; return guest?sb.functions.invoke('tenant-stk',{body:{action:'pay',code:(session&&session.tcode)||'',amount:amt,phone:ph}}):window.rfApi('mpesa-stk',{body:{amount:amt,phone:ph}}); })).then(async function(r){
 //#endif
       if(!alive) return;
       var err=null;
