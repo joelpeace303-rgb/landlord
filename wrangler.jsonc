@@ -2,5 +2,6 @@
   "name": "landlord",
   "main": "worker/index.js",
   "compatibility_date": "2025-01-01",
+  "triggers": { "crons": ["*/30 5-14 * * *"] },
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] }
 }

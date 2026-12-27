@@ -93,14 +93,8 @@ function kePhone(x) {
   if (/^[17]\d{8}$/.test(s)) return '+254' + s;
   return '';
 }
-async function sendSms(req, env) {
-  if (!env.AT_API_KEY) return json({ error: 'SMS is not set up yet (missing Africa\'s Talking key).' }, 503);
-  const b = await req.json();
-  const message = String(b.message || '').trim().slice(0, 640);
-  const list = (Array.isArray(b.to) ? b.to : [b.to]).map(kePhone).filter(Boolean);
-  const to = [...new Set(list)].slice(0, 50);
-  if (!message) return json({ error: 'Write a message first.' }, 400);
-  if (!to.length) return json({ error: 'No valid Kenyan phone number to send to.' }, 400);
+async function atSend(env, to, message) {
+  if (!env.AT_API_KEY) return { error: 'SMS is not set up yet (missing Africa\'s Talking key).' };
   const user = env.AT_USERNAME || 'sandbox';
   const host = user === 'sandbox' ? 'api.sandbox.africastalking.com' : 'api.africastalking.com';
   const form = new URLSearchParams({ username: user, to: to.join(','), message });
@@ -111,12 +105,22 @@ async function sendSms(req, env) {
     body: form,
   });
   const txt = await r.text();
-  let d; try { d = JSON.parse(txt); } catch (e) { return json({ error: 'SMS provider said: ' + txt.slice(0, 160) }, 502); }
+  let d; try { d = JSON.parse(txt); } catch (e) { return { error: 'SMS provider said: ' + txt.slice(0, 160) }; }
   const rec = (d.SMSMessageData && d.SMSMessageData.Recipients) || [];
   const ok = rec.filter((x) => /success|sent|queued/i.test(x.status || '') || x.statusCode === 101);
-  if (!r.ok || !rec.length) return json({ error: 'SMS provider refused it (' + r.status + ').' }, 502);
-  if (!ok.length) return json({ error: 'Not sent: ' + (rec[0].status || 'unknown reason') }, 502);
-  return json({ sent: ok.length, failed: rec.length - ok.length, cost: (d.SMSMessageData && d.SMSMessageData.Message) || '' });
+  if (!r.ok || !rec.length) return { error: 'SMS provider refused it (' + r.status + ').' };
+  if (!ok.length) return { error: 'Not sent: ' + (rec[0].status || 'unknown reason') };
+  return { sent: ok.length, failed: rec.length - ok.length, cost: (d.SMSMessageData && d.SMSMessageData.Message) || '' };
+}
+async function sendSms(req, env) {
+  if (!env.AT_API_KEY) return json({ error: 'SMS is not set up yet (missing Africa\'s Talking key).' }, 503);
+  const b = await req.json();
+  const message = String(b.message || '').trim().slice(0, 640);
+  const to = [...new Set((Array.isArray(b.to) ? b.to : [b.to]).map(kePhone).filter(Boolean))].slice(0, 50);
+  if (!message) return json({ error: 'Write a message first.' }, 400);
+  if (!to.length) return json({ error: 'No valid Kenyan phone number to send to.' }, 400);
+  const r = await atSend(env, to, message);
+  return r.error ? json({ error: r.error }, 502) : json(r);
 }
 
 /* ---- M-Pesa (Safaricom Daraja). One set of developer credentials, held only as Worker secrets:
@@ -209,8 +213,143 @@ async function mpesaCallback(req, env) {
   const patch = code === 0
     ? { status: 'paid', receipt: String(meta.MpesaReceiptNumber || ''), amount: Number(meta.Amount) || undefined, paid_at: new Date().toISOString(), result_desc: cb.ResultDesc || '' }
     : { status: code === 1032 ? 'cancelled' : 'failed', result_desc: cb.ResultDesc || '' };
-  await sbRest(env, 'mpesa_payments?checkout_id=eq.' + encodeURIComponent(cb.CheckoutRequestID) + '&status=eq.pending', { method: 'PATCH', body: JSON.stringify(patch) }, env.SUPABASE_SERVICE_KEY);
+  const pr = await sbRest(env, 'mpesa_payments?checkout_id=eq.' + encodeURIComponent(cb.CheckoutRequestID) + '&status=eq.pending', { method: 'PATCH', body: JSON.stringify(patch) }, env.SUPABASE_SERVICE_KEY);
+  const rows = pr.ok ? await pr.json().catch(() => []) : [];
+  if (code === 0 && rows[0]) {
+    const row = rows[0];
+    const a = await applyPayment(env, { tenantId: row.tenant_id, acct: row.tenant_acct, amount: Number(row.amount), receipt: row.receipt, phone: row.phone, via: 'M-Pesa STK', at: row.paid_at });
+    if (a && (a.ok || a.dup)) await sbRest(env, 'mpesa_payments?id=eq.' + row.id, { method: 'PATCH', body: JSON.stringify({ applied: true }) }, env.SUPABASE_SERVICE_KEY);
+  }
   return json({ ResultCode: 0, ResultDesc: 'Accepted' });
+}
+
+
+/* ---- put a confirmed payment onto the tenant's balance (same rules as the app) ---- */
+const SKEY = (env) => env.SUPABASE_SERVICE_KEY;
+async function applyPayment(env, p) {
+  const sel = 'select=id,agency_id,landlord_id,name,unit,acct,rent,extra&limit=2';
+  const q = p.tenantId ? 'id=eq.' + encodeURIComponent(p.tenantId) : 'acct=ilike.' + encodeURIComponent(String(p.acct || '').replace(/[%*]/g, ''));
+  const r = await sbRest(env, 'tenants?' + q + '&' + sel, { method: 'GET' }, SKEY(env));
+  const rows = await r.json().catch(() => []);
+  if (!Array.isArray(rows) || rows.length !== 1) return { ok: false, reason: rows && rows.length > 1 ? 'ambiguous' : 'no tenant' };
+  const t = rows[0], ex = t.extra || {};
+  const log = Array.isArray(ex.payLog) ? ex.payLog : [];
+  if (p.receipt && log.some((x) => x.receipt === p.receipt)) return { ok: false, dup: true, tenant: t };
+  const rent = Number(t.rent) || 0, before = Number(ex.paid) || 0, amt = Number(p.amount) || 0, now = Math.min(rent, before + amt);
+  const next = { ...ex, paid: now, payLog: [{ receipt: p.receipt || '', amount: amt, at: p.at || new Date().toISOString(), via: p.via || 'M-Pesa', phone: p.phone || '' }, ...log].slice(0, 200) };
+  if (before + amt > rent) next.credit = (Number(ex.credit) || 0) + (before + amt - rent);
+  next.status = now >= rent ? 'paid' : now > 0 ? 'partial' : (ex.status || 'due');
+  const u = await sbRest(env, 'tenants?id=eq.' + encodeURIComponent(t.id), { method: 'PATCH', body: JSON.stringify({ extra: next }) }, SKEY(env));
+  if (!u.ok) return { ok: false, reason: 'update failed' };
+  await sbRest(env, 'notifications', { method: 'POST', body: JSON.stringify({ agency_id: t.agency_id, kind: 'payment', text: t.name + ' paid KSh ' + Math.round(amt).toLocaleString('en-KE') + ' by M-Pesa (receipt ' + (p.receipt || '-') + ').', data: { acct: t.acct, receipt: p.receipt, amount: amt }, by_name: 'M-Pesa', by_role: 'system' }) }, SKEY(env)).catch(() => {});
+  return { ok: true, tenant: t, paid: now };
+}
+
+/* ---- paybill payments (C2B): the tenant pays from their phone to the Paybill, account number = their unit code ---- */
+const keyOk = (req, env) => !!env.MPESA_CALLBACK_KEY && new URL(req.url).searchParams.get('k') === env.MPESA_CALLBACK_KEY;
+async function c2bValidate(req, env) {
+  if (!keyOk(req, env) || !env.SUPABASE_SERVICE_KEY) return json({ ResultCode: 'C2B00016', ResultDesc: 'Rejected' }, 403);
+  const b = await req.json().catch(() => ({}));
+  const ref = String(b.BillRefNumber || '').trim().replace(/\s+/g, '');
+  const r = await sbRest(env, 'tenants?acct=ilike.' + encodeURIComponent(ref.replace(/[%*]/g, '')) + '&select=id&limit=2', { method: 'GET' }, SKEY(env));
+  const rows = await r.json().catch(() => []);
+  return json(Array.isArray(rows) && rows.length === 1 ? { ResultCode: '0', ResultDesc: 'Accepted' } : { ResultCode: 'C2B00012', ResultDesc: 'Invalid account number' });
+}
+async function c2bConfirm(req, env) {
+  if (!keyOk(req, env) || !env.SUPABASE_SERVICE_KEY) return json({ ResultCode: 1, ResultDesc: 'Rejected' }, 403);
+  const b = await req.json().catch(() => ({}));
+  const receipt = String(b.TransID || '').trim(), amount = Number(b.TransAmount);
+  if (!receipt || !(amount > 0)) return json({ ResultCode: 0, ResultDesc: 'Accepted' });
+  const ref = String(b.BillRefNumber || '').trim().replace(/\s+/g, '');
+  const seen = await sbRest(env, 'mpesa_payments?receipt=eq.' + encodeURIComponent(receipt) + '&select=id&limit=1', { method: 'GET' }, SKEY(env));
+  if (((await seen.json().catch(() => [])) || []).length) return json({ ResultCode: 0, ResultDesc: 'Accepted' });
+  const t = String(b.TransTime || ''), at = /^\d{14}$/.test(t) ? new Date(Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10) - 3, +t.slice(10, 12), +t.slice(12, 14))).toISOString() : new Date().toISOString();
+  const a = await applyPayment(env, { acct: ref, amount, receipt, phone: String(b.MSISDN || ''), via: 'M-Pesa Paybill', at });
+  const tn = a.tenant || null;
+  await sbRest(env, 'mpesa_payments', { method: 'POST', body: JSON.stringify({
+    agency_id: tn ? tn.agency_id : null, tenant_acct: tn ? tn.acct : ref, tenant_id: tn ? tn.id : null, tenant_cid: receipt, phone: String(b.MSISDN || ''), amount,
+    status: 'paid', applied: !!(a.ok || a.dup), receipt, paid_at: at, result_desc: a.ok || a.dup ? 'Paybill payment' : 'Unmatched account number: ' + ref }) }, SKEY(env));
+  return json({ ResultCode: 0, ResultDesc: 'Accepted' });
+}
+async function mpesaSetup(req, env) {   // developer runs this once: registers the Paybill callback links with Safaricom
+  if (!mpReady(env)) return json({ error: 'Add the Daraja keys first.' }, 503);
+  const origin = new URL(req.url).origin, k = encodeURIComponent(env.MPESA_CALLBACK_KEY);
+  const tok = await mpToken(env);
+  const r = await fetch(mpHost(env) + '/mpesa/c2b/v2/registerurl', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ShortCode: env.MPESA_SHORTCODE, ResponseType: 'Completed', ConfirmationURL: origin + '/api/mpesa-c2b?k=' + k, ValidationURL: origin + '/api/mpesa-c2b-validate?k=' + k }) });
+  return json({ safaricom: await r.json().catch(() => ({})), status: r.status });
+}
+async function mpesaSimulate(req, env) { // sandbox only: pretends a tenant paid the Paybill, so you can watch the whole flow
+  if (env.MPESA_ENV === 'live') return json({ error: 'Simulation works only in sandbox.' }, 400);
+  const u = new URL(req.url), tok = await mpToken(env);
+  const r = await fetch(mpHost(env) + '/mpesa/c2b/v2/simulate', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ShortCode: env.MPESA_SHORTCODE, CommandID: 'CustomerPayBillOnline', Amount: Number(u.searchParams.get('amount')) || 10, Msisdn: '254708374149', BillRefNumber: u.searchParams.get('acct') || 'TEST' }) });
+  return json({ safaricom: await r.json().catch(() => ({})), status: r.status });
+}
+
+/* ---- automatic SMS reminders (runs from the cron trigger; also callable by the developer to test) ---- */
+const KES = (n) => 'KSh ' + Math.round(Number(n) || 0).toLocaleString('en-KE');
+const ord = (n) => { const v = n % 100; return n + (['th', 'st', 'nd', 'rd'][(v - 20) % 10] || ['th', 'st', 'nd', 'rd'][v] || 'th'); };
+const TPL_DUE = 'Hello {name}, a friendly reminder that your rent of {rent} for {month} is due on the {due}. Balance: {balance}. {pay}. Thank you. - {agency}';
+const TPL_OVER = 'Hello {name}, your rent for {month} was due on the {due} and {balance} is still unpaid{fee}. {pay}. Please pay as soon as you can, or call us if there is a problem. - {agency}';
+async function restAll(env, path) {
+  const out = [];
+  for (let off = 0; off < 20000; off += 1000) {
+    const r = await sbRest(env, path + (path.includes('?') ? '&' : '?') + 'limit=1000&offset=' + off, { method: 'GET' }, SKEY(env));
+    const rows = await r.json().catch(() => []); if (!Array.isArray(rows)) break;
+    out.push(...rows); if (rows.length < 1000) break;
+  }
+  return out;
+}
+async function runReminders(env, opts = {}) {
+  if (!env.SUPABASE_SERVICE_KEY) return { error: 'SUPABASE_SERVICE_KEY is missing.' };
+  if (!opts.dry && !env.AT_API_KEY) return { error: 'Africa\'s Talking key is missing.' };
+  const eat = new Date(Date.now() + 3 * 3600e3), d = eat.getUTCDate(), dayKey = eat.toISOString().slice(0, 10);
+  const month = eat.toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const [ags, tns] = await Promise.all([restAll(env, 'agencies?select=id,name,settings'), restAll(env, 'tenants?select=id,agency_id,name,unit,acct,rent,extra')]);
+  const A = {}; ags.forEach((a) => { A[a.id] = a; });
+  const done = new Set((await restAll(env, 'sms_log?day_key=eq.' + dayKey + '&select=tenant_id,kind')).map((x) => x.tenant_id + '|' + x.kind));
+  const plan = [];
+  for (const t of tns) {
+    const ex = t.extra || {}, ag = A[t.agency_id]; if (!ag) continue;
+    const st = ag.settings || {}, rem = Object.assign({ on: true, before: 3, repeat: 3, auto: true }, st.remind || {});
+    if (!rem.on || rem.auto === false) continue;
+    const bal = Math.max(0, (Number(t.rent) || 0) - (Number(ex.paid) || 0)); if (!bal) continue;
+    const phone = kePhone(ex.phone); if (!phone) continue;
+    const due = Number(ex.due) || 5; let kind = null;
+    if (d > due) { const days = d - due, rep = Math.max(1, Number(rem.repeat) || 3); if (days === 1 || (days - 1) % rep === 0) kind = 'over'; }
+    else if (Number(rem.before) > 0 && due - d === Number(rem.before)) kind = 'soon';
+    if (!kind || done.has(t.id + '|' + kind)) continue;
+    const late = Object.assign({ type: 'off', value: 0, grace: 0 }, (st.agency || {}).late || {});
+    const fee = late.type === 'off' || d <= due + Number(late.grace || 0) ? 0 : Math.round(late.type === 'pct' ? bal * Number(late.value) / 100 : Number(late.value));
+    const paybill = (st.agency || {}).paybill || env.MPESA_SHORTCODE || '';
+    const map = { name: String(t.name || '').split(' ')[0], rent: KES(t.rent), balance: KES(bal), month, due: ord(due), fee: fee ? ' plus a late fee of ' + KES(fee) : '',
+      pay: paybill ? 'Pay to Paybill ' + paybill + ', account ' + t.acct : 'Your account number is ' + t.acct, agency: (st.agency || {}).name || ag.name || 'RentFlow' };
+    const tpl = kind === 'over' ? (rem.tplOver || TPL_OVER) : (rem.tplDue || TPL_DUE);
+    plan.push({ id: t.id, kind, phone, name: t.name, message: tpl.replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m)).slice(0, 640) });
+  }
+  const batch = plan.slice(0, opts.max || 40);
+  if (opts.dry) return { dry: true, day: dayKey, due_now: plan.length, sample: batch.slice(0, 5).map((x) => ({ to: x.phone, kind: x.kind, message: x.message })) };
+  if (!batch.length) return { sent: 0, waiting: 0 };
+  const claim = await sbRest(env, 'sms_log?on_conflict=tenant_id,kind,day_key', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify(batch.map((x) => ({ tenant_id: x.id, kind: x.kind, day_key: dayKey }))) }, SKEY(env));
+  const got = new Set(((await claim.json().catch(() => [])) || []).map((x) => x.tenant_id + '|' + x.kind));
+  let sent = 0; const failed = [];
+  for (const x of batch) {
+    if (!got.has(x.id + '|' + x.kind)) continue;
+    const r = await atSend(env, [x.phone], x.message);
+    if (r.error) failed.push(x); else sent++;
+  }
+  for (const x of failed) await sbRest(env, 'sms_log?tenant_id=eq.' + encodeURIComponent(x.id) + '&kind=eq.' + x.kind + '&day_key=eq.' + dayKey, { method: 'DELETE' }, SKEY(env)).catch(() => {});
+  return { sent, failed: failed.length, waiting: Math.max(0, plan.length - batch.length), last_error: failed.length ? 'see Africa\'s Talking' : undefined };
+}
+
+async function setupStatus(env) {
+  const has = (k) => !!env[k];
+  const need = ['AT_API_KEY', 'AT_USERNAME', 'AT_SENDER_ID', 'MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_ENV', 'MPESA_CALLBACK_KEY', 'SUPABASE_SERVICE_KEY', 'GROQ_API_KEY'];
+  const out = { secrets: Object.fromEntries(need.map((k) => [k, has(k)])), mpesa_env: env.MPESA_ENV || null };
+  out.missing = need.filter((k) => !has(k) && k !== 'AT_SENDER_ID');
+  if (mpReady(env)) { try { await mpToken(env); out.daraja_keys = 'accepted by Safaricom'; } catch (e) { out.daraja_keys = e.message; } }
+  return json(out);
 }
 
 export default {
@@ -218,7 +357,16 @@ export default {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
-      if (url.pathname === '/api/mpesa-callback') return await mpesaCallback(req, env);   // Safaricom calls this; guarded by the secret key in the link
+      if (url.pathname === '/api/mpesa-callback') return await mpesaCallback(req, env);   // Safaricom calls these; guarded by the secret key in the link
+      if (url.pathname === '/api/mpesa-c2b') return await c2bConfirm(req, env);
+      if (url.pathname === '/api/mpesa-c2b-validate') return await c2bValidate(req, env);
+      if (['/api/mpesa-setup', '/api/mpesa-simulate', '/api/setup-status', '/api/reminders-run'].includes(url.pathname)) {   // developer tools, same secret key
+        if (!keyOk(req, env)) return json({ error: 'Add ?k=<your MPESA_CALLBACK_KEY> to the link.' }, 403);
+        if (url.pathname === '/api/mpesa-setup') return await mpesaSetup(req, env);
+        if (url.pathname === '/api/mpesa-simulate') return await mpesaSimulate(req, env);
+        if (url.pathname === '/api/reminders-run') return json(await runReminders(env, { dry: url.searchParams.get('dry') !== '0' }));
+        return await setupStatus(env);
+      }
       if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
       const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract'].includes(url.pathname);
       if (ai && !env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
@@ -232,4 +380,5 @@ export default {
       return json({ error: 'Not found' }, 404);
     } catch (e) { return json({ error: String((e && e.message) || e) }, 502); }
   },
+  async scheduled(event, env, ctx) { ctx.waitUntil(runReminders(env, {}).catch(() => {})); },
 };

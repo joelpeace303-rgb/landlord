@@ -8,7 +8,7 @@
   const TOKENS=[['name','Name'],['rent','Rent'],['balance','Balance'],['month','Month'],['due','Due day'],['fee','Late fee'],['pay','Pay details'],['agency','Agency']];
 
   const rem=()=>{
-    SET.remind=Object.assign({on:true,before:3,repeat:3,channel:'whatsapp',tplDue:'',tplOver:'',log:{}},SET.remind||{});
+    SET.remind=Object.assign({on:true,auto:true,before:3,repeat:3,channel:'whatsapp',tplDue:'',tplOver:'',log:{}},SET.remind||{});
     if(!SET.remind.log||typeof SET.remind.log!=='object') SET.remind.log={};
     return SET.remind;
   };
@@ -102,7 +102,7 @@
     const r=rem(), q=queue(), ready=q.filter(x=>!x.recent), later=q.filter(x=>x.recent);
     const over=q.filter(x=>x.st.kind==='over').length, soon=q.filter(x=>x.st.kind==='soon').length;
     const sw=(on,fn)=>`<label class="sw"><input type="checkbox" ${on?'checked':''} onchange="${fn}"><i></i></label>`;
-    let h=`<div class="sg"><div class="sg-field"><span>Rent reminders<br><small class="sg-sub">See who is due or overdue and send the message</small></span>${sw(r.on,"rfRemSet('on',this)")}</div></div>`;
+    let h=`<div class="sg"><div class="sg-field"><span>Rent reminders<br><small class="sg-sub">See who is due or overdue and send the message</small></span>${sw(r.on,"rfRemSet('on',this)")}</div>${r.on?`<div class="sg-field"><span>Send SMS automatically<br><small class="sg-sub">The system texts tenants by itself: ${Number(r.before)>0?r.before+' days before the due date, and ':''}the day after it passes, then every ${Math.max(1,Number(r.repeat)||3)} days until they pay. No need to press Send.</small></span>${sw(r.auto!==false,"rfRemSet('auto',this)")}</div>`:''}</div>`;
     if(!r.on) return h+`<p class="pf-note">Turn this on to see which tenants need a reminder.</p>`;
 
     const row=(x,isLater)=>{
