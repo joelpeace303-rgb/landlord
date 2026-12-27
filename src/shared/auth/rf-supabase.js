@@ -32,7 +32,8 @@
     var pre=ctx.pre, K=function(x){ return pre+x; }, ag=ctx.agency, lid=K(L.id), used={};
     var landlord={id:lid,agency_id:ag,name:L.name,commission_rate:L.commissionRate,caretaker_rate:L.caretakerRate,
       extra:Object.assign(omit(L,['id','name','plots','commissionRate','caretakerRate','expenses','tenants']),{_i:li})};
-    var plots=(L.plots||[]).map(function(p,i){ return {id:K(p.id),agency_id:ag,landlord_id:lid,name:p.name,houses:p.houses||0,extra:Object.assign(omit(p,['id','name','houses']),{_i:i})}; });
+    var vac={}; try{ if(window.rfUnitRows&&ctx.role!=='caretaker') rfUnitRows(L).forEach(function(r){ if(!r.tenant&&r.plot){ (vac[r.plot]=vac[r.plot]||[]).push({unit:r.unit,acct:r.acct}); } }); }catch(e){}
+    var plots=(L.plots||[]).map(function(p,i){ var ex=Object.assign(omit(p,['id','name','houses']),{_i:i}); if(ctx.role!=='caretaker') ex.vacant=vac[p.id]||[]; return {id:K(p.id),agency_id:ag,landlord_id:lid,name:p.name,houses:p.houses||0,extra:ex}; });
     var tenants=(L.tenants||[]).map(function(t,i){
       var id=K(L.id+':'+(t.id||t.acct||t.unit||('t'+i))); if(used[id]) id+='#'+i; used[id]=1;
       return {id:id,agency_id:ag,landlord_id:lid,plot_id:t.plot?K(t.plot):null,name:t.name,unit:t.unit,acct:t.acct==null?null:String(t.acct),rent:Number(t.rent)||0,
@@ -93,17 +94,20 @@
 //#endif
     var p=await sb.from('profiles').select('*').eq('id',uid).single(); if(p.error) throw p.error;
     var prof=p.data;
+    if(prof.role==='tenant'){
+      var tp=await sb.rpc('tenant_portal'); if(tp.error) throw tp.error;
+      ctx={uid:uid,agency:null,role:'tenant',pre:'',name:prof.name};
+      if(tp.data){ ctx.agencyName=(tp.data.agency||{}).name||''; return {tenant:true,prof:prof,portal:tp.data}; }
+      var ap=await sb.rpc('my_application');
+      if(ap.data&&ap.data.status==='pending') return {pending:ap.data,prof:prof};
+      if(ap.data&&ap.data.status==='rejected') return {err:'Your request for unit '+ap.data.unit+' was not accepted. Please contact the caretaker.'};
+      return {err:'Your tenant account is not linked to a unit yet. Open the link your caretaker sent you.'};
+    }
 //#if app
     if(!prof.agency_id) return {err:'Your account is waiting for access. Ask your agent to add you.'};
 //#else
     if(!prof.agency_id) return {err:'Your account is not linked to a workspace yet. Ask your landlord for the caretaker code.'};
 //#endif
-    if(prof.role==='tenant'){
-      var tp=await sb.rpc('tenant_portal'); if(tp.error) throw tp.error;
-      if(!tp.data) return {err:'Your tenant account is not linked to a unit yet. Ask your agent.'};
-      ctx={uid:uid,agency:prof.agency_id,role:'tenant',pre:String(prof.agency_id).slice(0,8)+':',name:prof.name,agencyName:(tp.data.agency||{}).name||''};
-      return {tenant:true,prof:prof,portal:tp.data};
-    }
 //#if app
     var a=await sb.from('agencies').select('*').eq('id',prof.agency_id).single(); if(a.error) throw a.error;
 //#else
@@ -120,6 +124,12 @@
 //#endif
     return {prof:prof,agency:a.data,data:fromRows(res[0],res[1],res[2],res[3])};
   }
+  /* every plot gets its own tenant link (a random token); caretakers never make them */
+  function ensureTokens(){
+    try{ if(!ctx||ctx.role==='caretaker') return false; var ch=false;
+      DATA.landlords.forEach(function(L){ (L.plots||[]).forEach(function(p){ if(!p.token){ var a=new Uint8Array(9); crypto.getRandomValues(a); p.token=Array.prototype.map.call(a,function(b){ return (b%36).toString(36); }).join('')+Date.now().toString(36).slice(-3); ch=true; } }); });
+      return ch; }catch(e){ return false; }
+  }
   function applyData(r){
     var seed=false;
     if(r.data.length){ DATA.landlords=r.data; }
@@ -129,6 +139,7 @@
     try{ for(var k in SET_DEF){ if(st[k]) Object.assign(SET[k],st[k]); } setSave(); }catch(e){}
     if(seed){ last={}; lastAll=''; lastSet=''; } else snapshotLast();
     lastSet=seed?'':JSON.stringify(SET);
+    ensureTokens();
     try{ rfSaveData(); }catch(e){}
     return true;
   }
@@ -140,6 +151,7 @@
 
   if(!LOCAL) window.rfSupabase=function(){ return libP.then(function(){ return sb; }); };
   window.rfCtx=function(){ return ctx; };
+  window.rfFinishLogin=function(u,e){ return finishLogin(u,e,false); };
 
   /* ---------- sign in / register ---------- */
   function setBusy(on){
@@ -156,7 +168,14 @@
     return m||'Something went wrong. Try again.';
   }
   async function finishLogin(user,email,fromBoot){
+    var jn=null; try{ jn=JSON.parse(localStorage.getItem('rf_join')||'null'); }catch(e){}
+    if(jn&&jn.token){
+      try{ localStorage.removeItem('rf_join'); }catch(e){}
+      var ar=await sb.rpc('tenant_apply',{p_token:jn.token,p_unit:jn.unit,p_name:jn.name||'',p_phone:jn.phone||''});
+      var av=ar.data||{}; if(ar.error||av.error){ try{ await sb.auth.signOut(); }catch(e){} ctx=null; showAuthError((ar.error&&ar.error.message)||av.error); return false; }
+    }
     var r=await loadCloud(user.id);
+    if(r.pending){ ctx.email=email; if(window.rfTenantPending) window.rfTenantPending(r.pending,user,email); return true; }
     if(r.err){ try{ await sb.auth.signOut(); }catch(e){} ctx=null; showAuthError(r.err); return false; }
     ctx.email=email;
     if(r.tenant){
@@ -326,7 +345,9 @@
       var r=await sb.auth.getSession(), s=r.data&&r.data.session;
       if(!s){ if(oauthBack){ var em=(/error_description=([^&]+)/.exec(location.search+location.hash)||[])[1]; try{ history.replaceState(null,'',location.pathname); }catch(e){} showAuthError(em?decodeURIComponent(em.replace(/\+/g,' ')):'Google sign-in did not finish. Try again.'); return; }
         if(session){ session=null; signOut(); showAuthError('Please log in again.'); } return; }
-      if(!session){                                             /* not signed in locally: only continue when returning from Google */
+      if(!session){                                             /* not signed in locally: only continue when returning from Google (or waiting for a unit approval) */
+        var waiting=false; try{ waiting=localStorage.getItem('rf_pending')==='1'; }catch(e){}
+        if(waiting&&!oauthBack){ setBusy(true); try{ await finishLogin(s.user,s.user.email,false); }finally{ setBusy(false); } return; }
         if(oauthBack){ try{ history.replaceState(null,'',location.pathname); }catch(e){} setBusy(true); try{ await finishLogin(s.user,s.user.email,false); }finally{ setBusy(false); } }
         return;
       }

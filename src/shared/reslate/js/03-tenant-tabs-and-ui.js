@@ -499,6 +499,7 @@
         function evApplyPerm() {
             const P = (window.__RS_CFG || {}).perm; if (!P) return;
             document.querySelectorAll('[data-ctab]').forEach(b => { if (!evCan(b.dataset.ctab)) b.style.display = 'none'; });
+            document.querySelectorAll('[data-ct-extra="signups"]').forEach(b => { if (!evCan('tenants')) b.style.display = 'none'; });
             document.querySelectorAll('button[onclick*="openRecordExpenseModal"]').forEach(b => { if (!P.expenses) b.style.display = 'none'; });
             document.querySelectorAll('button[onclick*="openAddUnitModal"]').forEach(b => { if (!P.rent) b.style.display = 'none'; });
             const cur = document.querySelector('.caretaker-tab:not(.hidden)'), id = cur && cur.id.replace('ctab-', '');

@@ -220,6 +220,8 @@ style          id=rf-join-css                    shared/auth/rf-join-css.css
 script         id=rf-join                        shared/auth/rf-join.js
 style          id=rf-tcode-css                   shared/auth/rf-tcode-css.css
 script         id=rf-tcode                       shared/auth/rf-tcode.js
+script         id=rf-tenant-join                 shared/auth/rf-tenant-join.js
+script         id=rf-tenant-link                 shared/auth/rf-tenant-link.js
 script         id=rf-roledemo                    shared/auth/rf-roledemo.js
 ws             '\n\n\n\n'
 style          id=rf-ct-cards3                   caretaker/caretaker/rf-ct-cards3.css

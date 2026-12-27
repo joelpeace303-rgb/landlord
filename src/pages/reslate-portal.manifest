@@ -52,5 +52,6 @@ script         id=rfcal-js                       shared/v23/rfcal.js
 script         id=rf-bills-month                 shared/reslate/rf-bills-month.js
 style          id=rf-ha-css                      shared/reslate/rf-ha.css
 script         id=rf-ha-js                       shared/reslate/rf-ha.js
+script         id=rf-tenant-link                 shared/auth/rf-tenant-link.js
 ws             '\n'
 html           shared/reslate/markup/end.portal.html
