@@ -73,6 +73,7 @@
   }
   async function build(){
     var c=cx(); if(!c) return '';
+    if(c.role==='agent'||c.role==='finance') return ''; /* agency code and send-access boxes removed from the agent's settings */
     if(c.role==='landlord') return (window.rfInv?rfInv.cardHTML('landlord'):''); var inner=''; if(c.role==='agent') inner=await agentHTML(); else return '';
     return '<div class="sg-t">'+(c.role==='agent'?'Agency membership':'Agency')+'</div><div class="sg"><div class="jn-card">'+inner+'</div></div>'+(window.rfInv?rfInv.cardHTML(c.role):'');
   }
