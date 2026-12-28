@@ -184,7 +184,7 @@ async function mpesaConfig(req, env) {
 
 async function mpesaStk(req, env) {
   if (!mpReady(env)) return json({ error: 'M-Pesa is not set up yet. The developer adds the Daraja keys as Cloudflare secrets.' }, 503);
-  if (!env.SUPABASE_SERVICE_KEY || !env.MPESA_CALLBACK_KEY) return json({ error: 'M-Pesa is not finished: SUPABASE_SERVICE_KEY or MPESA_CALLBACK_KEY is missing.' }, 503);
+  if (!env.SUPABASE_SERVICE_KEY || !env.MPESA_CALLBACK_KEY) return json({ error: 'M-Pesa needs one more key: ' + [!env.SUPABASE_SERVICE_KEY && 'the Supabase service key', !env.MPESA_CALLBACK_KEY && 'the callback secret'].filter(Boolean).join(' and ') + '. The developer adds it under Payments \u2192 Developer access.' }, 503);
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   const b = await req.json().catch(() => ({}));
   const amount = Math.round(Number(b.amount));
