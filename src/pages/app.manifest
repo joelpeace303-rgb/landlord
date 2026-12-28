@@ -212,6 +212,7 @@ script         id=rf-lite-js                     shared/boot/rf-lite-js.js
 script         id=rf-acct                        shared/auth/rf-acct.js
 style          id=rf-mpesa-css                   shared/finance/rf-mpesa-css.css
 script         id=rf-mpesa                       shared/finance/rf-mpesa.js
+script         id=rf-pay-pages                   shared/finance/rf-pay-pages.js
 script         id=rf-units                       caretaker/caretaker/rf-units.js
 style          id=rf-tp-plots-css                tenant/tenant-portal/rf-tp-plots-css.css
 style          id=rf-units-css                   caretaker/caretaker/rf-units-css.css

@@ -84,6 +84,7 @@
   window.rfMpesaPage=function(){
     try{ setActiveNav(event&&event.currentTarget); }catch(e){}
     var l=lById(session&&session.landlordId); var main=document.getElementById('main'); if(!l) return;
+    if(window.rfPayLandlordPage){ rfPayLandlordPage(l); return; }
     main.innerHTML='<div class="page-fade"><div class="mp-hero"><span class="mp-logo">'+rfMpIcon(30)+'</span><div class="mp-hero-t"><h1>M-Pesa payments</h1><p>Tenants pay rent straight to your Paybill, and rent is marked paid the moment Safaricom confirms.</p></div></div>'
       +'<div class="mp-layout"><div class="mp-col">'+rfMpesaLandlordBox(l)+'</div><aside class="mp-how"><div class="mp-how-h">How it works</div>'
       +'<div class="mp-step"><i>1</i><div><b>Tenant pays</b><span>From their phone to your Paybill, using their unit as the account number.</span></div></div>'
