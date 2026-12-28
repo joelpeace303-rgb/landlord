@@ -1,0 +1,8 @@
+/* Table panels: one grey hatched strip covers the whole top of the table, the title bar AND the column titles. */
+:root{--rf-strip-bg:color-mix(in srgb,var(--panel) 89%,#000);--rf-strip-hatch:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 2px,transparent 2px 4px)}
+#main .panel:has(table)>.panel-head{background-color:var(--rf-strip-bg)!important;background-image:var(--rf-strip-hatch)!important;border-bottom:0!important}
+#main .panel table thead{background-color:var(--rf-strip-bg);background-image:var(--rf-strip-hatch)}
+#main .panel table thead tr,#main .panel table thead th{background:transparent!important}
+#main .panel table thead th{border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+/* panels that already carry the texture keep one continuous surface */
+#main #tenantsPanel>.panel-head,#main #tenantsPanel table thead{background:transparent!important}
