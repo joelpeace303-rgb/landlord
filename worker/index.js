@@ -167,11 +167,12 @@ const sbRest = (env, path, init, key, jwt) => fetch(SUPABASE_URL + '/rest/v1/' +
   headers: { apikey: key, Authorization: 'Bearer ' + (jwt || key), 'Content-Type': 'application/json', Prefer: 'return=representation', ...(init && init.headers) },
 });
 
+const MP_NEED = ['MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_SHORTCODE', 'MPESA_PASSKEY', 'SUPABASE_SERVICE_KEY', 'MPESA_CALLBACK_KEY'];
 async function mpesaConfig(req, env) {
   const b = await req.json().catch(() => ({}));
   if (b.action === 'status') {
     const info = mpReady(env) ? { env: env.MPESA_ENV === 'live' ? 'live' : 'sandbox', shortcode: String(env.MPESA_SHORTCODE), updated_at: new Date().toISOString(), managed: true } : null;
-    return json({ agency: info, landlords: {}, managed: true, ready: !!info });
+    return json({ agency: info, landlords: {}, managed: true, ready: !!info, missing: MP_NEED.filter((k) => !env[k]), env: env.MPESA_ENV === 'live' ? 'live' : 'sandbox' });
   }
   if (b.action === 'test') {
     if (!mpReady(env)) return json({ ok: false, error: 'M-Pesa is not set up yet. The developer adds the Daraja keys as Cloudflare secrets.' });

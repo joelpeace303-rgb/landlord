@@ -21,7 +21,7 @@
     +'.pp-ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--teal) 25%,transparent);color:var(--teal-ink);display:grid;place-items:center;flex:none}'
     +'.pp-hero h2{margin:0;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pp-hero p{margin:6px 0 0;color:var(--ink-soft);font-size:13.5px;max-width:640px}'
     +'.pp-bdg{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--teal-ink)}.pp-bdg.off{background:var(--amber-dim,#3a2d12);color:var(--amber-ink,#DDA862)}'
-    +'.pp-btn{height:40px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.pp-btn.go{background:var(--teal);border-color:var(--teal);color:#fff}.pp-btn:disabled{opacity:.55;cursor:default}'
+    +'.pp-btn{height:40px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel-2,#fff);color:var(--ink,#0f172a)!important;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.pp-btn.go{background:var(--teal,#0f766e)!important;border-color:var(--teal,#0f766e);color:#fff!important}.pp-btn:disabled{opacity:.55;cursor:default}'
     +'.pp-fields{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.pp-f small{display:block;color:var(--ink-soft);font-size:12.5px;margin-bottom:4px}.pp-f b{font-size:17px;letter-spacing:.02em}.pp-f b.m{letter-spacing:.12em;font-size:14px}'
     +'.pp-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pp-chips>b{font-size:17px;margin-right:6px}'
     +'.pp-chip{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pp-chip.on{background:var(--teal);border-color:var(--teal);color:#fff}.pp-chip i{font-style:normal;background:rgba(127,127,127,.22);border-radius:99px;padding:1px 8px;font-size:12px}'
@@ -48,7 +48,7 @@
   function cb(){ return location.origin+'/api/mpesa-callback'; }
   async function loadStatus(){ var r=await api('mpesa-config',{action:'status'}); if(r&&r.data) ST=r.data; return ST; }
 
-  function modal(h){ var o=document.createElement('div'); o.className='pp-ov'; o.innerHTML='<div class="pp-md">'+h+'<div style="text-align:right;margin-top:14px"><button class="pp-btn" type="button">Close</button></div></div>'; o.onclick=function(e){ if(e.target===o||e.target.tagName==='BUTTON') o.remove(); }; document.body.appendChild(o); return o; }
+  function modal(h){ var o=document.createElement('div'); o.className='pp-ov'; o.innerHTML='<div class="pp-md">'+h+'<div style="text-align:right;margin-top:14px"><button class="pp-btn pp-close" type="button">Close</button></div></div>'; o.onclick=function(e){ if(e.target===o||(e.target.classList&&e.target.classList.contains('pp-close'))) o.remove(); }; document.body.appendChild(o); return o; }
   function toast(t){ try{ sToast(t); }catch(e){} }
 
   function unitRows(L){
@@ -80,16 +80,16 @@
     var title=cur?cur.name:'All landlords';
     return '<div class="pp">'
       +'<div class="pp-card pp-hero"><div class="pp-hr"><div class="pp-hl"><div class="pp-ic">'+IC+'</div><div><h2>Universal Agency M-Pesa Credentials (Used System-Wide)<span class="pp-bdg'+(ready()?'':' off')+'">'+(ready()?'Global agency settings \u2022 Active':'Not set up')+'</span></h2><p>These credentials apply system-wide across all '+n+' landlords. All tenant payments match automatically by account number, so every landlord shares one Paybill and only the account number changes.</p></div></div>'
-      +'<button class="pp-btn go" type="button" onclick="rfPay.manage()">+ Manage universal credentials</button></div>'
+      +'<button class="pp-btn go" type="button" onclick="rfPay.manage()">Set up M-Pesa (guide)</button></div>'
       +'<div class="pp-fields"><div class="pp-f"><small>Agency Shortcode / Paybill:</small><b>'+E(pb||'\u2014')+'</b></div><div class="pp-f"><small>Consumer Key:</small><b class="m">'+MASK+'</b></div><div class="pp-f"><small>Consumer Secret:</small><b class="m">'+MASK+'</b></div><div class="pp-f"><small>Passkey (STK Push):</small><b class="m">'+MASK+'</b></div><div class="pp-f"><small>Callback URL:</small><b style="font-size:14px">'+E(cb())+'</b></div>'
-      +'<button class="pp-btn" type="button" style="margin-left:auto" onclick="rfPay.check(this)">\u25B7 Test STK push (global)</button></div></div>'
+      +'<button class="pp-btn" type="button" style="margin-left:auto" onclick="rfPay.stk()">\u25B7 Test STK push (global)</button></div></div>'
       +chips
       +'<div class="pp-cols"><div class="pp-card"><div class="pp-h">'+E(title)+' \u2022 Paybill settings</div><div class="pp-b">'
       +'<div class="pp-ok"><div><small>Paybill routing:</small>Using Universal Agency Paybill ('+E(pb)+')</div><div style="display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink-soft)">Inheriting agency credentials <span class="pp-sw"></span></div></div>'
       +'<div><b style="font-size:15px">Individual overrides</b><p class="pp-note" style="margin-top:4px">Every landlord uses the universal agency credentials. The system keeps each account number unique, so a separate Paybill is not needed.</p></div>'
       +'<div class="pp-radio"><div class="on"><i></i>Use Universal Agency Paybill ('+E(pb)+')</div><div style="opacity:.55"><i></i>Use dedicated landlord Paybill (not available)</div></div>'
       +'<div class="pp-info">Agency Shortcode: '+E(pb)+'<br>STK Push: '+(ready()?'Enabled via agency passkey':'Waiting for the developer keys')+'<br>API Gateway Status: '+(ready()?'<b>Operational</b>':'<span class="pp-wait">Not connected</span>')+'</div>'
-      +'<div class="pp-row2"><button class="pp-btn go" type="button" onclick="rfPay.check(this)">\u25B7 Test STK push'+(cur?' for '+E(cur.name):'')+'</button>'+(cur?'<button class="pp-btn" type="button" onclick="rfPay.open(\''+E(cur.id)+'\')">Open full payments page</button>':'')+'<button class="pp-btn" type="button" onclick="renderSettings(\'commission\')">View landlord settlement settings</button></div></div></div>'
+      +'<div class="pp-row2"><button class="pp-btn go" type="button" onclick="rfPay.stk()">\u25B7 Test STK push'+(cur?' for '+E(cur.name):'')+'</button>'+(cur?'<button class="pp-btn" type="button" onclick="rfPay.open(\''+E(cur.id)+'\')">Open full payments page</button>':'')+'<button class="pp-btn" type="button" onclick="renderSettings(\'commission\')">View landlord settlement settings</button></div></div></div>'
       +'<div class="pp-card"><div class="pp-h">'+(cur?E(cur.name)+'\u2019s plots & units':'All plots & units')+' (agency Paybill matching)</div><div class="pp-b">'
       +'<div class="pp-ok"><div>Universal Agency Paybill: '+E(pb)+'</div><span class="pp-tag">'+(ready()?'Connected':'Not connected')+'</span></div>'+tbl(rows,'ag',!cur)
       +'<p class="pp-note">All '+rows.length+' unit'+(rows.length===1?'':'s')+' are routed automatically by account number on Universal Paybill '+E(pb)+'.</p></div></div></div>'
@@ -127,7 +127,28 @@
     pick:function(id){ sel=id; var r=document.getElementById('ppRoot'); if(r) r.innerHTML=agentHTML(); },
     async check(btn){ if(btn){ btn.disabled=true; } var r=await api('mpesa-config',{action:'test'}); if(btn) btn.disabled=false; var d=(r&&r.data)||{};
       toast(d.ok?'Connected to Safaricom ('+(d.env||'sandbox')+')':(d.error||(r&&r.error&&r.error.message)||'Could not connect')); await loadStatus(); var a=document.getElementById('ppRoot'); if(a&&typeof session!=='undefined'&&session.role==='agent') a.innerHTML=agentHTML(); },
-    manage:function(){ modal('<h3>Who sets the M-Pesa keys?</h3><p style="font-size:14px;line-height:1.6;color:var(--ink-soft)">The Safaricom keys are held by RentFlow\u2019s developer and applied to the whole system, so agencies and landlords never type or see them. If a key changes, the developer updates it once and every landlord is covered.</p><p style="font-size:14px;color:var(--ink-soft)">Current Paybill: <b style="color:var(--ink)">'+E(code()||'not set')+'</b></p>'); },
+    manage:async function(){
+      var o=modal('<h3>Set up M-Pesa (developer step)</h3><div id="ppGuide" class="pp-note">Checking\u2026</div>');
+      await loadStatus(); var miss=(ST&&ST.missing)||null, el=o.querySelector('#ppGuide'); if(!el) return;
+      var names={MPESA_CONSUMER_KEY:'Consumer key (from Daraja)',MPESA_CONSUMER_SECRET:'Consumer secret (from Daraja)',MPESA_SHORTCODE:'Paybill / shortcode',MPESA_PASSKEY:'STK passkey',SUPABASE_SERVICE_KEY:'Supabase service key (so payments can be saved)',MPESA_CALLBACK_KEY:'Callback secret'};
+      var list=Object.keys(names).map(function(k){ var bad=!miss||miss.indexOf(k)>=0; return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><span style="font-weight:800;color:'+(bad?'#b45309':'#15803d')+'">'+(bad?'\u25CB':'\u2713')+'</span><span>'+names[k]+' <code style="font-size:11.5px;opacity:.7">'+k+'</code></span></div>'; }).join('');
+      el.innerHTML='<div style="font-size:14px;line-height:1.6;color:var(--ink-soft)">For safety the keys are never typed into this page. They are saved once as secrets in Cloudflare, and the whole system then uses them.</div><div style="margin:12px 0;font-size:13.5px">'+list+'</div>'
+       +'<ol style="font-size:13.5px;line-height:1.7;padding-left:18px;color:var(--ink-soft);margin:0 0 10px"><li>Go to <b>developer.safaricom.co.ke</b>, sign in, open <b>My Apps</b> and create an app with <b>Lipa na M-Pesa Sandbox</b> ticked.</li><li>Copy its <b>Consumer Key</b> and <b>Consumer Secret</b>.</li><li>In <b>Cloudflare \u2192 Workers \u2192 landlord \u2192 Settings \u2192 Variables and Secrets</b>, add them as secrets named <code>MPESA_CONSUMER_KEY</code> and <code>MPESA_CONSUMER_SECRET</code>.</li><li>Add <code>SUPABASE_SERVICE_KEY</code> (Supabase \u2192 Project settings \u2192 API keys \u2192 secret key) the same way.</li><li>Press <b>Check connection</b> here. When everything shows a tick, press <b>Test STK push</b>.</li></ol>'
+       +'<div style="font-size:12.5px;color:var(--ink-faint)">The sandbox shortcode 174379 and its passkey are already set. For real money later, switch <code>MPESA_ENV</code> to live and use your own Paybill and passkey.</div>'
+       +'<div style="margin-top:12px;display:flex;gap:8px"><button class="pp-btn go" type="button" onclick="rfPay.check(this)">Check connection</button></div>'; },
+    async stk(){
+      await loadStatus();
+      if(!ST||!ST.ready||(ST.missing&&ST.missing.length)){ rfPay.manage(); return; }
+      var ts=[]; try{ (DATA.landlords||[]).forEach(function(l){ (l.tenants||[]).forEach(function(t){ if(t.acct) ts.push({a:t.acct,n:t.name+' \u2022 '+t.unit}); }); }); }catch(e){}
+      var o=modal('<h3>Send a test STK push</h3><p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px">Sends a payment prompt to the phone for the amount below. In sandbox no real money moves.</p>'
+        +'<label style="font-size:12.5px;font-weight:700">Tenant account</label><select id="ppStA" style="width:100%;height:42px;margin:4px 0 10px;border-radius:10px">'+ts.slice(0,200).map(function(x){ return '<option value="'+E(x.a)+'">'+E(x.a)+' \u2014 '+E(x.n)+'</option>'; }).join('')+'</select>'
+        +'<label style="font-size:12.5px;font-weight:700">Phone (Safaricom)</label><input id="ppStP" placeholder="0712 345 678" style="width:100%;height:42px;margin:4px 0 10px;border-radius:10px;padding:0 12px">'
+        +'<label style="font-size:12.5px;font-weight:700">Amount (KES)</label><input id="ppStM" type="number" value="1" min="1" style="width:100%;height:42px;margin:4px 0 12px;border-radius:10px;padding:0 12px">'
+        +'<button class="pp-btn go" id="ppStG" type="button">Send STK push</button><div id="ppStR" class="pp-note" style="margin-top:10px"></div>');
+      o.querySelector('#ppStG').onclick=async function(){ var g=this, r=o.querySelector('#ppStR'); g.disabled=true; r.textContent='Sending\u2026';
+        var x=await api('mpesa-stk',{acct:o.querySelector('#ppStA').value,phone:o.querySelector('#ppStP').value,amount:+o.querySelector('#ppStM').value}); g.disabled=false;
+        var d=x&&x.data; r.textContent=(x&&x.error)?(x.error.message||'Failed'):((d&&d.message)||'Sent. Check the phone, or the Daraja simulator in sandbox.'); };
+    },
     copy:function(){ try{ navigator.clipboard.writeText(cb()); toast('Copied'); }catch(e){} },
     async logs(){
       var o=modal('<h3>Payment logs</h3><div id="ppLog" class="pp-note">Loading\u2026</div>');
