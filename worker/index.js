@@ -154,12 +154,16 @@ async function sendSms(req, env) {
    MPESA_CALLBACK_KEY (any long random text), SUPABASE_SERVICE_KEY. Nothing is stored per agency. ---- */
 const mpHost = (env) => (env.MPESA_ENV === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke');
 const mpReady = (env) => !!(env.MPESA_CONSUMER_KEY && env.MPESA_CONSUMER_SECRET && env.MPESA_SHORTCODE && env.MPESA_PASSKEY);
+let mpCache = { key: '', tok: '', until: 0 };   // Safaricom tokens last an hour: reuse one instead of asking on every tap
 async function mpToken(env) {
+  const key = mpHost(env) + '|' + env.MPESA_CONSUMER_KEY + '|' + env.MPESA_CONSUMER_SECRET;
+  if (mpCache.key === key && Date.now() < mpCache.until) return mpCache.tok;
   const r = await fetch(mpHost(env) + '/oauth/v1/generate?grant_type=client_credentials', {
     headers: { Authorization: 'Basic ' + btoa(env.MPESA_CONSUMER_KEY + ':' + env.MPESA_CONSUMER_SECRET) },
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) throw new Error('Safaricom refused the developer keys (' + r.status + ').');
+  mpCache = { key, tok: j.access_token, until: Date.now() + Math.max(0, (Number(j.expires_in) || 3599) - 120) * 1000 };
   return j.access_token;
 }
 const sbRest = (env, path, init, key, jwt) => fetch(SUPABASE_URL + '/rest/v1/' + path, {
@@ -193,20 +197,23 @@ async function mpesaStk(req, env) {
   if (!phone) return json({ error: 'Enter a valid Safaricom number, like 0712 345 678.' }, 400);
   // who is being paid for: staff name a tenant account (database rules check they may see it); a tenant pays for their own unit
   let tenant = null, uid = null;
-  const u = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + jwt } }).then((r) => r.json()).catch(() => ({}));
-  uid = u && u.id;
+  try { uid = JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) {}   // the login was already checked before we got here
+  const tokP = mpToken(env); tokP.catch(() => {});   // fetch the Safaricom token while the tenant is being looked up
+  let own = !b.acct;
   if (b.acct) {
     const r = await sbRest(env, 'tenants?acct=eq.' + encodeURIComponent(String(b.acct)) + '&select=id,acct,agency_id&limit=1', { method: 'GET' }, SUPABASE_KEY, jwt);
     const rows = await r.json().catch(() => []);
     tenant = Array.isArray(rows) ? rows[0] : null;
-    if (!tenant) return json({ error: 'Tenant account not found, or you cannot collect for it.' }, 404);
-  } else {
+    if (!tenant && b.own) own = true;   // a tenant paying for their own unit
+    else if (!tenant) return json({ error: 'Tenant account not found, or you cannot collect for it.' }, 404);
+  }
+  if (own) {
     const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/tenant_pay_target', { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + jwt, 'Content-Type': 'application/json' }, body: '{}' });
     tenant = await r.json().catch(() => null);
     if (!tenant || !tenant.acct) return json({ error: 'Your account is not linked to a unit yet.' }, 404);
   }
   const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14);
-  const tok = await mpToken(env);
+  const tok = await tokP;
   const origin = new URL(req.url).origin;
   const r = await fetch(mpHost(env) + '/mpesa/stkpush/v1/processrequest', {
     method: 'POST',
@@ -222,7 +229,7 @@ async function mpesaStk(req, env) {
   if (!r.ok || d.ResponseCode !== '0') return json({ error: 'Safaricom said: ' + (d.errorMessage || d.ResponseDescription || ('error ' + r.status)) }, 502);
   const ins = await sbRest(env, 'mpesa_payments', {
     method: 'POST',
-    body: JSON.stringify({ agency_id: tenant.agency_id || null, tenant_acct: tenant.acct, tenant_id: tenant.id, tenant_cid: d.CheckoutRequestID, phone, amount, status: 'pending', applied: false, checkout_id: d.CheckoutRequestID, user_id: b.acct ? null : uid }),
+    body: JSON.stringify({ agency_id: tenant.agency_id || null, tenant_acct: tenant.acct, tenant_id: tenant.id, tenant_cid: d.CheckoutRequestID, phone, amount, status: 'pending', applied: false, checkout_id: d.CheckoutRequestID, user_id: own ? uid : null }),
   }, env.SUPABASE_SERVICE_KEY);
   const row = await ins.json().catch(() => null);
   if (!ins.ok || !row || !row[0]) return json({ error: 'The prompt was sent but the payment could not be recorded. Please tell your agent.' }, 502);
@@ -241,9 +248,7 @@ async function mpesaCompat(req, env) {
   }
   if (b.action === 'push') {
     const base = { amount: b.amount, phone: b.phone };
-    let r = b.accountRef ? await mpesaStk(again({ ...base, acct: String(b.accountRef) }), env) : await mpesaStk(again(base), env);
-    if (r.status === 404 && b.accountRef) r = await mpesaStk(again(base), env);   // a tenant paying for their own unit
-    return r;
+    return await mpesaStk(again(b.accountRef ? { ...base, acct: String(b.accountRef), own: true } : base), env);
   }
   if (b.action === 'status') {
     if (!env.SUPABASE_SERVICE_KEY) return json({ status: 'pending' });
