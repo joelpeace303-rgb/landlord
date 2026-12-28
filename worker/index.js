@@ -402,7 +402,7 @@ async function devCreds(req, env, user) {
   if (lock.until > now) return json({ error: 'Too many wrong tries. Try again in ' + Math.ceil((lock.until - now) / 60000) + ' minutes.' }, 429);
   const want = await env.RF_KV.get('pw_hash');
   if (!want) return json({ error: 'The developer password has not been set up yet.' }, 503);
-  if ((await sha256(DEV_SALT + String(b.password || ''))) !== want) {
+  if ((await sha256(DEV_SALT + String(b.password || '').trim())) !== want) {
     lock.n = (lock.n || 0) + 1; if (lock.n >= 5) { lock.until = now + 15 * 60000; lock.n = 0; }
     await env.RF_KV.put('lock', JSON.stringify(lock));
     return json({ error: 'Wrong password.' }, 403);
