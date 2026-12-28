@@ -2,3 +2,4 @@ html.rf-pre body{opacity:0}html.rf-pre-go body{opacity:1;transition:opacity .5s 
 html[data-theme=light] #rfBoot{background:#f5f6f8}
 #rfBoot i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(128,128,128,.25);border-top-color:#2E6B62;animation:rfBootSpin .8s linear infinite}
 @keyframes rfBootSpin{to{transform:rotate(360deg)}}
+html.rf-pre::after{content:"";position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(127,127,127,.25);border-top-color:#3FA88A;border-radius:50%;animation:rfspin .8s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}

@@ -156,6 +156,9 @@ def main():
         path = os.path.join(DIST, OUTPUT_NAME[page])
         with open(path, 'w', encoding='utf-8', newline='') as f:
             f.write(build_page(page))
+        if page == 'app':   # Cloudflare serves dist/index.html at the site root, so keep it identical
+            with open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8', newline='') as f:
+                f.write(build_page(page))
         print('built %-22s %7.1f KB' % (os.path.relpath(path, ROOT), os.path.getsize(path) / 1024))
 
 

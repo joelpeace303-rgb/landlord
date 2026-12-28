@@ -9,7 +9,8 @@
   }
   var fontsReady=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
   var cap=new Promise(function(r){setTimeout(r,900)});
-  Promise.race([fontsReady,cap]).then(function(){
+  var parsed=new Promise(function(r){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',r); else r(); });   /* wait for every later script, so old designs never show */
+  Promise.all([parsed,Promise.race([fontsReady,cap])]).then(function(){
     if(document.readyState==='complete') reveal(); else window.addEventListener('load',reveal,{once:true});
   });
   function stage(id){

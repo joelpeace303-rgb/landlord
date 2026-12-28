@@ -1,4 +1,4 @@
-document.documentElement.classList.add("rf-pre");setTimeout(function(){var d=document.documentElement;d.classList.remove("rf-pre");d.classList.remove("rf-pre-go")},2500);
+document.documentElement.classList.add("rf-pre");setTimeout(function(){var d=document.documentElement;d.classList.remove("rf-pre");d.classList.remove("rf-pre-go")},60000);
 /* returning, signed-in visit: keep a loading screen up until the cloud data has loaded and the page has been drawn once with it,
    so the half-ready first draw (old layout, sample data) is never seen */
 (function(){var d=document.documentElement;
