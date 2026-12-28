@@ -1,7 +1,7 @@
 /* Build stamp. When it changes, stale copies kept by the browser from older versions are cleared once
    (cached data and old caches). Cloud data is reloaded from Supabase after sign-in, so nothing is lost. Bump it on big releases. */
 (function(){
-  window.RF_BUILD='2026-12-27-a';
+  window.RF_BUILD='2026-12-28-b';
   try{
     if(localStorage.getItem('rf_build')!==window.RF_BUILD){
       ['rf_data','rf_settings','rf_portal','rf_host_open','rf_host_rates','rf_child_session'].forEach(function(k){ localStorage.removeItem(k); });

@@ -6,3 +6,4 @@ html body #main .panel.panel table thead tr,html body #main .panel.panel table t
 html body #main .panel.panel table thead th{border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
 /* the table and its wrapper can be painted solid by older rules; the strip sits on top of them */
 html body #main .panel.panel table thead tr:first-child{background:transparent!important}
+html body #main .panel.panel table thead th{background-color:var(--rf-strip-bg)!important;background-image:var(--rf-strip-hatch)!important}
