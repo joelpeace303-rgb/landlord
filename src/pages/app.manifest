@@ -284,6 +284,7 @@ script         id=rf-properties-page             shared/properties/rf-properties
 script         id=rf-collections-props           shared/properties/rf-collections-props.js
 style          id=rf-collections-ui              shared/properties/rf-collections-ui.css
 script         id=rf-collections-ui-js           shared/properties/rf-collections-ui-js.js
+script         id=rf-coll-smooth                 shared/properties/rf-coll-smooth.js
 script         id=rf-payout-rg                   agent/finance/rf-payout-rg.js
 style          id=rf-payout-card-css             agent/finance/rf-payout-card-css.css
 style          id=rf-expenses-tiles-css          shared/finance/rf-expenses-tiles-css.css

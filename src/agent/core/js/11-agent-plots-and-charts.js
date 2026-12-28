@@ -153,7 +153,7 @@ function setPlotFilter(lid,pid,wb,scroll){
   const l=DATA.landlords.find(x=>x.id===lid); if(!l) return;
   plotFilterState[lid]=pid;
 //#if app
-  const body=document.getElementById('ltBody'); if(body) body.innerHTML=lordTenantRows(l,pid,wb);
+  const body=document.getElementById('ltBody'); if(body){ if(window.rfSmoothRows) rfSmoothRows(body,()=>{ body.innerHTML=lordTenantRows(l,pid,wb); }); else body.innerHTML=lordTenantRows(l,pid,wb); }
 //#else
   const body=document.getElementById('ltBody'); if(body) rfSmoothRows(body,()=>{ body.innerHTML=lordTenantRows(l,pid,wb); });
 //#endif

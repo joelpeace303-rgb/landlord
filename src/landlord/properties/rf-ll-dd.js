@@ -83,8 +83,14 @@
     document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.toggle('active',n.textContent.trim()==='Expenses'); });
     drawExpensesTotal();
   };
-  window.rfCollPickLL=function(id){ window.collLandlord=String(id); window.collPlot='all'; if(typeof collectionsFilter!=='undefined') collectionsFilter='all'; document.querySelectorAll('.toolbar .filter-chip').forEach(function(c){ c.classList.toggle('active',c.dataset.f==='all'); }); drawCollections(); window.rfCollLLPlots(); };
-  window.rfCollPlot=function(pid){ window.collPlot=pid; drawCollections(); window.rfCollLLPlots(); };
+  window.rfCollPickLL=function(id){ window.collLandlord=String(id); window.collPlot='all'; if(typeof collectionsFilter!=='undefined') collectionsFilter='all'; document.querySelectorAll('.toolbar .filter-chip').forEach(function(c){ c.classList.toggle('active',c.dataset.f==='all'); }); var chg=function(){ drawCollections(); window.rfCollLLPlots(); }; if(window.rfSwap) window.rfSwap(chg,'#collBody,#collLLPlots,#collEmpty'); else chg(); };
+  window.rfCollPlot=function(pid){
+    if(String(window.collPlot)===String(pid)) return; window.collPlot=pid;
+    document.querySelectorAll('#collLLPlots .filter-chip').forEach(function(c){ c.classList.toggle('active',c.dataset.plot===String(pid)); });   /* the chips stay put and light up at once */
+    var chg=function(){ drawCollections(); var l=(DATA.landlords||[]).filter(function(x){ return String(x.id)===String(window.collLandlord); })[0], card=document.getElementById('collPlotCard');
+      if(l&&card){ card.innerHTML=plotOneHTML(l,pid); [].forEach.call(card.querySelectorAll('.plot-card'),function(c){ c.classList.add('sel'); }); } else window.rfCollLLPlots(); };
+    if(window.rfSwap) window.rfSwap(chg,'#collBody,#collPlotCard,#collEmpty'); else chg();
+  };
   window.rfCollLLPlots=function(){
     var host=document.getElementById('collLLPlots'), hero=document.getElementById('collHero'), bar=document.getElementById('collLL');
     var id=window.collLandlord, l=(DATA.landlords||[]).filter(function(x){ return String(x.id)===String(id); })[0];
