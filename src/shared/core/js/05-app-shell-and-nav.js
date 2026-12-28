@@ -57,6 +57,7 @@ function buildNav(){
       <div class="nav-item" onclick="renderLandlordBreakdown(session.landlordId)"><span class="dot"></span>Payout breakdown</div>
       <div class="nav-item" onclick="renderLandlordExpenses(session.landlordId)"><span class="dot"></span>Expenses</div>
       <div class="nav-item" onclick="rfTL.open()"><span class="dot"></span>Tenant sign-ups<span class="tl-badge" data-tl-badge></span></div>
+      <div class="nav-item" onclick="renderWorkers()"><span class="dot"></span>Workers</div>
       <div class="nav-item" onclick="renderSettings()"><span class="dot"></span>Settings</div>`;
   }
 }
