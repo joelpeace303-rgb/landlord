@@ -452,7 +452,7 @@ export default {
       const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract', '/api/extract-tenants'].includes(url.pathname);
       if (ai && !env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
       const me = await userInfo(req);
-      if (!me || !me.id) return json({ error: 'Sign in first.' }, 401);
+      if (!me || !me.id) return json({ error: /^Bearer\s+\S+/.test(req.headers.get('Authorization') || '') ? 'Your sign-in expired or was not accepted. Sign out, sign in again, then retry.' : 'Sign in first (no login reached the server).' }, 401);
       if (url.pathname === '/api/dev-creds') return await devCreds(req, env0, me);
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
       if (url.pathname === '/api/send-sms') return await sendSms(req, env);

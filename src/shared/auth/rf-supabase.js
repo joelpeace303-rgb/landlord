@@ -5,10 +5,15 @@
   /* AI endpoints live on the same site (worker/index.js); same shape as supabase functions.invoke */
   window.rfApi=async function(name,body){
     if(body&&body.body&&typeof body.body==='object') body=body.body;
-    try{ var ss=null; var ws=[window]; try{ var w0=window; while(w0.parent&&w0.parent!==w0&&ws.length<6){ w0=w0.parent; ws.push(w0); } }catch(e){} for(var wi=0;wi<ws.length&&!ss;wi++){ try{ var c=ws[wi].rfSupabase&&await ws[wi].rfSupabase(); ss=c?(await c.auth.getSession()).data.session:null; }catch(e){} }
-      var r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(ss?ss.access_token:'')},body:JSON.stringify(body||{})});
-      var d=null; try{ d=await r.json(); }catch(e){}
-      return r.ok?{data:d,error:null}:{data:null,error:new Error((d&&d.error)||('HTTP '+r.status))};
+    var ws=[window]; try{ var w0=window; while(w0.parent&&w0.parent!==w0&&ws.length<6){ w0=w0.parent; ws.push(w0); } }catch(e){}
+    async function token(refresh){ for(var wi=0;wi<ws.length;wi++){ try{ var c=ws[wi].rfSupabase&&await ws[wi].rfSupabase(); if(!c) continue; var d=refresh?(await c.auth.refreshSession()).data:(await c.auth.getSession()).data; if(d&&d.session&&d.session.access_token) return d.session.access_token; }catch(e){} } return ''; }
+    async function send(tok){ var r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(body||{})}); var d=null; try{ d=await r.json(); }catch(e){} return {r:r,d:d}; }
+    try{
+      var tok=await token(false);
+      if(!tok) return {data:null,error:new Error('This page cannot find your cloud sign-in. Sign out, sign in again, then retry.')};
+      var x=await send(tok);
+      if(x.r.status===401){ var t2=await token(true); if(t2&&t2!==tok) x=await send(t2); }
+      return x.r.ok?{data:x.d,error:null}:{data:null,error:new Error((x.d&&x.d.error)||('HTTP '+x.r.status))};
     }catch(e){ return {data:null,error:e}; } };
   var LOCAL=!!window.RF_LOCAL_AUTH;
   var recoveryBack=/type=recovery/.test(location.hash), oauthBack=!recoveryBack&&/[?&]code=|access_token=|error_description=/.test(location.search+location.hash), sb=null, ctx=null, ready=false, busy=false, last={}, lastAll='', lastSet='', failUntil=0, libP=null;
