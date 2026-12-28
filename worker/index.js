@@ -59,6 +59,32 @@ async function groqExtract(req, env) {
 }
 
 
+const EXTRACT_SYSTEM = `You read a tenant list for a Kenyan rental agent. The input may be text from a spreadsheet, a PDF, or photos of a handwritten or printed register. Reply with JSON only: {"tenants":[{"name":string,"unit":string,"rent":number|null,"paid":number|null,"phone":string|null,"plot":string|null,"landlord":string|null}]}.
+One entry per tenant. Rent and paid are plain numbers in KES (no commas or currency). Phone as written, Kenyan style. Skip header, total and blank rows. Never invent people or amounts: use null when something is not shown.`;
+const VISION_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
+
+async function extractTenants(req, env) {
+  const b = await req.json();
+  const imgs = (Array.isArray(b.images) ? b.images : []).slice(0, 5).filter(x => typeof x === 'string' && x.length < 3000000);
+  const text = String(b.text || '').slice(0, 24000);
+  if (!imgs.length && !text) return json({ error: 'Nothing to read' }, 400);
+  let messages, model;
+  if (imgs.length) {
+    model = VISION_MODEL;
+    messages = [{ role: 'system', content: EXTRACT_SYSTEM }, { role: 'user', content: [
+      { type: 'text', text: 'Read the tenants from these pages.' + (text ? '\n' + text : '') },
+      ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } })),
+    ] }];
+  } else {
+    model = DEFAULT_MODEL;
+    messages = [{ role: 'system', content: EXTRACT_SYSTEM }, { role: 'user', content: text }];
+  }
+  const content = await groq(env, { model, temperature: 0, response_format: { type: 'json_object' }, messages });
+  const clean = content.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  let j; try { j = JSON.parse(clean); } catch (e) { return json({ error: 'The AI answer could not be read.' }, 502); }
+  return json({ tenants: Array.isArray(j.tenants) ? j.tenants : [] });
+}
+
 const ACTIONS_SYSTEM = `You turn one sentence from a Kenyan rental agent, landlord or caretaker into actions for a rent app. Reply with JSON only: {"steps":[...],"reply":"..."}.
 Allowed actions and args:
 - record_payment {tenant, amount (number, KES), via ("Cash"|"M-Pesa"|"Bank"), full (true if the whole rent/balance was paid), note}
@@ -368,12 +394,13 @@ export default {
         return await setupStatus(env);
       }
       if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
-      const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract'].includes(url.pathname);
+      const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract', '/api/extract-tenants'].includes(url.pathname);
       if (ai && !env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
       if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
       if (url.pathname === '/api/send-sms') return await sendSms(req, env);
       if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
+      if (url.pathname === '/api/extract-tenants') return await extractTenants(req, env);
       if (url.pathname === '/api/groq-extract') return await groqExtract(req, env);
       if (url.pathname === '/api/mpesa-stk') return await mpesaStk(req, env);
       if (url.pathname === '/api/mpesa-config') return await mpesaConfig(req, env);

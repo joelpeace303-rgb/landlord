@@ -77,7 +77,7 @@
     var hasKey=!!lsGet('rf_groq_key'), pl=ST.pl, h='<div class="imp-card"><div class="imp-top"><div><b>Import units with AI</b><span>Paste your list in any format. AI reads it, you check it, then it is added.</span></div><button type="button" class="imp-x" onclick="rfImport.close()" aria-label="Close">×</button></div>';
     if(!pl){
       h+='<textarea id="imp-text" placeholder="Example:&#10;Sunrise Apartments, Nairobi&#10;A1 - Jane Wanjiku 0712345678 rent 15000 deposit 15000, moved in Mar 2025&#10;A2 - vacant&#10;A3 - Peter Otieno 0722111222 rent 12000. Paid: Jan 12000, Feb 8000, Mar 12000">'+E(ST.text)+'</textarea>';
-      h+='<div class="imp-key">'+(hasKey?'<span>Groq key saved on this device</span><button type="button" onclick="rfImport.forget()">Remove key</button>':'<label>Groq API key<input id="imp-key" type="password" placeholder="gsk_..." autocomplete="off"></label><small>Free key at console.groq.com. It stays on this device only. For many users, put it in a server function instead.</small>')+'</div>';
+      h+='';
       h+='<div class="imp-note">Your list is sent to Groq to be read. Do not include ID numbers or anything private you do not need.</div>';
       h+='<div class="imp-msg '+(kind||'')+'">'+E(msg||'')+'</div><div class="imp-acts"><button type="button" class="imp-b pri" '+(ST.busy?'disabled':'')+' onclick="rfImport.run()">'+(ST.busy?'Reading…':'Read with AI')+'</button></div>';
     } else {
@@ -88,7 +88,7 @@
       h+='<div class="imp-msg '+(kind||'')+'">'+E(msg||'')+'</div><div class="imp-acts"><button type="button" class="imp-b" onclick="rfImport.back()">Back</button><button type="button" class="imp-b pri" onclick="rfImport.confirm()">Add to my units</button></div>'; }
     o.innerHTML=h+'</div>'; var ta=document.getElementById('imp-text'); if(ta) ta.oninput=function(){ ST.text=ta.value; }; }
   window.rfImport={
-    open:function(prefill,auto){ ST.pl=null; ST.busy=false; if(prefill!=null) ST.text=prefill; paint(); if(auto&&ST.text&&lsGet('rf_groq_key')) setTimeout(function(){ rfImport.run(); },200); },
+    open:function(prefill,auto){ ST.pl=null; ST.busy=false; if(prefill!=null) ST.text=prefill; paint(); if(auto&&ST.text) setTimeout(function(){ rfImport.run(); },200); },
     close:close, back:function(){ ST.pl=null; paint(); }, forget:function(){ lsSet('rf_groq_key',null); paint(); },
     run:async function(){ var ta=document.getElementById('imp-text'); if(ta) ST.text=ta.value; var kf=document.getElementById('imp-key'); if(kf&&kf.value.trim()) lsSet('rf_groq_key',kf.value.trim());
       if(ST.text.trim().length<8){ paint('Paste your list first.','err'); return; } ST.busy=true; paint('Reading your list…'); 

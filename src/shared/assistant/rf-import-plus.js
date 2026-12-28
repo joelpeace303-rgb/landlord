@@ -266,9 +266,9 @@
       .filter(function(r){ return r.name&&!/^(total|name)$/i.test(r.name); });
   }
   async function askAI(payload){
-    var sb=window.rfSupabase?await window.rfSupabase():null; if(!sb) throw new Error('offline');
-    var r=await sb.functions.invoke('extract-tenants',{body:payload});
-    if(r.error){ var m=''; try{ var j=r.error.context&&await r.error.context.json(); m=(j&&j.error)||''; }catch(e){} throw new Error(m||r.error.message||'fail'); }
+    if(!window.rfApi) throw new Error('offline');
+    var r=await window.rfApi('extract-tenants',{body:payload});
+    if(r.error) throw new Error(typeof r.error==='string'?r.error:(r.error.message||'fail'));
     return aiRows(r.data&&r.data.tenants);
   }
   async function importAI(f){
