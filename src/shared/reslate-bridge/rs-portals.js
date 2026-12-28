@@ -181,7 +181,7 @@
           var h0=(t.history||[])[0]; if(act.length<6&&h0&&h0.month===monthLabel()&&+h0.paid>0) act.push({type:'payment',plotId:p.id,title:'Payment • Unit '+t.unit+' ('+p.name+')',sub:t.name||'',amount:'+'+K(h0.paid),time:h0.date||''});
         });
         pmap[p.id]=L.id;
-        plots.push({id:p.id,name:p.name,shortName:String(p.name).split(' ')[0],landlord:L.name,category:p.county||'Residential',badgeBg:RS_BADGE[plots.length%4],units:units});
+        plots.push({id:p.id,token:p.token||'',name:p.name,shortName:String(p.name).split(' ')[0],landlord:L.name,category:p.county||'Residential',badgeBg:RS_BADGE[plots.length%4],units:units});
       });
     });
     if(mine&&M.kind==='caretaker'){

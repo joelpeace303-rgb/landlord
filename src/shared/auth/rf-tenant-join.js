@@ -60,6 +60,18 @@
     };
   }
 
+  /* used by the unit check on the tenant screen: "Continue with Google" for a unit that already has a tenant */
+  window.rfTenantGoogle=async function(o){
+    try{
+      if(!o||!o.token) throw new Error('This unit has no sign-up link yet. Ask your caretaker for the plot link.');
+      var sb=await window.rfSupabase(); if(!sb) throw new Error('Google sign-in is not available right now.');
+      try{ localStorage.setItem('rf_join',JSON.stringify({token:o.token,unit:o.unit,name:o.name||'',phone:o.phone||''})); }catch(x){}
+      var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+      if(r&&r.error) throw r.error;
+    }catch(e){ try{ localStorage.removeItem('rf_join'); }catch(x){} return String((e&&e.message)||e); }
+    return '';
+  };
+
   /* ---------- waiting for approval ---------- */
   var timer=null;
   window.rfTenantPending=function(app,user,email){

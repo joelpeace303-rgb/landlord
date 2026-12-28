@@ -67,8 +67,8 @@
   function reqHTML(){
     var pend=cache.apps.filter(function(a){ return a.status==='pending'; }), done=cache.apps.filter(function(a){ return a.status!=='pending'; }).slice(0,6);
     var h=pend.length?pend.map(function(a){
-      return '<div class="tl-it"><b>'+E(a.name||'New tenant')+'</b><div class="tl-m">Unit '+E(a.unit)+' \u2022 '+E(a.plot_name||'')+' \u2022 '+E(a.landlord_name||'')+'<br>'+E(a.phone||'')+(a.email?' \u2022 '+E(a.email):'')+'</div>'
-        +'<div class="tl-row"><input class="tl-rent" type="number" inputmode="numeric" min="0" placeholder="Monthly rent (KSh)" value="'+E(plotRent(a.plot_id))+'" data-r="'+a.id+'">'
+      return '<div class="tl-it"><b>'+E(a.name||'New tenant')+'</b>'+(a.claim?'<span class="tl-pill ok" style="margin-left:8px">Existing tenant \u2022 link Google sign-in</span>':'')+'<div class="tl-m">Unit '+E(a.unit)+' \u2022 '+E(a.plot_name||'')+' \u2022 '+E(a.landlord_name||'')+'<br>'+E(a.phone||'')+(a.email?' \u2022 '+E(a.email):'')+'</div>'
+        +'<div class="tl-row">'+(a.claim?'':'<input class="tl-rent" type="number" inputmode="numeric" min="0" placeholder="Monthly rent (KSh)" value="'+E(plotRent(a.plot_id))+'" data-r="'+a.id+'">')
         +'<button class="tl-btn tl-ok" data-a="'+a.id+'" data-d="1">Approve</button><button class="tl-btn tl-no" data-a="'+a.id+'" data-d="0">Decline</button></div></div>'; }).join('')
       :'<div class="tl-empty">No requests waiting.<br>When someone signs up on one of your plot links, it shows here.</div>';
     if(done.length) h+='<div class="tl-m" style="margin:16px 0 0;font-weight:700">Recently answered</div>'+done.map(function(a){ return '<div class="tl-it"><b>'+E(a.name||'')+'</b><span class="tl-pill '+(a.status==='approved'?'ok':'no')+'">'+(a.status==='approved'?'Approved':'Declined')+'</span><div class="tl-m">Unit '+E(a.unit)+' \u2022 '+E(a.plot_name||'')+(a.decided_by_name?' \u2022 by '+E(a.decided_by_name):'')+'</div></div>'; }).join('');
@@ -96,10 +96,10 @@
     b.querySelectorAll('[data-ct]').forEach(function(x){ x.onchange=function(){ assign(x.getAttribute('data-ct'),x.value); }; });
   }
   async function decide(btn){
-    var id=btn.getAttribute('data-a'), ok=btn.getAttribute('data-d')==='1', box=btn.closest('.tl-it'), rent=box.querySelector('.tl-rent').value;
-    if(ok&&!(Number(rent)>0)){ toast('Type the monthly rent first'); box.querySelector('.tl-rent').focus(); return; }
+    var id=btn.getAttribute('data-a'), ok=btn.getAttribute('data-d')==='1', box=btn.closest('.tl-it'), rentEl=box.querySelector('.tl-rent'), rent=rentEl?rentEl.value:'0';
+    if(ok&&rentEl&&!(Number(rent)>0)){ toast('Type the monthly rent first'); box.querySelector('.tl-rent').focus(); return; }
     box.querySelectorAll('button').forEach(function(x){ x.disabled=true; });
-    var sb=await sbc(), r=await sb.rpc('decide_application',{p_id:id,p_approve:ok,p_rent:ok?Number(rent):null}), d=r.data||{};
+    var sb=await sbc(), r=await sb.rpc('decide_application',{p_id:id,p_approve:ok,p_rent:ok&&rentEl?Number(rent):null}), d=r.data||{};
     if(r.error||d.error){ toast((r.error&&r.error.message)||d.error); box.querySelectorAll('button').forEach(function(x){ x.disabled=false; }); return; }
     toast(ok?'Approved. The tenant can open the portal now.':'Declined.');
     try{ await load(); paint(); badges(); }catch(e){}
