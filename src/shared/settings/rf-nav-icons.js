@@ -18,6 +18,8 @@
     'units':'<path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V21" fill="currentColor" fill-opacity=".18"/><path d="M15 10h3.5a1.5 1.5 0 0 1 1.5 1.5V21"/><path d="M3 21h18"/><path d="M8.5 8h3M8.5 11.5h3M8.5 15h3"/><path d="M17.5 14v.01M17.5 17.5v.01"/>',
     'deposits':'<rect x="3.5" y="4.5" width="17" height="14" rx="3" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 9.6v1.9l1.2.8"/><path d="M7 18.5v2M17 18.5v2"/><path d="M18 8.2v.01"/>',
     'move-outs':'<path d="M14 4h5v16h-5"/><path d="M4 12h10"/><path d="M10 8l4 4-4 4"/>',
+    'workers':'<path d="M5 14.500a7 7 0 0 1 14 0"/><path d="M3.500 14.500h17"/><path d="M12 6.500V4M9.500 8.200V6M14.500 8.200V6"/><circle cx="12" cy="18.500" r="0"/><path d="M6.500 21c.5-2.500 2.600-4 5.500-4s5 1.500 5.500 4"/>',
+    'tenant sign-ups':'<circle cx="9.500" cy="8" r="3.500"/><path d="M3 20c.5-3.500 3-5.500 6.500-5.500 1.300 0 2.400.3 3.400.8"/><path d="M18 14v6M15 17h6"/>',
     'payout breakdown':'<path d="M12 3v9h9"/><path d="M20.500 15A9 9 0 1 1 9 3.500"/>'
   };
   function decorate(root){
