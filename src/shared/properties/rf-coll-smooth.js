@@ -2,6 +2,8 @@
    the new content is drawn while they are hidden, then fades in, and the panel height is held so nothing jumps. */
 (function(){
   if(window.__rfCollSmooth) return; window.__rfCollSmooth=true;
+  /* the old per-card entrance animation would replay on top of this fade and look like a blink */
+  var st=document.createElement('style'); st.textContent='#collPlotCard .plot-card,#collLLPlots .plot-card,#collBody tr,#collBody td{animation:none!important}'; (document.head||document.documentElement).appendChild(st);
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, busy=false, queued=null;
   function parts(sel){ var m=document.getElementById('main'); if(!m) return []; return [].slice.call(m.querySelectorAll(sel||'#collHero,#collBody,#collPlotCard,.page-fade>.plot-card.sel,#collEmpty')).filter(Boolean); }
   function run(change, sel){
