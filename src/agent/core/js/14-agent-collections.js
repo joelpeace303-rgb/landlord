@@ -74,31 +74,6 @@ function drawCollHero(rows, q){
   collHeroShown=to;
   (function f(t){ const k=Math.min(1,(t-t0)/700), e=1-Math.pow(1-k,3); el.textContent=money(Math.round(from+(to-from)*e)); if(k<1) requestAnimationFrame(f); })(t0);
 }
-function setCollFilter(f){
-  collectionsFilter = f;
-  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active', c.dataset.f===f));
-  drawCollections();
-}
-function drawCollections(){
-  const rows = [];
-  DATA.landlords.filter(l=>session.role!=='landlord'||l.id===session.landlordId).forEach(l=>l.tenants.forEach(t=>rows.push({...t, landlord:l.name, plotNm:plotName(l,t)})));
-  const q = collectionsQuery.trim().toLowerCase();
-  const matchQ = t=>!q || t.name.toLowerCase().includes(q) || t.landlord.toLowerCase().includes(q) || (t.plotNm||'').toLowerCase().includes(q) || t.unit.toLowerCase().includes(q);
-  const filtered = rows.filter(t=>(collectionsFilter==='all' || t.status===collectionsFilter) && matchQ(t));
-  drawCollHero(rows.filter(matchQ), collectionsQuery.trim());
-  document.getElementById('collBody').innerHTML = filtered.map(t=>`<tr data-acct="${t.acct}" style="--pct:${t.rent?Math.max(0,Math.min(100,Math.round(t.paid/t.rent*100))):0}" onclick="showTenantHistory('${t.acct}')">
-    <td data-label="Tenant">${t.name}</td>
-    ${session.role==='landlord'?'':`<td data-label="Landlord">${t.landlord}</td>`}
-    <td data-label="Plot">${t.plotNm || '—'}</td>
-    <td data-label="Unit">${t.unit}</td>
-    <td data-label="Account"><span class="acct-code">${t.acct}</span></td>
-    <td data-label="Due date">${dueLabel(t.due)}</td>
-    <td data-label="Rent">${money(t.rent)}</td>
-    <td data-label="Paid">${money(t.paid)}</td>
-    <td data-label="Status">${badge(t.status)}</td>
-  </tr>`).join('');
-  document.getElementById('collEmpty').innerHTML = filtered.length===0 ? '<div class="empty-note">No tenants match that search.</div>' : '';
-}
 
 function renderLandlordDrilldown(id){
   const l = DATA.landlords.find(x=>x.id===id);

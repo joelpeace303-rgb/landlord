@@ -3,26 +3,7 @@
   window.collPlot='all';
   function me(){ var sid=(typeof session!=='undefined'&&session)?session.landlordId:null; return (DATA.landlords||[]).filter(function(x){ return String(x.id)===String(sid); })[0]||(DATA.landlords||[])[0]; }
   /* drawCollections, now with a plot filter */
-  window.drawCollections=function(){
-    var rows=[];
-    DATA.landlords.filter(function(l){ return session.role!=='landlord'||l.id===session.landlordId; }).forEach(function(l){ l.tenants.forEach(function(t){ rows.push(Object.assign({},t,{landlord:l.name,plotNm:plotName(l,t)})); }); });
-    var q=collectionsQuery.trim().toLowerCase();
-    var matchQ=function(t){ return !q||t.name.toLowerCase().includes(q)||t.landlord.toLowerCase().includes(q)||(t.plotNm||'').toLowerCase().includes(q)||t.unit.toLowerCase().includes(q); };
-    var inPlot=function(t){ return collPlot==='all'||String(t.plot)===String(collPlot); };
-    var scoped=rows.filter(inPlot);
-    var filtered=scoped.filter(function(t){ return (collectionsFilter==='all'||t.status===collectionsFilter)&&matchQ(t); });
-    drawCollHero(scoped.filter(matchQ),collectionsQuery.trim());
-    if(collPlot!=='all'&&!q){ var lab=document.getElementById('chLabel'), pn=(scoped[0]&&scoped[0].plotNm)||''; if(lab&&pn) lab.textContent='Collected this month — '+pn; }
-    document.getElementById('collBody').innerHTML=filtered.map(function(t){ return '<tr data-acct="'+t.acct+'" style="--pct:'+(t.rent?Math.max(0,Math.min(100,Math.round(t.paid/t.rent*100))):0)+'" onclick="showTenantHistory(\''+t.acct+'\')">'
-      +'<td data-label="Tenant">'+t.name+'</td>'
-      +(session.role==='landlord'?'':'<td data-label="Landlord">'+t.landlord+'</td>')
-      +'<td data-label="Plot">'+(t.plotNm||'—')+'</td><td data-label="Unit">'+t.unit+'</td>'
-      +'<td data-label="Account"><span class="acct-code">'+t.acct+'</span></td>'
-      +'<td data-label="Due date">'+dueLabel(t.due)+'</td><td data-label="Rent">'+money(t.rent)+'</td><td data-label="Paid">'+money(t.paid)+'</td>'
-      +'<td data-label="Status">'+badge(t.status)+'</td></tr>'; }).join('');
-    document.getElementById('collEmpty').innerHTML=filtered.length===0?'<div class="empty-note">No tenants match that search.</div>':'';
-  };
-  window.collPlotPick=function(pid){
+    window.collPlotPick=function(pid){
     collPlot=(String(collPlot)===String(pid))?'all':pid;
     document.querySelectorAll('#main .plot-card').forEach(function(c){ c.classList.toggle('on',collPlot!=='all'&&String(c.dataset.pid)===String(collPlot)); });
     drawCollections();

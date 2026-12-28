@@ -81,19 +81,6 @@ function renderBreakdownBody(id){
   runCountUps(main);
 }
 function ovCu(v, f){ return `<span class="count-up"${f?` data-fmt="${f}"`:''} data-target="${v}">${f==='int'?'0':f==='pct'?'0%':money(0)}</span>`; }
-function animateCountUp(el, target, duration){
-  duration = duration || 900;
-  const f = el.dataset.fmt, fmt = f==='int' ? (v=>String(v)) : f==='pct' ? (v=>v+'%') : money;
-  const t0 = performance.now();
-  function tick(now){
-    const p = Math.min((now - t0) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(Math.round(target * eased));
-    if(p < 1) requestAnimationFrame(tick);
-    else el.textContent = fmt(target);
-  }
-  requestAnimationFrame(tick);
-}
 function runCountUps(scope){
   const els = (scope || document).querySelectorAll('.count-up');
   els.forEach((el, i) => {
