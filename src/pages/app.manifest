@@ -43,6 +43,7 @@ html           shared/markup/head-end-body-open.html
 html           shared/markup/auth-screen.html
 html           shared/markup/app-shell.html
 html           shared/markup/tenant-modal.html
+style          id=rf-fin-agency-css              agent/v23/rf-fin-agency.css
 script         -                                 shared/core/js/01-demo-data.js
                                                  + shared/core/js/02-demo-tenure-history.js
                                                  + shared/core/js/03-auth-state-and-signin.js
@@ -61,6 +62,7 @@ script         -                                 shared/core/js/01-demo-data.js
                                                  + landlord/core/js/16-expenses-landlord.js
                                                  + agent/core/js/17-expenses-agent.js
                                                  + agent/core/js/18-agent-finance.js
+                                                 + agent/v23/rf-fin-agency.js
                                                  + agent/core/js/19-agent-profile.js
                                                  + agent/core/js/20-settings-agent.js
                                                  + shared/core/js/21-system-logo.js
@@ -424,8 +426,6 @@ style          id=rf-xc-compact                  shared/v23/rf-xc-compact.css
 style          id=rf-botplus-css                 shared/v28/rf-botplus.css
 script         id=rf-botplus-js                  shared/v28/rf-botplus.js
 ws             '\n\n'
-style          id=rf-fin-agency-css              agent/v23/rf-fin-agency.css
-script         id=rf-fin-agency-js               agent/v23/rf-fin-agency.js
 style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css
 script         id=rf-tenhero-js                  shared/v23/rf-tenhero.js
 html           shared/markup/end.html
