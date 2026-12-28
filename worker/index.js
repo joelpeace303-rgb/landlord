@@ -379,10 +379,64 @@ async function setupStatus(env) {
   return json(out);
 }
 
+/* ---- Developer credentials: typed into the app by the developer only, kept in private Worker storage (KV).
+   Gate: the developer password (checked here, never in the browser), a signed-in account that is locked to the
+   first account that unlocks it, and a lock-out after 5 wrong tries. Full values are never sent back. ---- */
+const DEV_SALT = 'rentflow:dev:v1:'; // the password fingerprint lives only in private KV (key pw_hash), never in this repo
+const DEV_KEYS = ['MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_ENV', 'MPESA_CALLBACK_KEY', 'SUPABASE_SERVICE_KEY', 'AT_API_KEY', 'AT_USERNAME', 'AT_SENDER_ID', 'GROQ_API_KEY'];
+const DEV_PLAIN = ['MPESA_SHORTCODE', 'MPESA_ENV', 'AT_USERNAME', 'AT_SENDER_ID'];
+async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function withCreds(env) {
+  if (!env.RF_KV) return env;
+  try { const v = await env.RF_KV.get('creds', 'json'); if (!v) return env; const o = { ...env }; for (const k of DEV_KEYS) if (v[k]) o[k] = String(v[k]); return o; } catch (e) { return env; }
+}
+async function userInfo(req) {
+  const auth = req.headers.get('Authorization') || '';
+  if (!/^Bearer\s+\S+/.test(auth)) return null;
+  try { const r = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: SUPABASE_KEY, Authorization: auth } }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+async function devCreds(req, env, user) {
+  if (!env.RF_KV) return json({ error: 'Private storage is not attached yet. Redeploy and try again.' }, 503);
+  const b = await req.json().catch(() => ({}));
+  const now = Date.now(), lock = (await env.RF_KV.get('lock', 'json')) || { n: 0, until: 0 };
+  if (lock.until > now) return json({ error: 'Too many wrong tries. Try again in ' + Math.ceil((lock.until - now) / 60000) + ' minutes.' }, 429);
+  const want = await env.RF_KV.get('pw_hash');
+  if (!want) return json({ error: 'The developer password has not been set up yet.' }, 503);
+  if ((await sha256(DEV_SALT + String(b.password || ''))) !== want) {
+    lock.n = (lock.n || 0) + 1; if (lock.n >= 5) { lock.until = now + 15 * 60000; lock.n = 0; }
+    await env.RF_KV.put('lock', JSON.stringify(lock));
+    return json({ error: 'Wrong password.' }, 403);
+  }
+  if (lock.n || lock.until) await env.RF_KV.put('lock', JSON.stringify({ n: 0, until: 0 }));
+  const owner = await env.RF_KV.get('dev_uid');
+  if (!owner) await env.RF_KV.put('dev_uid', user.id);
+  else if (owner !== user.id) return json({ error: 'The developer area is locked to a different account.' }, 403);
+  const cur = (await env.RF_KV.get('creds', 'json')) || {};
+  const view = () => Object.fromEntries(DEV_KEYS.map((k) => { const v = cur[k] || (env[k] ? String(env[k]) : ''); return [k, { set: !!v, from: cur[k] ? 'app' : (env[k] ? 'cloudflare' : ''), show: !v ? '' : DEV_PLAIN.includes(k) ? v : (v.length >= 12 ? '\u2022\u2022\u2022\u2022' + v.slice(-4) : '\u2022\u2022\u2022\u2022') }]; }));
+  const act = b.action || 'status';
+  if (act === 'save') {
+    const vals = b.values || {};
+    for (const k of DEV_KEYS) { const v = typeof vals[k] === 'string' ? vals[k].trim().slice(0, 600) : ''; if (v) cur[k] = v; }
+    if (cur.MPESA_ENV && !/^(sandbox|live)$/.test(cur.MPESA_ENV)) delete cur.MPESA_ENV;
+    if (!cur.MPESA_CALLBACK_KEY && !env.MPESA_CALLBACK_KEY) cur.MPESA_CALLBACK_KEY = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    await env.RF_KV.put('creds', JSON.stringify(cur));
+    return json({ ok: true, keys: view() });
+  }
+  if (act === 'clear') { if (DEV_KEYS.includes(b.key)) { delete cur[b.key]; await env.RF_KV.put('creds', JSON.stringify(cur)); } return json({ ok: true, keys: view() }); }
+  const merged = { ...env }; for (const k of DEV_KEYS) if (cur[k]) merged[k] = cur[k];
+  if (act === 'register') { if (!merged.MPESA_CALLBACK_KEY) return json({ error: 'Save the keys first.' }, 400); return await mpesaSetup(req, merged); }
+  if (act === 'test') {
+    if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first.', keys: view() });
+    try { await mpToken(merged); return json({ ok: true, env: merged.MPESA_ENV === 'live' ? 'live' : 'sandbox', keys: view() }); } catch (e) { return json({ ok: false, error: e.message, keys: view() }); }
+  }
+  return json({ ok: true, keys: view() });
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env0) {
     const url = new URL(req.url);
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (!url.pathname.startsWith('/api/')) return env0.ASSETS.fetch(req);
+    const env = await withCreds(env0);
     try {
       if (url.pathname === '/api/mpesa-callback') return await mpesaCallback(req, env);   // Safaricom calls these; guarded by the secret key in the link
       if (url.pathname === '/api/mpesa-c2b') return await c2bConfirm(req, env);
@@ -397,7 +451,9 @@ export default {
       if (req.method !== 'POST') return json({ error: 'Use POST' }, 405);
       const ai = ['/api/ai-chat', '/api/ai-actions', '/api/groq-extract', '/api/extract-tenants'].includes(url.pathname);
       if (ai && !env.GROQ_API_KEY) return json({ error: 'AI is not set up yet (missing key).' }, 503);
-      if (!(await signedIn(req))) return json({ error: 'Sign in first.' }, 401);
+      const me = await userInfo(req);
+      if (!me || !me.id) return json({ error: 'Sign in first.' }, 401);
+      if (url.pathname === '/api/dev-creds') return await devCreds(req, env0, me);
       if (url.pathname === '/api/ai-chat') return await aiChat(req, env);
       if (url.pathname === '/api/send-sms') return await sendSms(req, env);
       if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
@@ -408,5 +464,5 @@ export default {
       return json({ error: 'Not found' }, 404);
     } catch (e) { return json({ error: String((e && e.message) || e) }, 502); }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(runReminders(env, {}).catch(() => {})); },
+  async scheduled(event, env0, ctx) { ctx.waitUntil(withCreds(env0).then((env) => runReminders(env, {})).catch(() => {})); },
 };

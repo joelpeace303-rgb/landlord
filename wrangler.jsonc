@@ -3,5 +3,6 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-01-01",
   "triggers": { "crons": ["*/30 5-14 * * *"] },
+  "kv_namespaces": [{ "binding": "RF_KV", "id": "873cc56c3ed04394b9fb9029b6ca61d7" }],
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] }
 }
