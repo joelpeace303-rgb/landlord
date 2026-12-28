@@ -122,14 +122,14 @@
 
         // ---- server mode: your own /api/mpesa function on Vercel (no CORS, keys stay out of the relay) ----
         function stkSrv() { const p = String(STK_CONFIG.proxy || ''); return /\/api\/mpesa$/.test(p) ? p : ''; }
+        function stkApi() { let w = window; for (let i = 0; i < 6 && w; i++) { try { if (typeof w.rfApi === 'function') return w.rfApi.bind(w); } catch (e) {} const n = w.parent; if (!n || n === w) break; w = n; } return null; }
         async function stkSrvCall(body) {
-            const k = { env: STK_CONFIG.env, consumerKey: STK_CONFIG.consumerKey, consumerSecret: STK_CONFIG.consumerSecret, shortcode: STK_CONFIG.shortcode, passkey: STK_CONFIG.passkey, callbackUrl: STK_CONFIG.callbackUrl };
-            let r;
-            try { r = await fetch(stkSrv(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, k, body)) }); }
-            catch (e) { throw new Error('Could not reach /api/mpesa. Open the live site address (not a preview) and make sure api/mpesa.js is deployed.'); }
-            const j = await r.json().catch(() => ({}));
-            if (r.status === 404) throw new Error('/api/mpesa was not found. Deploy the api folder with mpesa.js on Vercel.');
-            if (!r.ok || j.error) throw new Error(j.error || 'The payment server returned an error (' + r.status + ').');
+            const api = stkApi();
+            if (!api) throw new Error('This page cannot reach the payment service. Open the live site address and sign in.');
+            const r = await api('mpesa', { body: body });
+            if (r.error) throw new Error(r.error.message || 'The payment service returned an error.');
+            const j = r.data || {};
+            if (j.error) throw new Error(j.error);
             return j;
         }
 

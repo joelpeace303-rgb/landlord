@@ -6,9 +6,11 @@
   function base(){ return cfg().env==='live'?'https://api.safaricom.co.ke':'https://sandbox.safaricom.co.ke'; }
   function via(u){ var p=cfg().proxy||''; return p?(p+encodeURIComponent(u)):u; }
   function stamp(){ return new Date(Date.now()+3*3600e3).toISOString().replace(/[-:T]/g,'').slice(0,14); }
+  function apiFn(){ var w=window; for(var i=0;i<6&&w;i++){ try{ if(typeof w.rfApi==='function') return w.rfApi.bind(w); }catch(e){} var n=w.parent; if(!n||n===w) break; w=n; } return null; }
   async function sPost(body){
-    var c=cfg(), keys=c.pushUrl?{}:{env:c.env,consumerKey:c.consumerKey,consumerSecret:c.consumerSecret,shortcode:c.shortcode,passkey:c.passkey,callbackUrl:c.callbackUrl};
-    var r=await fetch(c.pushUrl||c.proxy,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},c.headers||{}),body:JSON.stringify(Object.assign({},keys,body))});
+    var c=cfg(), f=!c.pushUrl&&apiFn();
+    if(f){ var x=await f('mpesa',{body:body}); if(x.error) return {error:x.error.message||'Payment server error'}; return x.data||{}; }
+    var r=await fetch(c.pushUrl||c.proxy,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},c.headers||{}),body:JSON.stringify(body)});
     var j={}; try{ j=await r.json(); }catch(e){} if(!r.ok&&!j.error) j.error='Payment server error ('+r.status+')'; return j;
   }
   async function token(){

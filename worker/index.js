@@ -229,6 +229,32 @@ async function mpesaStk(req, env) {
   return json({ id: row[0].id, cid: d.CheckoutRequestID });
 }
 
+/* ---- /api/mpesa: the tenant "Pay rent" screens call this (push, status, test). It uses the developer's server-side
+   credentials and the signed-in person's login; no keys ever come from the browser. ---- */
+async function mpesaCompat(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const hdr = { 'Content-Type': 'application/json', Authorization: req.headers.get('Authorization') || '' };
+  const again = (o) => new Request(req.url, { method: 'POST', headers: hdr, body: JSON.stringify(o) });
+  if (b.action === 'test') {
+    if (!mpReady(env)) return json({ error: 'M-Pesa is not set up yet. The developer adds the keys under Payments → Developer access.' }, 503);
+    try { await mpToken(env); return json({ ok: true, env: env.MPESA_ENV === 'live' ? 'live' : 'sandbox' }); } catch (e) { return json({ error: e.message }, 502); }
+  }
+  if (b.action === 'push') {
+    const base = { amount: b.amount, phone: b.phone };
+    let r = b.accountRef ? await mpesaStk(again({ ...base, acct: String(b.accountRef) }), env) : await mpesaStk(again(base), env);
+    if (r.status === 404 && b.accountRef) r = await mpesaStk(again(base), env);   // a tenant paying for their own unit
+    return r;
+  }
+  if (b.action === 'status') {
+    if (!env.SUPABASE_SERVICE_KEY) return json({ status: 'pending' });
+    const q = await sbRest(env, 'mpesa_payments?checkout_id=eq.' + encodeURIComponent(String(b.cid || '')) + '&select=status,receipt,result_desc&limit=1', { method: 'GET' }, env.SUPABASE_SERVICE_KEY);
+    const row = ((await q.json().catch(() => [])) || [])[0];
+    if (!row) return json({ status: 'pending' });
+    return json({ status: row.status === 'paid' ? 'paid' : row.status === 'cancelled' ? 'cancelled' : row.status === 'failed' ? 'failed' : 'pending', receipt: row.receipt || '', desc: row.result_desc || '' });
+  }
+  return json({ error: 'Unknown request.' }, 400);
+}
+
 async function mpesaCallback(req, env) {
   const k = new URL(req.url).searchParams.get('k') || '';
   if (!env.MPESA_CALLBACK_KEY || k !== env.MPESA_CALLBACK_KEY || !env.SUPABASE_SERVICE_KEY) return json({ ResultCode: 1, ResultDesc: 'Rejected' }, 403);
@@ -459,6 +485,7 @@ export default {
       if (url.pathname === '/api/ai-actions') return await aiActions(req, env);
       if (url.pathname === '/api/extract-tenants') return await extractTenants(req, env);
       if (url.pathname === '/api/groq-extract') return await groqExtract(req, env);
+      if (url.pathname === '/api/mpesa') return await mpesaCompat(req, env);
       if (url.pathname === '/api/mpesa-stk') return await mpesaStk(req, env);
       if (url.pathname === '/api/mpesa-config') return await mpesaConfig(req, env);
       return json({ error: 'Not found' }, 404);
