@@ -50,7 +50,13 @@
   }
   function draw(){ var b=document.getElementById('tenBody'); if(b) b.innerHTML=panel(); }
   window.agTenLord=function(id){ alord=id; aplot='all'; draw(); };
-  window.agTenPlot=function(id){ aplot=id; draw(); };
+  window.agTenPlot=function(id){
+    if(String(id)===String(aplot)) return; aplot=id;
+    var chips=document.querySelectorAll('#tenPlotsB>.filter-chip'), tb=document.getElementById('tenRows');
+    if(!tb||!window.rfSmoothRows){ draw(); return; }
+    [].forEach.call(chips,function(c){ c.classList.toggle('active',(c.getAttribute('data-pid')||'all')===String(id)); });
+    rfSmoothRows(tb,function(){ var r=rows(); tb.innerHTML=r.html; var n=document.getElementById('tenCount'); if(n) n.textContent=r.n; });
+  };
   window.agTenSearch=function(v){ aq=v; var r=rows(), tb=document.getElementById('tenRows'); if(tb) tb.innerHTML=r.html; var c=document.getElementById('tenCount'); if(c) c.textContent=r.n; };
   window.renderAgentTenants=function(){
     aq=''; alord='all'; aplot='all';

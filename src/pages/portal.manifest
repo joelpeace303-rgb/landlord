@@ -412,7 +412,7 @@ script         id=rf-ctperm                      caretaker/caretaker/rf-ctperm.p
 script         id=rf-ctrent2                     caretaker/caretaker/rf-ctrent2.portal.js
 html           shared/markup/google-signin-note.portal.html
 style          id=plot-switch-smooth             shared/properties/plot-switch-smooth.portal.css
-script         id=plot-switch-smooth-js          shared/properties/plot-switch-smooth-js.portal.js
+script         id=plot-switch-smooth-js          shared/properties/plot-switch-smooth-js.js
 script         id=rf-bot-duedate                 shared/assistant/rf-bot-duedate.portal.js
 style          id=rs-css                         shared/reslate-bridge/rs-css.css
 script         id=rs-portals                     shared/reslate-bridge/rs-portals.js

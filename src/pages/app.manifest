@@ -279,6 +279,7 @@ style          id=rf-center-title                shared/properties/rf-center-tit
 script         id=rf-center-title-js             shared/properties/rf-center-title-js.js
 style          id=rf-bottom-space                shared/properties/rf-bottom-space.css
 style          id=rf-coll-compact                shared/properties/rf-coll-compact.css
+script         id=plot-switch-smooth-js          shared/properties/plot-switch-smooth-js.js
 script         id=rf-properties-page             shared/properties/rf-properties-page.js
 script         id=rf-collections-props           shared/properties/rf-collections-props.js
 style          id=rf-collections-ui              shared/properties/rf-collections-ui.css

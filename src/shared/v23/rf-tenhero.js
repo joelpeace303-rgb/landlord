@@ -29,21 +29,34 @@
     var paid=s.ts.filter(function(t){return t.status==='paid';}).length, part=s.ts.filter(function(t){return t.status==='partial';}).length, over=s.ts.filter(function(t){return t.status==='overdue';}).length;
     var vac=Math.max(0,houses-n), pct=due?Math.round(col/due*100):0, occ=houses?Math.min(100,Math.round(n/houses*100)):0, owe=Math.max(0,due-col);
     var cs=[]; s.plots.forEach(function(p){ var c=String(p.county||'').replace(/\s+county$/i,'').trim(); if(c&&cs.indexOf(c)<0) cs.push(c); });
-    var seg=function(c,v){ return v?'<i class="'+c+'" style="flex:'+v+'"></i>':''; };
+    var seg=function(c,v){ return '<i class="'+c+(v?'':' z')+'" style="flex-grow:'+v+'"></i>'; };
     var lg=function(c,v,t){ return v?'<span><i style="background:'+c+'"></i>'+v+' '+t+'</span>':''; };
     return '<div class="thr"><div class="thr-id"><span class="thr-ic">'+HOME+'</span><div class="thr-t">'+E(s.title)+'</div><div class="thr-s">'+E(s.sub)+'</div>'
-      +(cs.length?'<div class="thr-loc">'+PIN+(cs.length>2?cs.length+' counties':E(cs.join(' \u00b7 '))+(cs.length>1?' Counties':' County'))+'</div>':'')+'</div>'
+      +'<div class="thr-loc"'+(cs.length?'':' style="display:none"')+'>'+PIN+(cs.length>2?cs.length+' counties':E(cs.join(' \u00b7 '))+(cs.length>1?' Counties':' County'))+'</div></div>'
       +'<div class="thr-mid"><div class="thr-top"><span class="thr-amt">'+M(col)+'</span><span class="thr-pct">'+pct+'%</span></div><div class="thr-of">of '+M(due)+' collected</div>'
       +'<div class="thr-bar">'+seg('p',paid)+seg('a',part)+seg('r',over)+seg('v',vac)+'</div>'
       +'<div class="thr-lg">'+lg('#fff',paid,'paid')+lg('#F4D26E',part,'partial')+lg('#F19B94',over,'overdue')+lg('rgba(255,255,255,.4)',vac,'vacant')+'</div></div>'
       +'<div class="thr-side"><div><small>Outstanding</small><b>'+M(owe)+'</b></div><div><small>Occupancy</small><b>'+occ+'%</b></div></div></div>';
+  }
+  /* switching plots: keep the card on screen and change only what differs */
+  function patch(host,h){
+    var card=host.querySelector('.thr'); if(!card){ host.innerHTML=h; return; }
+    var tmp=document.createElement('div'); tmp.innerHTML=h;
+    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    ['.thr-t','.thr-s','.thr-loc','.thr-amt','.thr-pct','.thr-of','.thr-lg','.thr-side>div:first-child b','.thr-side>div:last-child b'].forEach(function(q){
+      var a=card.querySelector(q), b=tmp.querySelector(q); if(!a||!b) return;
+      a.style.cssText=b.style.cssText; if(a.innerHTML===b.innerHTML) return; a.innerHTML=b.innerHTML;
+      if(!calm&&a.animate) a.animate([{opacity:.15},{opacity:1}],{duration:380,easing:'ease-out'});
+    });
+    var to=tmp.querySelectorAll('.thr-bar i');
+    [].forEach.call(card.querySelectorAll('.thr-bar i'),function(i,k){ i.className=to[k].className; i.style.flexGrow=to[k].style.flexGrow; });
   }
   function run(){
     var body=document.getElementById('tenBody'); if(!body){ last=''; return; }
     var s=scope(), host=document.getElementById('rfTenHero');
     if(!s){ if(host) host.remove(); last=''; return; }
     if(!host){ host=document.createElement('div'); host.id='rfTenHero'; body.parentNode.insertBefore(host,body); last=''; }
-    var h=html(s); if(h===last&&host.firstChild) return; last=h; host.innerHTML=h;
+    var h=html(s); if(h===last&&host.firstChild) return; last=h; patch(host,h);
   }
   var raf=0; function q(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; try{ run(); }catch(e){} }); }
   function arm(){ if(!document.body) return setTimeout(arm,100); new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); q(); }
