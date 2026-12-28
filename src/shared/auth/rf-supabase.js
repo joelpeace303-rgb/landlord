@@ -365,7 +365,7 @@
       await finishLogin(s.user,s.user.email,true);
     }catch(e){ console.warn('RentFlow: could not refresh from the cloud',e); }
   }
-  init();
+  init().then(function(){ if(window.rfBootDone) rfBootDone(); },function(){ if(window.rfBootDone) rfBootDone(); });
   async function pullNow(){
     if(!ready||busy||!ctx) return;
     if(JSON.stringify(DATA.landlords)!==lastAll||JSON.stringify(SET)!==lastSet) return;   /* unsaved changes: do not overwrite */

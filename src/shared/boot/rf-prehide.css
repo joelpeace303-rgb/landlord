@@ -1,1 +1,4 @@
-html.rf-pre body{opacity:0}html.rf-pre-go body{opacity:1;transition:opacity .5s cubic-bezier(.22,.61,.36,1)}
+html.rf-pre body{opacity:0}html.rf-pre-go body{opacity:1;transition:opacity .5s cubic-bezier(.22,.61,.36,1)}#rfBoot{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:#0f151c;transition:opacity .3s ease}
+html[data-theme=light] #rfBoot{background:#f5f6f8}
+#rfBoot i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(128,128,128,.25);border-top-color:#2E6B62;animation:rfBootSpin .8s linear infinite}
+@keyframes rfBootSpin{to{transform:rotate(360deg)}}
