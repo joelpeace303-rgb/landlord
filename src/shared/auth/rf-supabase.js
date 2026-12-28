@@ -5,7 +5,7 @@
   /* AI endpoints live on the same site (worker/index.js); same shape as supabase functions.invoke */
   window.rfApi=async function(name,body){
     if(body&&body.body&&typeof body.body==='object') body=body.body;
-    try{ var ss=null; try{ var c=window.rfSupabase&&await window.rfSupabase(); ss=c?(await c.auth.getSession()).data.session:null; }catch(e){}
+    try{ var ss=null; var ws=[window]; try{ var w0=window; while(w0.parent&&w0.parent!==w0&&ws.length<6){ w0=w0.parent; ws.push(w0); } }catch(e){} for(var wi=0;wi<ws.length&&!ss;wi++){ try{ var c=ws[wi].rfSupabase&&await ws[wi].rfSupabase(); ss=c?(await c.auth.getSession()).data.session:null; }catch(e){} }
       var r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(ss?ss.access_token:'')},body:JSON.stringify(body||{})});
       var d=null; try{ d=await r.json(); }catch(e){}
       return r.ok?{data:d,error:null}:{data:null,error:new Error((d&&d.error)||('HTTP '+r.status))};
