@@ -7,3 +7,10 @@ html body #main .panel.panel table thead th{border-bottom:1px solid color-mix(in
 /* the table and its wrapper can be painted solid by older rules; the strip sits on top of them */
 html body #main .panel.panel table thead tr:first-child{background:transparent!important}
 html body #main .panel.panel table thead th{background-color:var(--rf-strip-bg)!important;background-image:var(--rf-strip-hatch)!important}
+/* whole table on one grey hatched surface (rows are see-through, like Tenants & payment history); phones keep their card layout */
+@media (min-width:769px){
+  html body #main .panel.panel:has(table){background-color:var(--rf-strip-bg)!important;background-image:var(--rf-strip-hatch)!important}
+  html body #main .panel.panel:has(table) :is(.table-wrap,.responsive-table,table,tbody,tbody tr,tbody td){background:transparent!important}
+  html body #main .panel.panel:has(table) tbody td{border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important}
+  html body #main .panel.panel:has(table) tbody tr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+}
