@@ -1078,20 +1078,33 @@
         }
 
         function helperRowHTML(h) {
-            const nm = String(h.name).replace(/'/g, "\\'");
+            const E = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const num = String(h.phone || '').replace(/[^0-9+]/g, '');
+            let wa = num.replace(/\D/g, ''); if (wa.length === 10 && wa[0] === '0') wa = '254' + wa.slice(1); else if (wa.length === 9) wa = '254' + wa;
+            const btn = 'display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:999px;border:1px solid rgba(128,128,128,.3);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;color:inherit;';
+            const acts = num ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+                <a href="tel:${num}" aria-label="Call ${E(h.name)}" style="${btn}background:#2e6d64;color:#fff">Call</a>
+                <a href="sms:${num}" aria-label="SMS ${E(h.name)}" style="${btn}">SMS</a>
+                <a href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp ${E(h.name)}" style="${btn}">WhatsApp</a>
+                <button type="button" data-n="${num}" onclick="copyHelperNumber(this.dataset.n)" aria-label="Copy number of ${E(h.name)}" style="${btn}background:transparent">Copy</button></div>` : '';
             return `
-                <div class="group w-full bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] flex items-center gap-4 sm:gap-5">
+                <div class="group w-full bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-soft border border-black/[0.04] flex flex-wrap items-center gap-4 sm:gap-5">
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${getHelperCategoryBadge(h.category)} flex items-center justify-center shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="text-base sm:text-lg font-bold text-ink truncate">${h.name}</h3>
-                        <p class="text-xs sm:text-sm text-ink-muted mt-1 truncate">${h.category} \u2022 ${h.phone} \u2022 ${h.area || 'All Estates'}</p>
-                        ${h.note ? `<p class="text-xs text-ink-subtle mt-1 truncate">${h.note}</p>` : ''}
+                    <div class="flex-1 min-w-0" style="flex-basis:180px">
+                        <h3 class="text-base sm:text-lg font-bold text-ink truncate">${E(h.name)}</h3>
+                        <p class="text-xs sm:text-sm text-ink-muted mt-1 truncate">${E(h.category)} \u2022 ${E(h.phone)} \u2022 ${E(h.area || 'All Estates')}</p>
+                        ${h.note ? `<p class="text-xs text-ink-subtle mt-1 truncate">${E(h.note)}</p>` : ''}
                     </div>
-                    <button type="button" onclick="showToast('Opening SMS to ${nm}...')" aria-label="Message ${nm}" class="circle-chevron-btn"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8z"/></svg></button>
-                    <button type="button" onclick="showToast('Dialing ${nm}...')" aria-label="Call ${nm}" class="circle-chevron-btn" style="background:#2e6d64;color:#fff"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372a1.125 1.125 0 00-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97a1.125 1.125 0 00.417-1.173L6.963 3.102A1.125 1.125 0 005.872 2.25H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></button>
+                    ${acts}
                 </div>`;
+        }
+
+        function copyHelperNumber(n) {
+            const done = () => showToast('Number copied: ' + n);
+            const fallback = () => { const t = document.createElement('textarea'); t.value = n; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); ok ? done() : showToast('Copy this number: ' + n); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, fallback); else fallback();
         }
 
         function renderCaretakerHelpers() {
