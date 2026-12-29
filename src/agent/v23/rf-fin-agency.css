@@ -46,3 +46,15 @@
 .fa-inc .hd{padding:16px 20px 8px;font-size:16px;font-weight:650;color:var(--ink)}
 @media(max-width:1000px){.fa-grid3,.fa-grid2{grid-template-columns:1fr}.fa-cash-in{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.fa-stat .v{font-size:26px}.fa-row .m{display:none}.fa-row .a{margin-left:auto}.fa-donut{width:210px;height:210px}}
+
+.fa-cal{position:relative;display:inline-block;margin-bottom:14px}
+.fa-cal button{font:inherit;color:inherit;cursor:pointer}
+.fa-cal-btn{display:flex;align-items:center;gap:9px;padding:11px 16px!important;font-weight:700!important}
+.fa-cal-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fa-cal-pop{position:absolute;z-index:60;top:calc(100% + 6px);left:0;width:250px;padding:12px!important;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.fa-cal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.fa-cal-hd button{background:none;border:0;font-size:20px;padding:2px 12px}
+.fa-cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fa-cal-grid button{background:none;border:1px solid rgba(127,127,127,.28);border-radius:10px;padding:9px 0;font-size:13px}
+.fa-cal-grid button.on{background:#2E6B62;border-color:#2E6B62;color:#fff}
+.fa-cal button:disabled{opacity:.3;cursor:default}
