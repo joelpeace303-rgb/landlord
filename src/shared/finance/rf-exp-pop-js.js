@@ -63,7 +63,10 @@
     var openMenu=function(v){ menu.hidden=!v; addb.setAttribute('aria-expanded',!!v); addb.classList.toggle('open',!!v); };
     var openPop=function(cat,it){ popCat=cat; editId=it?it.id:null; openMenu(false); var ic=q('.ep-pi'); ic.style.setProperty('--c',EPC[cat]); ic.innerHTML=svg(EPI[cat],20);
       var nm=q('.ep-pname'); nm.hidden=cat!=='Other'; nm.value=it&&cat==='Other'?it.label:''; q('.ep-pn').textContent=cat==='Other'?'Other expense':cat;
-      q('.ep-pamt').value=it?it.amount:''; q('.ep-perr').textContent=''; q('.ep-pgo').innerHTML=it?'Update expense &rarr;':'Add expense &rarr;'; pop.hidden=false; setTimeout(function(){ (cat==='Other'&&!nm.value?nm:q('.ep-pamt')).focus(); },30); };
+      q('.ep-pamt').value=it?it.amount:lastAmt(cat); q('.ep-perr').textContent=''; q('.ep-pgo').innerHTML=it?'Update expense &rarr;':'Add expense &rarr;'; pop.hidden=false; setTimeout(function(){ (cat==='Other'&&!nm.value?nm:q('.ep-pamt')).focus(); },30); };
+    var lastAmt=function(cat){ if(cat==='Other') return ''; var c=PL.filter(function(x){ return x.v===q('.ep-tg').value; })[0]||PL[0];
+      var m=(c.l.expenses||[]).filter(function(e){ return e.label===cat&&e.status!=='rejected'&&(c.pl.id&&e.plotId?e.plotId===c.pl.id:!e.plot||e.plot===c.pl.name); }).sort(function(a,b){ return new Date(b.date||0)-new Date(a.date||0); })[0];
+      return m?m.amount:''; };
     var closePop=function(){ pop.hidden=true; editId=null; };
     addb.onclick=function(){ pop.hidden=true; openMenu(menu.hidden); };
     qa('.ep-menu button').forEach(function(b){ b.onclick=function(){ openPop(b.getAttribute('data-c')); }; });

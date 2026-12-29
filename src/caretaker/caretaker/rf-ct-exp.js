@@ -65,7 +65,7 @@
 //#else
       +'<div id="xeInl" class="panel xe-inl"></div><div class="panel xe-list"><div class="panel-head" id="xeLH">Your entries</div><div id="xeEnt"></div></div></div>';
     wire(); paint(true);
-    if(!window.__xeNoAuto&&window.rfExpFormInline&&document.getElementById('xeInl')){ try{ document.getElementById('xeAddB').click(); window.scrollTo(0,0); }catch(z){} } };
+    };
 //#endif
   function wire(){
     var $=function(i){ return document.getElementById(i); };
@@ -73,7 +73,7 @@
 //#if app
     $('xeAddB').onclick=toggle; $('xeCancel').onclick=toggle; $('xeSave').onclick=save;
 //#else
-    $('xeAddB').onclick=function(){ var bx=$('xeInl'); if(bx&&window.rfExpFormInline){ if(bx.firstChild){ bx.innerHTML=''; var e2=document.querySelector('.xe-list'); if(e2) e2.style.display=''; $('xeAddB').style.removeProperty('display'); return; } rfExpFormInline(bx); $('xeAddB').style.setProperty('display','none','important'); } else if(window.rfExpForm) rfExpForm(); else toggle(); }; $('xeCancel').onclick=toggle; $('xeSave').onclick=save;
+    $('xeAddB').onclick=function(){ if(window.rfExpForm) rfExpForm(); else toggle(); }; $('xeCancel').onclick=toggle; $('xeSave').onclick=save;
 //#endif
     [].forEach.call($('xeCats').querySelectorAll('.xe-cat'),function(b){ b.onclick=function(){ st.cat=b.getAttribute('data-c'); [].forEach.call($('xeCats').children,function(x){ x.classList.toggle('on',x===b); }); var o=$('xeOther'); o.style.display=st.cat==='Other'?'':'none'; if(st.cat==='Other') o.focus(); $('xeErr').textContent=''; }; });
     var f=$('xeFile'); if(f){ $('xePh').onclick=function(){ f.click(); }; f.onchange=function(){ var fl=f.files&&f.files[0]; if(!fl) return; resize(fl,function(d){ if(!d){ $('xeErr').textContent='I could not read that photo. Try another one.'; return; } st.photo=d; $('xeErr').textContent=''; $('xePrev').innerHTML='<div class="xe-shot"><img src="'+d+'" alt="Evidence preview"><button type="button" id="xeNo">Remove photo</button></div>'; $('xeNo').onclick=noPhoto; }); f.value=''; }; } }

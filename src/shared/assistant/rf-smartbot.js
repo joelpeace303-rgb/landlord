@@ -76,6 +76,16 @@
     if(!W.amount&&am) W.amount=am;
     var r=askExpense(); return r;
   }
+  /* "import expenses: water 1500, garbage 800, plumbing 2,000" -> review in the pop-up, then save */
+  function importList(raw){
+    var body=String(raw).replace(/^[^a-z0-9]*import\s+(my\s+)?expenses?\s*[:\-]?/i,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1'), got=[], missed=[];
+    body.split(/[\n;,]+/).forEach(function(line){ line=line.trim(); if(!line) return;
+      var m=line.match(/^(.*?)[\s:=\-]+(?:ksh?s?\.?\s*)?(\d+(?:\.\d+)?)\s*(?:\/[=\-])?$/i);
+      if(m&&+m[2]>0&&m[1].trim()) got.push({label:labelOf(m[1])||title(m[1].trim()),amount:Math.round(+m[2])}); else missed.push(line); });
+    if(!got.length) return {title:'Import expenses',text:'Type or paste them like this: import expenses water 1500, garbage 800, security 3000'};
+    var pre={items:got,l:Ls()[0]}; setTimeout(function(){ expForm(pre); },700);
+    return {title:'Import expenses',text:'I read '+got.length+(got.length===1?' expense':' expenses')+'. Check the plot, date and amounts, then save.'+(missed.length?' I could not read: '+missed.join('; '):''),actions:[A('Open it again',function(){ expForm(pre); })]};
+  }
   function startExpense(raw,q){
     var t=findT(raw)[0], l=Ls()[0], low=q.toLowerCase(), whole=/\b(whole|entire|general|common|compound|estate|building)\b|\b(for|on|of) (the )?plot\b|\bplot\b/.test(low);
     W={target:null,label:labelOf(raw),amount:amountOf(raw),l:l};
@@ -144,7 +154,10 @@
     var openMenu=function(v){ menu.hidden=!v; addb.setAttribute('aria-expanded',!!v); addb.classList.toggle('open',!!v); };
     var openPop=function(cat,it){ popCat=cat; editId=it?it.id:null; openMenu(false); var ic=q('.ep-pi'); ic.style.setProperty('--c',EPC[cat]); ic.innerHTML=svg(EPI[cat],20);
       var nm=q('.ep-pname'); nm.hidden=cat!=='Other'; nm.value=it&&cat==='Other'?it.label:''; q('.ep-pn').textContent=cat==='Other'?'Other expense':cat;
-      q('.ep-pamt').value=it?it.amount:''; q('.ep-perr').textContent=''; q('.ep-pgo').innerHTML=it?'Update expense &rarr;':'Add expense &rarr;'; pop.hidden=false; setTimeout(function(){ (cat==='Other'&&!nm.value?nm:q('.ep-pamt')).focus(); },30); };
+      q('.ep-pamt').value=it?it.amount:lastAmt(cat); q('.ep-perr').textContent=''; q('.ep-pgo').innerHTML=it?'Update expense &rarr;':'Add expense &rarr;'; pop.hidden=false; setTimeout(function(){ (cat==='Other'&&!nm.value?nm:q('.ep-pamt')).focus(); },30); };
+    var lastAmt=function(cat){ if(cat==='Other') return ''; var c=PL.filter(function(x){ return x.v===q('.ep-tg').value; })[0]||PL[0];
+      var m=(c.l.expenses||[]).filter(function(e){ return e.label===cat&&e.status!=='rejected'&&(c.pl.id&&e.plotId?e.plotId===c.pl.id:!e.plot||e.plot===c.pl.name); }).sort(function(a,b){ return new Date(b.date||0)-new Date(a.date||0); })[0];
+      return m?m.amount:''; };
     var closePop=function(){ pop.hidden=true; editId=null; };
     addb.onclick=function(){ pop.hidden=true; openMenu(menu.hidden); };
     qa('.ep-menu button').forEach(function(b){ b.onclick=function(){ openPop(b.getAttribute('data-c')); }; });
@@ -184,6 +197,7 @@
       try{ var m=document.getElementById('main'); if(m&&document.getElementById('xpFW')&&window.rfXp&&rfXp.pick) rfXp.pick('this'); }catch(z){} try{ if(role()==='caretaker'&&window.renderCaretaker&&document.getElementById('xeCards')){ window.__xeNoAuto=false; renderCaretaker(); } }catch(z){}
     };
     if(pre&&pre.label&&pre.amount){ var pc=QUICK.indexOf(pre.label)>-1?pre.label:'Other'; items.push({id:'i0',cat:pc,label:pre.label,amount:Math.round(+pre.amount)||0}); }
+    if(pre&&pre.items) pre.items.forEach(function(x,k){ items.push({id:'m'+k,cat:QUICK.indexOf(x.label)>-1?x.label:'Other',label:x.label,amount:x.amount}); });
     draw();
   }
 
@@ -291,6 +305,7 @@
     if(/\b(no damage|inspected|inspect|nothing broken)\b/.test(low)){ var tt=findT(raw)[0]; if(tt&&tt.t.moveOut&&tt.t.moveOut.status==='leaving'){ return {title:'Inspection',text:'Mark unit '+tt.t.unit+' as inspected with no damage?',actions:[A('Yes, no damage',function(){ if(window.dpInspect) dpInspect(tt.t.acct); send('sign off '+tt.t.unit); })]}; } }
     if(/\b(broken|burst|damage|damaged|cracked|smashed|missing|stolen|leaking)\b/.test(low)&&(hasUnit||W2)&&!/\bexpense\b/.test(low)) return damage(raw,q);
     if(/\b(leaving|leave|leaves|moving out|move out|vacating|vacate|quitting|gave notice|giving notice)\b/.test(low)&&!/\b(who|which|any|how many|list)\b/.test(low)) return leaving(raw);
+    if(/^\W*import\s+(my\s+)?expenses?\b/.test(low)) return importList(raw);
     if(/\b(expense|expenses)\b/.test(low)&&/\b(record|register|add|log|enter|new|save|spent)\b/.test(low)||/\b(spent|paid for|bought)\b/.test(low)&&amountOf(raw)||(/\b(record|register|add|log)\b/.test(low)&&/\b(expense|spent|cost)\b/.test(low))) return startExpense(raw,q);
     if(/^\s*(record|register|add) (an? )?expense\s*$/.test(low)) return startExpense(raw,q);
     if(r==='landlord'&&/\bcaretaker\b/.test(low)){ if(/\b(request|approve|waiting|pending|asked|wants)\b/.test(low)) return {title:'Caretaker requests',text:'I can open the caretakers waiting for your approval.',actions:[A('Open requests',function(){ rfJoin.wizard(); })]};

@@ -91,3 +91,7 @@
  #rfExpPop:not(.ep-page) .ep-tools>.ep-sel{flex:1 1 140px;min-width:140px}
 }
 @media(prefers-reduced-motion:reduce){#rfExpPop,#rfExpPop *{transition:none!important;animation:none!important}}
+
+/* Add expense stays reachable while scrolling */
+#main .xp-bar,#main #xeAddB{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20}
+@media(max-width:860px){#main .xp-bar,#main #xeAddB{top:calc(env(safe-area-inset-top,0px) + 64px)}}
