@@ -233,7 +233,8 @@ async function mpesaStk(req, env) {
   }, env.SUPABASE_SERVICE_KEY);
   const row = await ins.json().catch(() => null);
   if (!ins.ok || !row || !row[0]) return json({ error: 'The prompt was sent but the payment could not be recorded. Please tell your agent.' }, 502);
-  return json({ id: row[0].id, cid: d.CheckoutRequestID });
+  const sandbox = env.MPESA_ENV !== 'live';
+  return json({ id: row[0].id, cid: d.CheckoutRequestID, sandbox, message: sandbox ? 'Sent to Safaricom\u2019s SANDBOX test system. The sandbox never sends a real prompt to a phone, so nothing will arrive on your handset. Switch to live (your own Paybill) to get real prompts.' : 'Prompt sent. Ask the tenant to check their phone and enter their M-Pesa PIN.' });
 }
 
 /* ---- /api/mpesa: the tenant "Pay rent" screens call this (push, status, test). It uses the developer's server-side
