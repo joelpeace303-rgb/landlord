@@ -3,7 +3,7 @@
 const SUPABASE_URL = 'https://sfzazesdhenglyrgciij.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_nbbAR2e6Y4H3evU3BsGoew_IzdGliKx';
 const GROQ = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -21,7 +21,9 @@ async function groq(env, body) {
   const r = await fetch(GROQ, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.GROQ_API_KEY },
-    body: JSON.stringify(body),
+    // reasoning models: keep thinking short (gpt-oss) or out of the answer (qwen)
+    body: JSON.stringify({ ...body, ...(/gpt-oss/.test(body.model) ? { reasoning_effort: 'low' } : { reasoning_format: 'hidden' }),
+      ...(body.max_tokens ? { max_tokens: body.max_tokens + 800 } : {}) }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j.error && j.error.message) || 'Groq error ' + r.status);
@@ -50,9 +52,13 @@ async function aiChat(req, env) {
 
 async function groqExtract(req, env) {
   const b = await req.json();
+  const imgs = (Array.isArray(b.images) ? b.images : []).slice(0, 3).filter(x => typeof x === 'string' && x.length < 3000000);
+  const text = String(b.text || '').slice(0, 16000);
   const content = await groq(env, {
-    model: b.model || DEFAULT_MODEL, temperature: 0, response_format: { type: 'json_object' },
-    messages: [{ role: 'system', content: String(b.system || '').slice(0, 8000) }, { role: 'user', content: String(b.text || '').slice(0, 16000) }],
+    model: imgs.length ? VISION_MODEL : DEFAULT_MODEL, temperature: 0, response_format: { type: 'json_object' },
+    messages: [{ role: 'system', content: String(b.system || '').slice(0, 8000) }, { role: 'user', content: imgs.length
+      ? [{ type: 'text', text }, ...imgs.map(d => ({ type: 'image_url', image_url: { url: 'data:image/jpeg;base64,' + d } }))]
+      : text }],
   });
   const clean = content.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   return json({ json: JSON.parse(clean) });
@@ -61,7 +67,7 @@ async function groqExtract(req, env) {
 
 const EXTRACT_SYSTEM = `You read a tenant list for a Kenyan rental agent. The input may be text from a spreadsheet, a PDF, or photos of a handwritten or printed register. Reply with JSON only: {"tenants":[{"name":string,"unit":string,"rent":number|null,"paid":number|null,"phone":string|null,"plot":string|null,"landlord":string|null}]}.
 One entry per tenant. Rent and paid are plain numbers in KES (no commas or currency). Phone as written, Kenyan style. Skip header, total and blank rows. Never invent people or amounts: use null when something is not shown.`;
-const VISION_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
+const VISION_MODEL = 'qwen/qwen3.8-27b';
 
 async function extractTenants(req, env) {
   const b = await req.json();

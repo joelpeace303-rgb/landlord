@@ -303,8 +303,14 @@
       say(m==='big'?'That PDF is too large. Use one under 15 MB.':/Only the agent/i.test(m)?'Only the agent account can import tenants.':/Not signed in/i.test(m)?'Please sign in again, then try the upload.':/load|network|fetch/i.test(m)?'I could not load the reader. Check your internet connection and try again.':'I could not read that file. Try a clearer photo, or use Excel or CSV.','bot',[{label:'Download template',fn:downloadTemplate}]);
     }
   }
-  async function importFile(f){
-    if(!f) return; say('Uploaded: '+f.name,'me');
+  async function importFile(f,kind){
+    if(!f) return;
+    if(kind!=='tenants'){
+      say('Uploaded: '+f.name,'me');
+      var rl=(typeof session!=='undefined'&&session&&session.role)||'';
+      if(window.rfImportExpenseDoc&&(rl==='finance'||(rl==='agent'&&/expen|receipt|invoice/i.test(f.name)))) return window.rfImportExpenseDoc(f);
+      if(window.rfImportExpenseDoc&&rl==='agent'){ say('What is in this file?','bot',[{label:'Expenses',fn:function(){ window.rfImportExpenseDoc(f); }},{label:'Tenant list',fn:function(){ importFile(f,'tenants'); }}]); return; }
+    }
     if(canEdit()&&(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic|pdf)$/i.test(f.name)||f.type==='application/pdf')) return importAI(f);
     if(!canEdit()){ say('Only the agent account can import tenants. You are signed in as: '+((typeof session!=='undefined'&&session&&session.role)||'nobody')+'.','bot'); return; }
     var thinking=say('Reading your file…','bot'), tables;

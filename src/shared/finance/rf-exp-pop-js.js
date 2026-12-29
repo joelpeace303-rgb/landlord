@@ -28,7 +28,8 @@
     var l0=(pre&&pre.l)||Ls()[0]; if(!l0) return; var ts=allT().filter(function(x){ return x.l===l0||!pre||!pre.l; });
     var PL=[]; Ls().forEach(function(l){ (l.plots||[]).forEach(function(pl){ PL.push({v:l.id+'|'+pl.id,l:l,pl:pl,n:(l.tenants||[]).filter(function(t){ return t.plot===pl.id; }).length}); }); }); if(!PL.length) PL.push({v:l0.id+'|',l:l0,pl:{id:'',name:l0.name},n:(l0.tenants||[]).length});
     var multiL=Ls().length>1, tpl=pre&&pre.target&&pre.target.t?pre.target.t.plot:null;
-    var tv=(PL.filter(function(x){ return x.l===l0&&(!tpl||x.pl.id===tpl); })[0]||PL[0]).v;
+    var same=function(a,b){ return String(a||'').toLowerCase().trim()===String(b||'').toLowerCase().trim(); };
+    var tv=((pre&&pre.plot&&PL.filter(function(x){ return x.l===l0&&same(x.pl.name,pre.plot); })[0])||PL.filter(function(x){ return x.l===l0&&(!tpl||x.pl.id===tpl); })[0]||PL[0]).v;
     var o=document.createElement('div'); o.id='rfExpPop';
     var esc=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
     var svg=function(k,n){ return '<svg viewBox="0 0 24 24" width="'+(n||20)+'" height="'+(n||20)+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+k+'</svg>'; };
@@ -105,12 +106,14 @@
       try{ if(window.rfExpAfterSave) window.rfExpAfterSave(l); }catch(z){}
     };
     if(pre&&pre.label&&pre.amount){ var pc=QUICK.indexOf(pre.label)>-1?pre.label:'Other'; items.push({id:'i0',cat:pc,label:pre.label,amount:Math.round(+pre.amount)||0}); }
+    if(pre&&pre.items) pre.items.forEach(function(i,k){ items.push({id:'d'+k,cat:QUICK.indexOf(i.label)>-1?i.label:'Other',label:i.label,amount:i.amount}); });
+    if(pre&&/^\d{4}-\d{2}-\d{2}$/.test(pre.date||'')&&pre.date<=q('.ep-date').max) q('.ep-date').value=pre.date;
     draw(); epPhotoUI(o);
   }
 
   var canRec=function(){ return ['caretaker','agent','finance'].indexOf(role())>-1; };
   var NOREC='Expenses are recorded by the caretaker. Ask your caretaker to add it from their portal.';
-  window.rfExpFormFor=function(lid){ if(!canRec()){ toast(NOREC); return; } var l=(Ls().filter(function(x){ return x.id===lid; })[0])||Ls()[0]; if(l) expForm({l:l},{overlay:true}); };
+  window.rfExpFormFor=function(lid,doc){ if(!canRec()){ toast(NOREC); return; } var l=(Ls().filter(function(x){ return x.id===lid; })[0])||Ls()[0]; if(l) expForm({l:l,items:doc&&doc.items,date:doc&&doc.date,plot:doc&&doc.plot},{overlay:true}); };
   window.rfExpForm=function(){ if(!canRec()){ toast(NOREC); return; } expForm(null,{overlay:true}); };
   window.rfExpAfterSave=function(l){
     if(role()==='caretaker'){ try{ if(window.renderCaretaker) window.renderCaretaker(); }catch(e){} return; }
