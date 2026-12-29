@@ -467,11 +467,12 @@ async function devCreds(req, env, user) {
     const r = await fetch(mpHost(merged) + '/mpesa/stkpush/v1/processrequest', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({
       BusinessShortCode: merged.MPESA_SHORTCODE, Password: btoa(merged.MPESA_SHORTCODE + merged.MPESA_PASSKEY + ts), Timestamp: ts, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: merged.MPESA_SHORTCODE, PhoneNumber: phone,
       CallBackURL: origin + '/api/mpesa-callback?k=' + encodeURIComponent(merged.MPESA_CALLBACK_KEY || 'none'), AccountReference: 'TEST', TransactionDesc: 'Test' }) });
-    const d = await r.json().catch(() => ({}));
+    const rawTxt = await r.text().catch(() => ''); let d = {}; try { d = JSON.parse(rawTxt); } catch (e) { d = {}; }
     const live = merged.MPESA_ENV === 'live';
     return json({ ok: d.ResponseCode === '0', step: 'stkpush', http: r.status, env: live ? 'live' : 'sandbox', shortcode: merged.MPESA_SHORTCODE, phone: '+' + phone.slice(0, 5) + '\u2022\u2022\u2022' + phone.slice(-3), amount,
       safaricom: { ResponseCode: d.ResponseCode, ResponseDescription: d.ResponseDescription, CustomerMessage: d.CustomerMessage, CheckoutRequestID: d.CheckoutRequestID, errorCode: d.errorCode, errorMessage: d.errorMessage },
-      note: d.ResponseCode === '0' ? (live ? 'Safaricom accepted it. The prompt should reach the phone in a few seconds.' : 'Safaricom accepted it, but this is the SANDBOX: it never sends a prompt to a real phone. Switch the environment to live with your own Paybill to get real prompts.') : 'Safaricom did not accept it. The message above says why.' });
+      raw: d.ResponseCode === undefined && !d.errorCode ? rawTxt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 300) : undefined,
+      note: d.ResponseCode === '0' ? (live ? 'Safaricom accepted it. The prompt should reach the phone in a few seconds.' : 'Safaricom accepted it, but this is the SANDBOX, so a prompt on a real phone is not guaranteed. Switch the environment to live with your own Paybill to get real prompts.') : 'Safaricom did not accept it. The message above says why.' });
   }
   if (act === 'test') {
     if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first.', keys: view() });
