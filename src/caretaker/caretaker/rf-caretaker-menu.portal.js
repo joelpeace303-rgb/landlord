@@ -13,11 +13,6 @@
         var units=items.filter(function(i){ return /^\s*Units/i.test(i.textContent); })[0];
         window.__ctAdds=(window.__ctAdds||0)+1; if(units) units.insertAdjacentHTML('afterend',ITEM); else n.insertAdjacentHTML('afterbegin',ITEM);
       }
-      if(!n.querySelector('[data-ctpay]')){
-        window.__ctAdds=(window.__ctAdds||0)+1;
-        var ex=[].slice.call(n.querySelectorAll('.nav-item')).filter(function(i){ return /^\s*Expenses/i.test(i.textContent); })[0];
-        if(ex) ex.insertAdjacentHTML('beforebegin',PAY); else n.insertAdjacentHTML('beforeend',PAY);
-      }
     }catch(e){}
   }
   /* ---- Payout breakdown page for the caretaker (read-only: shows what the caretaker earns and where the rent goes) ---- */

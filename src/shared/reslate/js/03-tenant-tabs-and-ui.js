@@ -472,7 +472,7 @@
             past: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0M17.5 12.5l3 3m0 0l-3 3m3-3h-5"/>',
             payout: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/>'
         };
-        const EV_TABS = [['tenants', 'Tenants', 'Tenants'], ['past', 'Past tenants', 'Past'], ['payout', 'Payout breakdown', 'Payout']];
+        const EV_TABS = [['tenants', 'Tenants', 'Tenants'], ['past', 'Past tenants', 'Past']];
         function evBuildNav() {
             if (evNavDone) return; evNavDone = true;
             const CFG = window.__RS_CFG || {};
@@ -491,7 +491,7 @@
         }
         /* the agent or landlord can lock jobs for the caretaker: hide what is locked, and never land on it */
         const EV_NEED = { overview: 'rent', plots: 'rent', rent: 'rent', tenants: 'rent', payout: 'rent', expenses: 'expenses', maintenance: 'requests', notices: 'requests', helpers: 'requests' };
-        const EV_ORDER = ['overview', 'plots', 'rent', 'tenants', 'payout', 'expenses', 'past', 'maintenance', 'notices', 'helpers'];
+        const EV_ORDER = ['overview', 'plots', 'rent', 'tenants', 'expenses', 'past', 'maintenance', 'notices', 'helpers'];
         function evCan(tab) {
             const P = (window.__RS_CFG || {}).perm; if (!P) return true;
             if (tab === 'past') return !!(P.rent || P.moveout);
