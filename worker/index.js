@@ -152,6 +152,7 @@ async function sendSms(req, env) {
 /* ---- M-Pesa (Safaricom Daraja). One set of developer credentials, held only as Worker secrets:
    MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_PASSKEY, MPESA_ENV (sandbox|live),
    MPESA_CALLBACK_KEY (any long random text), SUPABASE_SERVICE_KEY. Nothing is stored per agency. ---- */
+const cbBase = (env, req) => { const b = String(env.MPESA_CALLBACK_BASE || '').trim().replace(/\/+$/, ''); return /^https:\/\/[^\s/]+$/.test(b) ? b : new URL(req.url).origin; };
 const mpHost = (env) => (env.MPESA_ENV === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke');
 const mpReady = (env) => !!(env.MPESA_CONSUMER_KEY && env.MPESA_CONSUMER_SECRET && env.MPESA_SHORTCODE && env.MPESA_PASSKEY);
 let mpCache = { key: '', tok: '', until: 0 };   // Safaricom tokens last an hour: reuse one instead of asking on every tap
@@ -214,7 +215,7 @@ async function mpesaStk(req, env) {
   }
   const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14);
   const tok = await tokP;
-  const origin = new URL(req.url).origin;
+  const origin = cbBase(env, req);
   const r = await fetch(mpHost(env) + '/mpesa/stkpush/v1/processrequest', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
@@ -332,7 +333,7 @@ async function c2bConfirm(req, env) {
 }
 async function mpesaSetup(req, env) {   // developer runs this once: registers the Paybill callback links with Safaricom
   if (!mpReady(env)) return json({ error: 'Add the Daraja keys first.' }, 503);
-  const origin = new URL(req.url).origin, k = encodeURIComponent(env.MPESA_CALLBACK_KEY);
+  const origin = cbBase(env, req), k = encodeURIComponent(env.MPESA_CALLBACK_KEY);
   const tok = await mpToken(env);
   const r = await fetch(mpHost(env) + '/mpesa/c2b/v2/registerurl', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
     body: JSON.stringify({ ShortCode: env.MPESA_SHORTCODE, ResponseType: 'Completed', ConfirmationURL: origin + '/api/pay-confirm?k=' + k, ValidationURL: origin + '/api/pay-validate?k=' + k }) });
@@ -415,8 +416,8 @@ async function setupStatus(env) {
    Gate: the developer password (checked here, never in the browser), a signed-in account that is locked to the
    first account that unlocks it, and a lock-out after 5 wrong tries. Full values are never sent back. ---- */
 const DEV_SALT = 'rentflow:dev:v1:'; // the password fingerprint lives only in private KV (key pw_hash), never in this repo
-const DEV_KEYS = ['MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_ENV', 'MPESA_CALLBACK_KEY', 'SUPABASE_SERVICE_KEY', 'AT_API_KEY', 'AT_USERNAME', 'AT_SENDER_ID', 'GROQ_API_KEY'];
-const DEV_PLAIN = ['MPESA_SHORTCODE', 'MPESA_ENV', 'AT_USERNAME', 'AT_SENDER_ID'];
+const DEV_KEYS = ['MPESA_CONSUMER_KEY', 'MPESA_CONSUMER_SECRET', 'MPESA_SHORTCODE', 'MPESA_PASSKEY', 'MPESA_ENV', 'MPESA_CALLBACK_KEY', 'SUPABASE_SERVICE_KEY', 'AT_API_KEY', 'AT_USERNAME', 'AT_SENDER_ID', 'GROQ_API_KEY', 'MPESA_CALLBACK_BASE'];
+const DEV_PLAIN = ['MPESA_SHORTCODE', 'MPESA_ENV', 'AT_USERNAME', 'AT_SENDER_ID', 'MPESA_CALLBACK_BASE'];
 async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 async function withCreds(env) {
   if (!env.RF_KV) return env;
@@ -463,7 +464,7 @@ async function devCreds(req, env, user) {
     if (!phone) return json({ ok: false, error: 'Enter a valid Safaricom number, like 0712 345 678.' });
     if (!(amount >= 1 && amount <= 250000)) return json({ ok: false, error: 'Amount must be 1 to 250,000.' });
     let tok; try { tok = await mpToken(merged); } catch (e) { return json({ ok: false, step: 'token', error: e.message }); }
-    const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14), origin = new URL(req.url).origin;
+    const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14), origin = cbBase(merged, req);
     const r = await fetch(mpHost(merged) + '/mpesa/stkpush/v1/processrequest', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({
       BusinessShortCode: merged.MPESA_SHORTCODE, Password: btoa(merged.MPESA_SHORTCODE + merged.MPESA_PASSKEY + ts), Timestamp: ts, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: merged.MPESA_SHORTCODE, PhoneNumber: phone,
       CallBackURL: origin + '/api/pay-cb?k=' + encodeURIComponent(merged.MPESA_CALLBACK_KEY || 'none'), AccountReference: 'TEST', TransactionDesc: 'Test' }) });
