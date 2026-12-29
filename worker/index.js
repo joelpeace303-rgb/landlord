@@ -221,7 +221,7 @@ async function mpesaStk(req, env) {
     body: JSON.stringify({
       BusinessShortCode: env.MPESA_SHORTCODE, Password: btoa(env.MPESA_SHORTCODE + env.MPESA_PASSKEY + ts), Timestamp: ts,
       TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: env.MPESA_SHORTCODE, PhoneNumber: phone,
-      CallBackURL: origin + '/api/mpesa-callback?k=' + encodeURIComponent(env.MPESA_CALLBACK_KEY),
+      CallBackURL: origin + '/api/pay-cb?k=' + encodeURIComponent(env.MPESA_CALLBACK_KEY),
       AccountReference: String(tenant.acct).slice(0, 12), TransactionDesc: 'Rent',
     }),
   });
@@ -234,7 +234,7 @@ async function mpesaStk(req, env) {
   const row = await ins.json().catch(() => null);
   if (!ins.ok || !row || !row[0]) return json({ error: 'The prompt was sent but the payment could not be recorded. Please tell your agent.' }, 502);
   const sandbox = env.MPESA_ENV !== 'live';
-  return json({ id: row[0].id, cid: d.CheckoutRequestID, sandbox, message: sandbox ? 'Sent to Safaricom\u2019s SANDBOX test system. The sandbox never sends a real prompt to a phone, so nothing will arrive on your handset. Switch to live (your own Paybill) to get real prompts.' : 'Prompt sent. Ask the tenant to check their phone and enter their M-Pesa PIN.' });
+  return json({ id: row[0].id, cid: d.CheckoutRequestID, sandbox, message: sandbox ? 'Sent to Safaricom\u2019s SANDBOX test system. A prompt on a real phone is not guaranteed in the sandbox. Switch to live (your own Paybill) to get real prompts.' : 'Prompt sent. Ask the tenant to check their phone and enter their M-Pesa PIN.' });
 }
 
 /* ---- /api/mpesa: the tenant "Pay rent" screens call this (push, status, test). It uses the developer's server-side
@@ -335,7 +335,7 @@ async function mpesaSetup(req, env) {   // developer runs this once: registers t
   const origin = new URL(req.url).origin, k = encodeURIComponent(env.MPESA_CALLBACK_KEY);
   const tok = await mpToken(env);
   const r = await fetch(mpHost(env) + '/mpesa/c2b/v2/registerurl', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ShortCode: env.MPESA_SHORTCODE, ResponseType: 'Completed', ConfirmationURL: origin + '/api/mpesa-c2b?k=' + k, ValidationURL: origin + '/api/mpesa-c2b-validate?k=' + k }) });
+    body: JSON.stringify({ ShortCode: env.MPESA_SHORTCODE, ResponseType: 'Completed', ConfirmationURL: origin + '/api/pay-confirm?k=' + k, ValidationURL: origin + '/api/pay-validate?k=' + k }) });
   return json({ safaricom: await r.json().catch(() => ({})), status: r.status });
 }
 async function mpesaSimulate(req, env) { // sandbox only: pretends a tenant paid the Paybill, so you can watch the whole flow
@@ -466,7 +466,7 @@ async function devCreds(req, env, user) {
     const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14), origin = new URL(req.url).origin;
     const r = await fetch(mpHost(merged) + '/mpesa/stkpush/v1/processrequest', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({
       BusinessShortCode: merged.MPESA_SHORTCODE, Password: btoa(merged.MPESA_SHORTCODE + merged.MPESA_PASSKEY + ts), Timestamp: ts, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: merged.MPESA_SHORTCODE, PhoneNumber: phone,
-      CallBackURL: origin + '/api/mpesa-callback?k=' + encodeURIComponent(merged.MPESA_CALLBACK_KEY || 'none'), AccountReference: 'TEST', TransactionDesc: 'Test' }) });
+      CallBackURL: origin + '/api/pay-cb?k=' + encodeURIComponent(merged.MPESA_CALLBACK_KEY || 'none'), AccountReference: 'TEST', TransactionDesc: 'Test' }) });
     const rawTxt = await r.text().catch(() => ''); let d = {}; try { d = JSON.parse(rawTxt); } catch (e) { d = {}; }
     const live = merged.MPESA_ENV === 'live';
     return json({ ok: d.ResponseCode === '0', step: 'stkpush', http: r.status, env: live ? 'live' : 'sandbox', shortcode: merged.MPESA_SHORTCODE, phone: '+' + phone.slice(0, 5) + '\u2022\u2022\u2022' + phone.slice(-3), amount,
@@ -487,9 +487,9 @@ export default {
     if (!url.pathname.startsWith('/api/')) return env0.ASSETS.fetch(req);
     const env = await withCreds(env0);
     try {
-      if (url.pathname === '/api/mpesa-callback') return await mpesaCallback(req, env);   // Safaricom calls these; guarded by the secret key in the link
-      if (url.pathname === '/api/mpesa-c2b') return await c2bConfirm(req, env);
-      if (url.pathname === '/api/mpesa-c2b-validate') return await c2bValidate(req, env);
+      if (['/api/mpesa-callback', '/api/pay-cb'].includes(url.pathname)) return await mpesaCallback(req, env);   // Safaricom calls these; guarded by the secret key in the link
+      if (['/api/mpesa-c2b', '/api/pay-confirm'].includes(url.pathname)) return await c2bConfirm(req, env);
+      if (['/api/mpesa-c2b-validate', '/api/pay-validate'].includes(url.pathname)) return await c2bValidate(req, env);
       if (['/api/mpesa-setup', '/api/mpesa-simulate', '/api/setup-status', '/api/reminders-run'].includes(url.pathname)) {   // developer tools, same secret key
         if (!keyOk(req, env)) return json({ error: 'Add ?k=<your MPESA_CALLBACK_KEY> to the link.' }, 403);
         if (url.pathname === '/api/mpesa-setup') return await mpesaSetup(req, env);
