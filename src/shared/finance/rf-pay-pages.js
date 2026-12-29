@@ -45,7 +45,7 @@
   var IC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg>';
   function code(){ var c=''; try{ c=(ST&&ST.agency&&ST.agency.shortcode)||SET.agency.paybill||''; }catch(e){} return c||'not set'; }
   function ready(){ return !!(ST&&ST.ready); }
-  function cb(){ return location.origin+'/api/mpesa-callback'; }
+  function cb(){ return location.origin+'/api/pay-cb'; }
   async function loadStatus(){ var r=await api('mpesa-config',{action:'status'}); if(r&&r.data) ST=r.data; return ST; }
 
   function modal(h){ var o=document.createElement('div'); o.className='pp-ov'; o.innerHTML='<div class="pp-md">'+h+'<div style="text-align:right;margin-top:14px"><button class="pp-btn pp-close" type="button">Close</button></div></div>'; o.onclick=function(e){ if(e.target===o||(e.target.classList&&e.target.classList.contains('pp-close'))) o.remove(); }; document.body.appendChild(o); return o; }
