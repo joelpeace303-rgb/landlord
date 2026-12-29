@@ -457,6 +457,22 @@ async function devCreds(req, env, user) {
   if (act === 'clear') { if (DEV_KEYS.includes(b.key)) { delete cur[b.key]; await env.RF_KV.put('creds', JSON.stringify(cur)); } return json({ ok: true, keys: view() }); }
   const merged = { ...env }; for (const k of DEV_KEYS) if (cur[k]) merged[k] = cur[k];
   if (act === 'register') { if (!merged.MPESA_CALLBACK_KEY) return json({ error: 'Save the keys first.' }, 400); return await mpesaSetup(req, merged); }
+  if (act === 'stk') {   // developer experiment: send one prompt to any number, no tenant needed, nothing is recorded
+    if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first, then press Save.' });
+    const phone = kePhone(b.phone).replace('+', ''), amount = Math.round(Number(b.amount) || 1);
+    if (!phone) return json({ ok: false, error: 'Enter a valid Safaricom number, like 0712 345 678.' });
+    if (!(amount >= 1 && amount <= 250000)) return json({ ok: false, error: 'Amount must be 1 to 250,000.' });
+    let tok; try { tok = await mpToken(merged); } catch (e) { return json({ ok: false, step: 'token', error: e.message }); }
+    const ts = new Date(Date.now() + 3 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14), origin = new URL(req.url).origin;
+    const r = await fetch(mpHost(merged) + '/mpesa/stkpush/v1/processrequest', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({
+      BusinessShortCode: merged.MPESA_SHORTCODE, Password: btoa(merged.MPESA_SHORTCODE + merged.MPESA_PASSKEY + ts), Timestamp: ts, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: merged.MPESA_SHORTCODE, PhoneNumber: phone,
+      CallBackURL: origin + '/api/mpesa-callback?k=' + encodeURIComponent(merged.MPESA_CALLBACK_KEY || 'none'), AccountReference: 'TEST', TransactionDesc: 'Test' }) });
+    const d = await r.json().catch(() => ({}));
+    const live = merged.MPESA_ENV === 'live';
+    return json({ ok: d.ResponseCode === '0', step: 'stkpush', http: r.status, env: live ? 'live' : 'sandbox', shortcode: merged.MPESA_SHORTCODE, phone: '+' + phone.slice(0, 5) + '\u2022\u2022\u2022' + phone.slice(-3), amount,
+      safaricom: { ResponseCode: d.ResponseCode, ResponseDescription: d.ResponseDescription, CustomerMessage: d.CustomerMessage, CheckoutRequestID: d.CheckoutRequestID, errorCode: d.errorCode, errorMessage: d.errorMessage },
+      note: d.ResponseCode === '0' ? (live ? 'Safaricom accepted it. The prompt should reach the phone in a few seconds.' : 'Safaricom accepted it, but this is the SANDBOX: it never sends a prompt to a real phone. Switch the environment to live with your own Paybill to get real prompts.') : 'Safaricom did not accept it. The message above says why.' });
+  }
   if (act === 'test') {
     if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first.', keys: view() });
     try { await mpToken(merged); return json({ ok: true, env: merged.MPESA_ENV === 'live' ? 'live' : 'sandbox', keys: view() }); } catch (e) { return json({ ok: false, error: e.message, keys: view() }); }
