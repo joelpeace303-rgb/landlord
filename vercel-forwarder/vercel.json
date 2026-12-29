@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/pay-cb", "destination": "https://landlord.joelpeace303.workers.dev/api/pay-cb" },
+    { "source": "/api/pay-confirm", "destination": "https://landlord.joelpeace303.workers.dev/api/pay-confirm" },
+    { "source": "/api/pay-validate", "destination": "https://landlord.joelpeace303.workers.dev/api/pay-validate" }
+  ]
+}
