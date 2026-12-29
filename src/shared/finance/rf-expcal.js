@@ -118,7 +118,7 @@
     addToggle:function(){ if(window.rfExpForm){ rfExpForm(); return; } var w=document.getElementById('xpFW'); if(!w) return; st.add=!st.add; w.classList.toggle('on',st.add); var b=document.getElementById('xpAddBtn'); if(b) b.textContent=st.add?'Close':'+ Add expense'; if(st.add) setTimeout(function(){ var i=document.getElementById('xpL'); if(i) i.focus({preventScroll:true}); },260); },
 //#endif
     add:function(){ var l=myL(), lb=document.getElementById('xpL').value.trim(), am=parseFloat(document.getElementById('xpA').value), dt=document.getElementById('xpD').value, er=document.getElementById('xpE');
-      if(!lb||!(am>0)||!dt){ er.textContent='Add what it was for, the amount and the date.'; return; } var d=new Date(dt+'T12:00:00'); if(isNaN(d)||d>new Date()){ er.textContent='Pick a date that is not in the future.'; return; } er.textContent='';
+      if(!lb||!(am>0)||!dt){ er.textContent='Add what it was for, the amount and the date.'; return; } var d=new Date(dt+'T12:00:00'), nw=new Date(), td=nw.getFullYear()+'-'+String(nw.getMonth()+1).padStart(2,'0')+'-'+String(nw.getDate()).padStart(2,'0'); if(isNaN(d)||dt>td){ er.textContent='Pick a date that is not in the future.'; return; } if(dt===td&&d>nw) d=nw; er.textContent='';
       (l.expenses=l.expenses||[]).push({id:'ex'+Date.now(),label:lb,amount:am,date:d.toISOString(),by:'landlord',who:(session&&session.name)||''}); save();
       document.getElementById('xpL').value=''; document.getElementById('xpA').value=''; rfXp.addToggle(); rfXp.pick(mk(d)); if(window.sToast) sToast('Expense added to '+kLabel(mk(d))); },
     del:function(i){ var l=myL(), e=(l.expenses||[])[i]; if(!e||!confirm('Remove "'+e.label+'" ('+money(e.amount)+')?')) return; l.expenses.splice(i,1); save(); refresh(l); } };
