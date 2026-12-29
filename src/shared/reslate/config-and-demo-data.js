@@ -1,6 +1,6 @@
 (function(){
   var C=window.__RS_CFG||{};
-  window.RS_DEMO=true;   /* demo mode: the unit check shows the Demo PIN, Demo Autofill and Skip. Set to false before going live. */
+  window.RS_DEMO=!!window.RF_DEMO;   /* demo mode: the unit check shows the Demo PIN, Demo Autofill and Skip. Set to false before going live. */
   function post(m){ try{ parent.postMessage(m,'*'); }catch(e){} }
   window.rsPost=function(){ try{ post({rs:'state',s:{plotsData:plotsData,maintenanceTickets:maintenanceTickets,expensesData:expensesData,noticesData:noticesData,helperContacts:helperContacts,staged:stagedExpensesByPlot}}); }catch(e){} };
   window.rsCall=function(kind){ if(!C.ctp){ showToast('No caretaker number saved yet.'); return; } location.href=(kind==='sms'?'sms:':'tel:')+String(C.ctp).replace(/\s+/g,''); };

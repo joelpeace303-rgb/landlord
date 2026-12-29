@@ -44,6 +44,7 @@ html           shared/markup/auth-screen.html
 html           shared/markup/app-shell.html
 html           shared/markup/tenant-modal.html
 style          id=rf-fin-agency-css              agent/v23/rf-fin-agency.css
+script         id=rf-demo-switch                  shared/core/js/00-demo-switch.js
 script         -                                 shared/core/js/01-demo-data.js
                                                  + shared/core/js/02-demo-tenure-history.js
                                                  + shared/core/js/03-auth-state-and-signin.js

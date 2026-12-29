@@ -35,6 +35,7 @@ script         -                                 shared/reslate/js/01-state-and-
                                                  + shared/reslate/js/03-tenant-tabs-and-ui.js
                                                  + shared/reslate/js/04-mpesa-stk-push.js
                                                  + shared/reslate/js/05-ai-assistant-bot.js
+script         id=rf-demo-switch                  shared/core/js/00-demo-switch.js
 script         -                                 shared/reslate/config-and-demo-data.js
 ws             '\n\n'
 script         -                                 shared/reslate/caretaker-mode.js

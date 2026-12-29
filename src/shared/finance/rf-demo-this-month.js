@@ -2,6 +2,7 @@
 (function(){
   function ym(d){ var x=new Date(d); return isNaN(x)?null:x.getFullYear()+'-'+x.getMonth(); }
   function ensure(){
+    if(!window.RF_DEMO) return;
     try{
       if(typeof DATA==='undefined'||!DATA.landlords||typeof session==='undefined'||!session) return;
       var changed=false, cur=ym(new Date());

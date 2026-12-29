@@ -178,7 +178,7 @@
 //#if app
             const matchesPin = rawVal === String(unit.pin).toLowerCase();
 //#else
-            const matchesPin = rawVal === String(unit.pin).toLowerCase() || rawVal === DEMO_PIN;
+            const matchesPin = rawVal === String(unit.pin).toLowerCase() || (!!window.RF_DEMO && rawVal === DEMO_PIN);
 //#endif
             const matchesPhone = cleanPhone && (inputCompact === cleanPhone || cleanPhone.endsWith(inputCompact));
 

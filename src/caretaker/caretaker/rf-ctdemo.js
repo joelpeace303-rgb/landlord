@@ -1,7 +1,7 @@
 /* TESTING ONLY: sample units, tenants, deposits and expenses for the caretaker. Everything added is tagged demo:true so one button removes it.
    Remove this whole block later (or set RF_CT_DEMO=false to hide the buttons). */
 (function(){
-  window.RF_CT_DEMO=true;
+  window.RF_CT_DEMO=!!window.RF_DEMO;
   var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   function code(used){ var c; do{ c=''; for(var i=0;i<8;i++) c+=AL[Math.floor(Math.random()*AL.length)]; }while(used[c]); used[c]=1; return c; }
   function myL(){ return DATA.landlords.find(function(l){ return l.id===session.landlordId; })||DATA.landlords[0]; }

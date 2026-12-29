@@ -30,6 +30,7 @@ function renderLandlordBreakdown(id){
 }
 function renderBreakdownBody(id){
   const l = DATA.landlords.find(x=>x.id===id);
+  if(!l){ var m=document.getElementById('main'); if(m) m.innerHTML='<div class="panel empty-note">No earnings yet. Add a landlord to get started.</div>'; return; }
   const collected = l.tenants.reduce((a,t)=>a+t.paid,0);
   const agentCommission = Math.round(collected * l.commissionRate);
   const caretakerCommission = Math.round(collected * l.caretakerRate);

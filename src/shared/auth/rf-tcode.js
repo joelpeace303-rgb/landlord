@@ -58,7 +58,7 @@
   }
   window.rfTenantByCode=async function(c){ c=norm(c); if(c.length!==8) throw new Error('This link is not complete. Ask for a new one.'); var d=await open(c); enter(c,d); };
 //#if app
-  window.RF_TEST_OPEN=true;   /* testing: Tenant opens at once (set false to ask for the tenant code) */
+  window.RF_TEST_OPEN=!!window.RF_DEMO;   /* demo mode only: Tenant opens without the code */
 //#else
   window.RF_TEST_OPEN=false;   /* testing: Tenant opens at once (set false to ask for the tenant code) */
 //#endif
@@ -70,7 +70,8 @@
     document.body.appendChild(d); var inp=document.getElementById('tc-in'), msg=document.getElementById('tc-msg'); setTimeout(function(){ inp.focus(); },80);
     inp.oninput=function(){ var v=norm(inp.value).slice(0,8); inp.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v; msg.textContent=''; };
     var close=function(){ d.remove(); };
-    document.getElementById('tc-x').onclick=close; document.getElementById('tc-demo').onclick=function(){ close(); try{ rfTenantDemo(''); }catch(e){} };
+    document.getElementById('tc-x').onclick=close; if(!window.RF_DEMO) document.getElementById('tc-demo').style.display='none';
+    document.getElementById('tc-demo').onclick=function(){ close(); try{ rfTenantDemo(''); }catch(e){} };
     async function go(){ var c=norm(inp.value); if(c.length!==8){ msg.textContent='The code has 8 characters.'; return; } var b=document.getElementById('tc-go'); b.disabled=true; b.textContent='Checking…';
       try{ var data=await open(c); close(); enter(c,data); }catch(e){ msg.textContent=e.message; b.disabled=false; b.textContent='Open my portal'; } }
     document.getElementById('tc-go').onclick=go; inp.onkeydown=function(e){ if(e.key==='Enter') go(); };

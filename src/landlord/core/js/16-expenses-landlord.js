@@ -3,6 +3,7 @@
 function renderLandlordExpenses(id){
   setActiveNav(event ? event.currentTarget : null);
   const l = DATA.landlords.find(x=>x.id===id);
+  if(!l){ var m=document.getElementById('main'); if(m) m.innerHTML='<div class="panel empty-note">No expenses yet. Add a landlord to get started.</div>'; return; }
   const spare=['#5ED3A8','#FFB4A2','#b57bff','#ff7ab6','#F0B45A','#FFD27A','#FF7A6B','#C9E58F'];
   const total = l.expenses.reduce((a,e)=>a+e.amount,0);
   const by = {};
