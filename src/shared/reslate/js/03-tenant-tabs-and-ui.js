@@ -1206,9 +1206,10 @@
             const plotName = (currentPlot && currentPlot.name ? currentPlot.name : '').toLowerCase();
             const plotShort = (currentPlot && currentPlot.shortName ? currentPlot.shortName : '').toLowerCase();
 
-            const filtered = helperContacts.filter(h => {
+            const helperSrc = (Array.isArray(helperContacts) && helperContacts.length) ? helperContacts : (typeof defaultHelperContacts !== 'undefined' ? defaultHelperContacts : []);
+            const filtered = helperSrc.filter(h => {
                 const area = (h.area || 'All Estates').toLowerCase();
-                const matchesPlot = !plotName || area.includes('all') || area.includes(plotName) || (plotShort && area.includes(plotShort));
+                const matchesPlot = helperSrc === (typeof defaultHelperContacts !== 'undefined' ? defaultHelperContacts : null) || !plotName || area.includes('all') || area.includes(plotName) || (plotShort && area.includes(plotShort));
                 const matchesCat = tenantHelperFilter === 'All' || h.category === tenantHelperFilter;
                 return matchesPlot && matchesCat;
             });
