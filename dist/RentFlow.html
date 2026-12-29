@@ -9991,7 +9991,7 @@ window.rfGreet=function(short,voice){
   var nm=function(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); };
   function say(text,acts){
     var box=document.getElementById('ai-msgs'); if(!box) return null; var m=document.createElement('div'); m.className='ai-m bot'; m.textContent=text;
-    if(acts){ var a=document.createElement('div'); a.className='ai-acts'; acts.forEach(function(x){ var b=document.createElement('button'); b.className='ai-act'; b.textContent=x.label; b.onclick=function(){ a.remove(); x.fn(); }; a.appendChild(b); }); m.appendChild(a); }
+    if(acts){ var a=document.createElement('div'); a.className='ai-acts'; acts.forEach(function(x){ var b=document.createElement('button'); b.className='ai-act'; b.textContent=x.label; b.onclick=function(){ if(x.label!=='Choose file') a.remove(); x.fn(); }; a.appendChild(b); }); m.appendChild(a); }
     box.appendChild(m); box.scrollTop=box.scrollHeight; return m;
   }
   function load(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=function(){ rej(new Error('I could not load the file reader. Check your internet connection.')); }; document.head.appendChild(s); }); }
@@ -10024,6 +10024,19 @@ window.rfGreet=function(short,voice){
     if(hit.length!==1&&!words.length&&j.plot) hit=L.filter(function(l){ return (l.plots||[]).some(function(p){ return nm(p.name)===nm(j.plot); }); });
     return hit.length===1?hit[0]:null;
   }
+  /* used only when the AI is unavailable: lines that end in an amount, from a text file, sheet or typed PDF */
+  function basic(text){
+    var out=[];
+    String(text).split(/\n/).forEach(function(line){
+      line=line.replace(/["\u201c\u201d]/g,'').replace(/\b\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}\b/g,' ').replace(/[\s,;|]+$/,'').trim();
+      var m=line.match(/^(?:\d{1,3}[.)]?\s+)?(.*?[A-Za-z].*?)[\s,;:|=-]+(?:(?:KSh|KES)\.?\s*)?(\d{1,3}(?:,\d{3})+|\d{2,7})(?:\.\d{1,2})?\s*(?:\/[=-])?$/i);
+      if(!m) return;
+      var label=m[1].replace(/\b(KSh|KES)\b\.?/ig,'').replace(/[\s,;:|=-]+$/,'').trim();
+      if(!label||/total|balance|date|phone|tel\b|invoice|receipt|ref|paybill|till|account|page|p\.?o\.? box|amount|month|year|january|february|march|april|may\b|june|july|august|september|october|november|december/i.test(label)) return;
+      out.push({label:label.slice(0,40),amount:Number(m[2].replace(/,/g,''))});
+    });
+    return out;
+  }
   window.rfImportExpenseDoc=async function(f){
     var wait=say('Reading your expense document…');
     try{
@@ -10033,8 +10046,13 @@ window.rfGreet=function(short,voice){
       if(src.text!==undefined&&!src.text.trim()) throw new Error('That file looks empty.');
       var long=src.text&&src.text.length>16000;
       var r=await window.rfApi('groq-extract',{body:{system:SYS,text:src.text||'Read the expenses from these pages.',images:src.images}});
-      if(r.error) throw new Error(typeof r.error==='string'?r.error:(r.error.message||'The AI could not read it.'));
       var j=(r.data&&r.data.json)||{};
+      if(r.error){
+        var why=typeof r.error==='string'?r.error:(r.error.message||'The AI could not read it.');
+        j={expenses:src.text?basic(src.text):[]};
+        if(!j.expenses.length) throw new Error('The AI reader is unavailable: '+why+(src.text?'':' Photos and scanned files need the AI reader.'));
+        say('The AI reader is unavailable, so I used the basic reader. Check every line carefully.');
+      }
       var items=(j.expenses||[]).map(function(e){ return {label:String(e.label||'').trim().slice(0,40),amount:Math.round(Number(String(e.amount).replace(/,/g,'')))}; }).filter(function(e){ return e.label&&e.amount>0; });
       if(wait) wait.remove();
       if(!items.length){ say('I could not find any expenses in that document. Try a clearer photo or a different file.'); return; }
@@ -10048,6 +10066,20 @@ window.rfGreet=function(short,voice){
         DATA.landlords.map(function(l){ return {label:l.name,fn:function(){ open(l); }}; }).concat([{label:'Cancel',fn:function(){ say('Okay, nothing saved.'); }}]));
     }catch(e){ if(wait) wait.remove(); say(String(e&&e.message||'I could not read that file.')); }
   };
+  /* typing "upload this expense file" (no amounts in it) opens the file picker */
+  var ASK=/^\W*(please\s+|can (i|you)\s+|i (want|need) to\s+)?(upload|import|attach|add|send|read)\b[^0-9]*\b(e?x?penses?|expences?|receipts?|invoices?)\b[^0-9]*(\b(file|document|doc|receipt|invoice|photo|pdf|excel|csv)\b[^0-9]*)?$/i;
+  function ask(e){
+    var inp=document.getElementById('ai-in'); if(!inp) return;
+    if(e.type==='keydown'?(e.key!=='Enter'||e.target!==inp):!(e.target.closest&&e.target.closest('#ai-send'))) return;
+    var v=inp.value.trim(), r=(typeof session!=='undefined'&&session&&session.role)||'';
+    if(!ASK.test(v)||(r!=='agent'&&r!=='finance')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); inp.value='';
+    var box=document.getElementById('ai-msgs'); if(box){ var me=document.createElement('div'); me.className='ai-m me'; me.textContent=v; box.appendChild(me); }
+    var fi=document.createElement('input'); fi.type='file'; fi.accept='image/*,.pdf,.xlsx,.xls,.ods,.csv,.tsv,.txt,.docx';
+    fi.onchange=function(){ var f=fi.files&&fi.files[0]; if(f) window.rfImportExpenseDoc(f); };
+    say('Choose your expense file.',[{label:'Choose file',fn:function(){ fi.click(); }}]); fi.click();
+  }
+  window.addEventListener('keydown',ask,true); window.addEventListener('click',ask,true);
 })();
 </script>
 <script id="rf-invoices">
