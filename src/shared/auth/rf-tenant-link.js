@@ -128,8 +128,8 @@
   async function poll(){
     try{ if(document.hidden||document.getElementById('tl-back')) return; var r=role(); if(!(r==='agent'||r==='landlord'||r==='caretaker')) return; var sb=await sbc(); if(!sb) return;
       var q=await sb.from('tenant_applications').select('id,status').eq('status','pending'); if(q.error) return;
-      cache.apps=(q.data||[]); badges(); }catch(e){}
+      cache.apps=(q.data||[]); badges(); try{ chain().forEach(function(w){ if(typeof w.rfNotifRepaint==='function') w.rfNotifRepaint(); }); }catch(e){} }catch(e){}
   }
-  window.rfTL={open:open,close:close,refresh:poll};
+  window.rfTL={open:open,close:close,refresh:poll,pending:pendingN};
   setInterval(poll,40000); setTimeout(poll,4000);
 })();

@@ -55,13 +55,16 @@
     document.addEventListener('click',function(e){ if(openPop&&!e.target.closest('#rfNot')&&!e.target.closest('.rf-bell')) togglePop(false); });
     return true;
   }
+  function signN(){ try{ var w=window; return (w.rfTL&&w.rfTL.pending&&w.rfTL.pending())||0; }catch(e){ return 0; } }
+  window.rfNotifRepaint=function(){ try{ paint(); }catch(e){} };
   function paint(){
-    if(!ensureBell()) return; var un=items.filter(function(n){ return !n.read_at; }).length;
+    if(!ensureBell()) return; var sn=signN(); var un=items.filter(function(n){ return !n.read_at; }).length+(sn?1:0);
     bells().forEach(function(b){ b.classList.toggle('has',un>0); b.querySelector('.bd').textContent=un>9?'9+':un; });
     var p=$('#rfNot'); if(!p) return;
     p.innerHTML='<div class="nh"><b>Updates</b>'+(un?'<button type="button" id="rfNotAll">Mark all read</button>':'')+'</div>'
-      +(items.length?items.map(function(n){ var has=n.data&&n.data.acct; return '<div class="ni'+(n.read_at?'':' un')+'" data-id="'+esc(n.id)+'"><span class="dot"></span><div class="nt">'+esc(n.text)+'<small>'+esc(n.by_name||'')+(n.by_role?' ('+esc(n.by_role)+')':'')+' · '+ago(n.created_at)+'</small>'+(has?'<button type="button" data-v="'+esc(n.data.acct)+'">View tenant</button>':'')+'</div></div>'; }).join(''):'<div class="empty">Nothing yet. When a caretaker registers a tenant, you will see it here.</div>');
+      +(sn?'<div class="ni un" data-signups="1"><span class="dot"></span><div class="nt">'+sn+(sn===1?' tenant is':' tenants are')+' waiting for your approval<small>Tenant sign-ups</small><button type="button" data-signups="1">Review</button></div></div>':'')+(items.length||sn?items.map(function(n){ var has=n.data&&n.data.acct; return '<div class="ni'+(n.read_at?'':' un')+'" data-id="'+esc(n.id)+'"><span class="dot"></span><div class="nt">'+esc(n.text)+'<small>'+esc(n.by_name||'')+(n.by_role?' ('+esc(n.by_role)+')':'')+' · '+ago(n.created_at)+'</small>'+(has?'<button type="button" data-v="'+esc(n.data.acct)+'">View tenant</button>':'')+'</div></div>'; }).join(''):'<div class="empty">Nothing yet. When a caretaker registers a tenant, you will see it here.</div>');
     var all=$('#rfNotAll'); if(all) all.onclick=function(){ markRead(items.filter(function(n){ return !n.read_at; }).map(function(n){ return n.id; })); };
+    p.querySelectorAll('button[data-signups]').forEach(function(x){ x.onclick=function(){ togglePop(false); try{ rfTL.open(); }catch(e){} }; });
     p.querySelectorAll('button[data-v]').forEach(function(x){ x.onclick=function(){ var id=x.closest('.ni').dataset.id; markRead([id]); togglePop(false); try{ showTenantHistory(x.dataset.v); }catch(e){} }; });
   }
   function togglePop(force){ openPop=force===undefined?!openPop:force; var p=$('#rfNot'); if(p) p.classList.toggle('on',openPop); if(openPop) paint(); }
