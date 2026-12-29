@@ -389,6 +389,7 @@ style          id=rf-tp-polish-css               tenant/tenant-portal/rf-tp-poli
 ws             '\n\n'
 style          id=rf-exp-pop                     shared/finance/rf-exp-pop.css
 script         id=rf-exp-pop-js                  shared/finance/rf-exp-pop-js.js
+script         id=rf-exp-manage                  shared/finance/rf-exp-manage.js
 style          id=rf-ct-only-css                 caretaker/caretaker/rf-ct-only-css.css
 script         id=rf-ct-only-js                  caretaker/caretaker/rf-ct-only-js.js
 style          id=rf-finance-css                 shared/finance/rf-finance-css.css
