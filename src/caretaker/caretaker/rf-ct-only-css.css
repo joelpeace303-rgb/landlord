@@ -1,5 +1,5 @@
 /* only the caretaker records expenses */
-body:not(.role-caretaker) #xpAddBtn{display:none!important}
+body:not(.role-caretaker):not(.role-agent):not(.role-finance) #xpAddBtn{display:none!important}
 .xe-only{margin:0 0 14px;padding:11px 14px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);display:flex;gap:10px;align-items:center}
 .xe-only svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--teal-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .role-caretaker #xeFW{display:none!important}

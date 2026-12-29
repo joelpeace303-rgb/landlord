@@ -12,7 +12,7 @@
   var ol=window.renderLandlordExpenses;
   if(typeof ol==='function') window.renderLandlordExpenses=function(){
     var r=ol.apply(this,arguments);
-    var add=function(){ try{ if(role()!=='caretaker'&&document.getElementById('xpAddBtn')){ var tl=document.querySelector('#main .page-fade .topline'); if(tl&&!document.querySelector('#main .xe-only')) tl.insertAdjacentHTML('afterend',NOTE); } }catch(e){} };
+    var add=function(){ try{ if(['caretaker','agent','finance'].indexOf(role())<0&&document.getElementById('xpAddBtn')){ var tl=document.querySelector('#main .page-fade .topline'); if(tl&&!document.querySelector('#main .xe-only')) tl.insertAdjacentHTML('afterend',NOTE); } }catch(e){} };
     add(); setTimeout(add,80); setTimeout(add,500);
     return r;
   };

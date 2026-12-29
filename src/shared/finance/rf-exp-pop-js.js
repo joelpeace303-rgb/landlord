@@ -108,9 +108,10 @@
     draw(); epPhotoUI(o);
   }
 
+  var canRec=function(){ return ['caretaker','agent','finance'].indexOf(role())>-1; };
   var NOREC='Expenses are recorded by the caretaker. Ask your caretaker to add it from their portal.';
-  window.rfExpFormFor=function(lid){ if(role()!=='caretaker'){ toast(NOREC); return; } var l=(Ls().filter(function(x){ return x.id===lid; })[0])||Ls()[0]; if(l) expForm({l:l},{overlay:true}); };
-  window.rfExpForm=function(){ if(role()!=='caretaker'){ toast(NOREC); return; } expForm(null,{overlay:true}); };
+  window.rfExpFormFor=function(lid){ if(!canRec()){ toast(NOREC); return; } var l=(Ls().filter(function(x){ return x.id===lid; })[0])||Ls()[0]; if(l) expForm({l:l},{overlay:true}); };
+  window.rfExpForm=function(){ if(!canRec()){ toast(NOREC); return; } expForm(null,{overlay:true}); };
   window.rfExpAfterSave=function(l){
     if(role()==='caretaker'){ try{ if(window.renderCaretaker) window.renderCaretaker(); }catch(e){} return; }
     if(!document.getElementById('xpAddBtn')) return;

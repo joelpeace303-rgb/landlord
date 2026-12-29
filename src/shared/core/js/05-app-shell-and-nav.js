@@ -18,6 +18,7 @@ function enterApp(){
   document.getElementById('whoRole').textContent = session.role==='caretaker' ? 'Caretaker' : session.role==='tenant' ? 'Tenant' : 'Landlord';
 //#endif
   document.body.classList.toggle('role-caretaker', session.role==='caretaker');
+  document.body.classList.toggle('role-agent', session.role==='agent'); document.body.classList.toggle('role-finance', session.role==='finance');
   buildNav();
   if(session.role==='agent') renderAgentOverview();
   else if(session.role==='finance') renderAgentFinance();
