@@ -630,10 +630,6 @@
                         ${tile('net', 'Landlord payout', 'What is left for the landlord', net, false, pc(Math.max(0, net)) + '% of rent', pc(Math.max(0, net)))}
                     </div></div>
                 <div class="evp-foot"><span>Rent collected <b>${evK(coll)}</b></span><span>of ${evK(due)} due &middot; ${due ? Math.round(coll / due * 100) : 0}% collected</span></div></div>
-                <div class="evt-panel evp-est"><div class="evt-head"><span>By estate</span></div><div class="evt-wrap"><table class="evt-t evp-t"><thead><tr><th>Estate</th><th class="r">Collected</th><th class="r">Your share</th><th class="r">Expenses</th><th class="r">Landlord payout</th></tr></thead><tbody>
-                    ${rows.map(r => `<tr class="evt-row"><td><span class="evt-nm">${evEsc(r.name)}</span></td><td class="r">${evK(r.coll)}</td><td class="r">${evK(r.mine)}</td><td class="r">${evK(r.ex)}</td><td class="r">${evK(r.coll - r.mine - r.ex)}</td></tr>`).join('')}
-                    ${sharedEx ? `<tr class="evt-row"><td><span class="evt-nm">Shared expenses</span></td><td class="r">&mdash;</td><td class="r">&mdash;</td><td class="r">${evK(sharedEx)}</td><td class="r">&minus;${evK(sharedEx)}</td></tr>` : ''}
-                    <tr class="evt-row evp-tot"><td><span class="evt-nm">Total</span></td><td class="r">${evK(coll)}</td><td class="r">${evK(mine)}</td><td class="r">${evK(ex)}</td><td class="r">${evK(net)}</td></tr></tbody></table></div></div>
                 <p class="ev-note">Your earnings are ${rate ? (Math.round(rate * 1000) / 10) + '%' : 'your share'} of the rent actually collected. The landlord payout is what remains after your earnings and expenses.</p>`;
         }
 
