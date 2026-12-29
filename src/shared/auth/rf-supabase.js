@@ -349,6 +349,8 @@
 
   /* ---------- on page load: check the saved session, refresh data quietly ---------- */
   async function init(){
+    /* an agency previewing a portal: do not let the agency's own sign-in replace the portal being viewed */
+    if(window!==window.parent){ try{ var hs=JSON.parse(localStorage.getItem('rf_host_open')); if(hs&&hs.viewAs) return; }catch(e){} }
     if(LOCAL){ setTimeout(function(){ try{ if(session&&session.cloud){ signOut(); showAuthError('Sign-in now works on this device. Please sign in again.'); } }catch(e){} },500); return; }
     try{ await libP; }catch(e){ return; }                       /* offline: keep working from the saved copy */
     if(recoveryBack){ window.__rfRecovery=true; return; }          /* reset-password link: the forgot-password block handles it */
