@@ -1391,6 +1391,7 @@
             document.querySelectorAll('.caretaker-tab').forEach(tab => tab.classList.add('hidden'));
             const target = document.getElementById(`ctab-${tabName}`);
             if (target) target.classList.remove('hidden');
+            document.body.classList.toggle('ev-helpers', tabName === 'helpers');
 
             const titles = {
                 overview: ['Overview', (window.__evSub || 'Rent still to collect and issues to fix.')],

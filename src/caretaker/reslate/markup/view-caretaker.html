@@ -489,16 +489,18 @@
 
             <!-- ============ CARETAKER TAB: HELPER CONTACTS ============ -->
             <div id="ctab-helpers" class="caretaker-tab hidden animate-fade-up space-y-6">
-                <div class="flex justify-end">
+                <style>body.ev-helpers button[onclick="openRecordExpenseModal()"],body.ev-helpers button[onclick="openAddUnitModal()"]{display:none!important}</style>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+                    <div id="caretaker-helper-filters" class="flex items-center gap-2.5 overflow-x-auto custom-scroll pb-1" style="flex:1 1 280px;min-width:0">
+                        <!-- Populated via JS -->
+                    </div>
                     <button
                         onclick="openAddHelperModal()"
-                        class="w-full sm:w-auto px-5 py-3 rounded-full bg-espresso hover:bg-espresso-hover text-white text-sm font-semibold shadow-sm transition-all active:scale-95"
+                        class="px-5 py-3 rounded-full bg-espresso hover:bg-espresso-hover text-white text-sm font-semibold shadow-sm transition-all active:scale-95"
+                        style="flex:0 0 auto;margin-left:auto"
                     >
                         + Add Helper
                     </button>
-                </div>
-                <div id="caretaker-helper-filters" class="flex items-center gap-2.5 overflow-x-auto custom-scroll pb-1">
-                    <!-- Populated via JS -->
                 </div>
                 <div id="caretaker-helpers-list" class="space-y-4">
                     <!-- Populated via JS -->
