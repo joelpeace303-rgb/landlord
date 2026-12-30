@@ -46,7 +46,7 @@
   } else {
     var pt=document.getElementById('setting-pin-toggle'); if(pt){ pt.checked=true; pt.disabled=true; }
     window.togglePinVerificationSetting=function(){ var t=document.getElementById('setting-pin-toggle'); if(t) t.checked=true; showToast('PIN check stays on for your safety.'); };
-    if(btn){ if(C.fromLink) btn.remove(); else { btn.removeAttribute('onclick'); btn.textContent='Back to sign in'; btn.onclick=function(){ post({rs:'leave'}); }; } }
+    if(btn){ if(C.fromLink) btn.remove(); else { btn.removeAttribute('onclick'); btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to sign in'; btn.onclick=function(){ post({rs:'leave'}); }; } }
     if(C.enter){ var pl=plotsData.filter(function(p){ return p.id===C.enter.plot; })[0]; if(pl){ currentPlot=pl; var un=pl.units.filter(function(u){ return u.id===C.enter.unit; })[0]; if(un) enterUnitPortal(un); } }
     else if(C.step==='units'&&C.plot){ selectPlot(C.plot); }
   }

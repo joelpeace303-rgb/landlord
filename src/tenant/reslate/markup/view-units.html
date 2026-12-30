@@ -1,55 +1,39 @@
     <!-- ========================================================= -->
-    <!-- STEP 2: UNIT SELECTION (Centered floating card)            -->
+    <!-- STEP 2: UNIT SELECTION (Tenant Access card)                -->
     <!-- ========================================================= -->
-    <section id="view-units" class="hidden flex-1 flex-col items-center justify-center p-3 sm:p-6 lg:p-10 min-h-[100dvh]">
-        <div class="w-full max-w-[820px] bg-white rounded-[1.75rem] sm:rounded-[2.25rem] shadow-float border border-black/[0.04] overflow-hidden flex flex-col max-h-[92dvh] animate-fade-up">
-            <!-- Header with Back Button & Search -->
-            <div class="p-6 sm:p-8 border-b border-black/[0.04] bg-white">
-                <div class="flex items-center justify-between mb-4">
-                    <button
-                        onclick="goToStep('plots')"
-                        class="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted hover:text-espresso transition-colors py-2 px-3 -ml-3 rounded-xl hover:bg-surface active:scale-95"
-                    >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
-                        </svg>
-                        Change Plot
-                    </button>
-                    <span class="text-[11px] font-medium text-ink-subtle bg-surface px-3 py-1 rounded-full">Step 2 of 2</span>
-                </div>
-
-                <div class="mb-5">
-                    <h2 id="selected-plot-title" class="text-2xl sm:text-[26px] font-bold tracking-tight text-ink">Ken Estate</h2>
-                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                        <span id="selected-plot-landlord" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface text-xs font-medium text-ink">
-                            <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-                            </svg>
-                            <span>Landlord: Kenneth Kamau</span>
-                        </span>
+    <section id="view-units" class="ta-wrap hidden flex-1 flex-col items-center justify-center min-h-[100dvh]">
+        <main class="ta-card ta-enter">
+            <header class="ta-head">
+                <div class="ta-top">
+                    <span class="ta-badge"><i></i>
+<!--#if app-->
+                        Reslate Access
+<!--#else-->
+                        RentFlow Access
+<!--#endif-->
+                    </span>
+                    <div class="ta-tools">
+                        <button type="button" onclick="taTheme()" class="ta-ic" aria-label="Toggle light or dark mode"><svg class="ta-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ta-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
                     </div>
-                    <p id="selected-plot-subtitle" class="text-sm text-ink-muted mt-1.5">Choose your unit / house number</p>
                 </div>
-
-                <!-- Live Search Bar -->
-                <div class="relative">
-                    <svg class="w-4 h-4 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                    </svg>
-                    <input
-                        id="unit-search-input"
-                        type="text"
-                        placeholder="Search unit (e.g. Unit 3, Ground Floor...)"
-                        oninput="filterUnits(this.value)"
-                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-surface text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-espresso/15 transition-all"
-                    >
+                <h1 id="selected-plot-title" class="ta-h1">Ken Estate</h1>
+                <p id="selected-plot-subtitle" class="ta-sub">Choose your unit / house number</p>
+            </header>
+            <section class="ta-body">
+                <div class="ta-row">
+                    <button type="button" onclick="goToStep('plots')" class="ta-back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to estates</button>
+                    <span id="selected-plot-landlord" class="ta-ll">Landlord</span>
                 </div>
-            </div>
-
-            <!-- Unit Cards Stack (responsive 2-col on tablet portrait, 1-col elsewhere) -->
-            <div id="units-list" class="flex-1 overflow-y-auto custom-scroll p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 bg-[#FAF9F7] content-start pb-safe">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
+                <div class="ta-search">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="unit-search-input" type="text" placeholder="Search unit (e.g. Unit 3, Ground Floor...)" oninput="filterUnits(this.value)" autocomplete="off">
+                </div>
+                <div id="units-list" class="ta-units custom-scroll"><!-- Populated dynamically via JS --></div>
+                <button id="ta-continue" type="button" class="ta-go" onclick="taContinue()"><span id="ta-continue-text">Continue to PIN Check</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </section>
+            <footer class="ta-foot">
+                <span class="ta-uni"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Caretaker Universal Link</span>
+                <span class="ta-steps"><span class="ta-seg on"></span><span class="ta-seg on"></span><em>Step 2 of 2</em></span>
+            </footer>
+        </main>
     </section>
-

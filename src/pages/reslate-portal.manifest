@@ -42,6 +42,7 @@ script         -                                 shared/reslate/caretaker-mode.j
 script         id=rf-rent-js                     shared/reslate/rf-rent-js.js
 style          id=rs-simple-ov                   shared/reslate/rs-simple-ov.css
 style          id=rs-ui2-css                     shared/reslate/rs-ui2-css.css
+style          id=rs-access-css                  shared/reslate/rs-access-css.css
 script         id=rs-ui2-js                      shared/reslate/rs-ui2-js.js
 style          id=rs-ov-css                      shared/reslate/rs-ov-css.css
 style          id=rs-ov2-css                     shared/reslate/rs-ov2-css.css
