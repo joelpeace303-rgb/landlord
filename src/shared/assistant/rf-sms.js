@@ -39,7 +39,9 @@
       window.rfSendSms([n],'RentFlow test: automatic SMS is working.','test').then(function(){ st.textContent='Sent. Check your phone.'; }).catch(function(e){ st.textContent=human(e); }); };
     return d;
   }
+  window.rfSmsOn=on; window.rfSmsCard=card;
   function place(){
+    return; /* the card now lives on Settings > SMS */
     try{
       if(typeof session==='undefined'||!session||(session.role!=='landlord'&&session.role!=='agent')) return;
       var m=document.getElementById('main'); if(!m||document.getElementById('rfSmsCard')) return;
