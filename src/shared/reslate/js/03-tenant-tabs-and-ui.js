@@ -497,6 +497,10 @@
             if (tab === 'past') return !!(P.rent || P.moveout);
             const k = EV_NEED[tab]; return !k || !!P[k];
         }
+        function evApplyPermQuiet() {
+            const P = (window.__RS_CFG || {}).perm; if (!P) return;
+            document.querySelectorAll('[data-ctab]').forEach(b => { if (!evCan(b.dataset.ctab)) b.style.display = 'none'; });
+        }
         function evApplyPerm() {
             const P = (window.__RS_CFG || {}).perm; if (!P) return;
             document.querySelectorAll('[data-ctab]').forEach(b => { if (!evCan(b.dataset.ctab)) b.style.display = 'none'; });
@@ -636,6 +640,7 @@
         function renderCaretakerEarnings() {
             try { evBuildNav(); } catch (err) { console.warn('nav', err); }
             try { evApplyPerm(); } catch (err) { console.warn('perm', err); }
+            try { window.rsSideBuild && rsSideBuild(); window.rsSideBadges && rsSideBadges(); } catch (err) { console.warn('side', err); }
             const root = document.getElementById('ev-root');
             if (!root) return;
             const CFG = window.__RS_CFG || {};
@@ -1384,6 +1389,7 @@
         function switchCaretakerTab(tabName) {
             if (!evCan(tabName)) { const f = EV_ORDER.find(evCan); if (f && f !== tabName) return switchCaretakerTab(f); }
             try { evRenderTab(tabName); } catch (err) { console.warn(err); }
+            try { evBuildNav(); window.rsSideBuild && rsSideBuild(); evApplyPermQuiet(); window.rsSideBadges && rsSideBadges(); } catch (err) { /* sidebar polish is cosmetic */ }
             document.querySelectorAll('.caretaker-tab').forEach(tab => tab.classList.add('hidden'));
             const target = document.getElementById(`ctab-${tabName}`);
             if (target) target.classList.remove('hidden');
