@@ -1,73 +1,104 @@
         // ==========================================
         // STEP 1 & 2 RENDERING + PIN VERIFICATION
         // ==========================================
+        let taFilter = 'All', taQuery = '', taSel = null;
+        const taHome = '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>';
+        const taEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const taUnits = n => `${n} ${n === 1 ? 'unit' : 'units'}`;
+        function taChips() {
+            const box = document.getElementById('plot-chips'); if (!box) return;
+            const cats = []; plotsData.forEach(p => { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
+            if (taFilter !== 'All' && cats.indexOf(taFilter) < 0) taFilter = 'All';
+            box.style.display = cats.length > 1 ? '' : 'none';
+            box.innerHTML = ['All'].concat(cats).map(c => `<button type="button" class="ta-chip${c === taFilter ? ' on' : ''}" data-f="${taEsc(c)}">${taEsc(c)}</button>`).join('');
+            box.querySelectorAll('.ta-chip').forEach(b => { b.onclick = () => { taFilter = b.dataset.f; renderPlots(); }; });
+        }
         function renderPlots() {
-            const container = document.getElementById('plots-list');
-            container.innerHTML = plotsData.map(plot => {
+            const container = document.getElementById('plots-list'); if (!container) return;
+            taChips();
+            const q = taQuery.trim().toLowerCase();
+            const list = plotsData.filter(p => {
+                const ll = p.landlord || defaultLandlords[p.id] || 'Estate Landlord';
+                return (taFilter === 'All' || p.category === taFilter) && (!q || [p.name, p.category, ll].some(v => String(v || '').toLowerCase().includes(q)));
+            });
+            const empty = document.getElementById('plots-empty');
+            container.classList.toggle('hidden', !list.length);
+            if (empty) empty.classList.toggle('hidden', !!list.length);
+            container.innerHTML = list.map((plot, i) => {
                 const landlordName = plot.landlord || defaultLandlords[plot.id] || 'Estate Landlord';
                 return `
-                <button
-                    onclick="selectPlot('${plot.id}')"
-                    class="group w-full bg-white rounded-[1.75rem] p-6 sm:p-8 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 border border-black/[0.04] flex items-center gap-5 sm:gap-6 text-left transition-all duration-200 active:scale-[0.985]"
-                >
-                    <div class="w-16 h-16 rounded-2xl ${plot.badgeBg} flex items-center justify-center shrink-0">
-                        ${plot.icon || plotIcons[plot.id] || plotIcons.ken}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold text-ink truncate">${plot.name}</h3>
-                        <p class="text-xs sm:text-sm text-ink-muted mt-1.5 truncate">${plot.category} • Landlord: ${landlordName} • ${plot.units.length} units</p>
-                    </div>
-                    <div class="circle-chevron-btn">${chevronSVG}</div>
-                </button>
-            `;
+                <button type="button" onclick="selectPlot('${plot.id}')" class="ta-plot group">
+                    <span class="ta-pi tone${i % 4}">${taHome}</span>
+                    <span class="ta-pm">
+                        <b>${taEsc(plot.name)}</b>
+                        <small><span>${taEsc(plot.category)}</span><i>&bull;</i><span class="ta-trunc">Landlord: ${taEsc(landlordName)}</span><i>&bull;</i><em>${taUnits(plot.units.length)}</em></small>
+                    </span>
+                    <span class="ta-go-ic"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
+                </button>`;
             }).join('');
         }
-
+        function taSearch(v, clear, resetAll) {
+            const inp = document.getElementById('plot-search-input');
+            taQuery = v || ''; if (clear && inp) { inp.value = ''; if (!resetAll && inp.focus) inp.focus(); }
+            if (resetAll) taFilter = 'All';
+            const x = document.getElementById('plot-search-clear'); if (x) x.classList.toggle('hidden', !taQuery);
+            renderPlots();
+        }
+        function taTheme() {
+            try { parent.toggleTheme(); return; } catch (e) {}
+            try { parent.postMessage({ rs: 'theme' }, '*'); } catch (e) {}
+            if (parent === window) document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+        function taContinue() { if (taSel) selectUnit(taSel); }
         function selectPlot(plotId) {
             currentPlot = plotsData.find(p => p.id === plotId) || plotsData[0];
             const landlordName = currentPlot.landlord || defaultLandlords[currentPlot.id] || 'Estate Landlord';
             document.getElementById('selected-plot-title').textContent = currentPlot.name;
             const landlordEl = document.getElementById('selected-plot-landlord');
-            if (landlordEl) {
-                landlordEl.innerHTML = `
-                    <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-                    </svg>
-                    <span>Landlord: ${landlordName}</span>
-                `;
-            }
-            document.getElementById('selected-plot-subtitle').textContent = `${currentPlot.category} • Select your unit`;
+            if (landlordEl) landlordEl.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg><span>Landlord: ${taEsc(landlordName)}</span><i>&bull;</i><span>${taUnits(currentPlot.units.length)}</span>`;
+            document.getElementById('selected-plot-subtitle').textContent = `Select your unit in ${currentPlot.name} (${currentPlot.category}) to continue`;
             document.getElementById('unit-search-input').value = '';
+            taSel = currentPlot.units.length ? currentPlot.units[0].id : null;
             renderUnits(currentPlot.units);
             goToStep('units');
         }
 
         function renderUnits(unitsList) {
             const container = document.getElementById('units-list');
+            const go = document.getElementById('ta-continue');
             if (!unitsList.length) {
-                container.innerHTML = `<div class="text-center py-10 text-sm text-ink-subtle col-span-full">No matching units found.</div>`;
+                container.innerHTML = `<div class="ta-none">No matching units found.</div>`;
+                if (go) go.disabled = true;
                 return;
             }
+            if (!unitsList.some(u => u.id === taSel)) taSel = unitsList[0].id;
             container.innerHTML = unitsList.map(unit => {
-                const statusStyle = unit.status === 'Available'
-                    ? 'bg-gold-soft text-[#8C6D23]'
-                    : 'bg-emerald-50 text-emerald-700';
+                const on = unit.id === taSel, vacant = unit.status === 'Available';
                 return `
-                    <button
-                        onclick="selectUnit('${unit.id}')"
-                        class="group w-full bg-white rounded-[1.75rem] p-6 sm:p-8 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 border border-black/[0.04] flex items-center justify-between gap-4 text-left transition-all duration-200 active:scale-[0.985]"
-                    >
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2.5 flex-wrap">
-                                <h3 class="text-lg sm:text-xl font-bold text-ink">${unit.name}</h3>
-                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusStyle}">${unit.status}</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-ink-muted mt-1.5 truncate">${unit.floor} • Ksh ${Number(unit.rent).toLocaleString()}/mo</p>
-                        </div>
-                        <div class="circle-chevron-btn">${chevronSVG}</div>
-                    </button>
-                `;
+                    <button type="button" data-u="${unit.id}" onclick="taPick('${unit.id}')" class="ta-unit${on ? ' on' : ''}" aria-pressed="${on}">
+                        <span class="ta-um">
+                            <b>${taEsc(unit.name)}<span class="ta-st ${vacant ? 'vac' : 'occ'}">${taEsc(unit.status)}</span></b>
+                            <small>${taEsc(unit.floor)} &bull; Ksh ${Number(unit.rent).toLocaleString()}/mo</small>
+                        </span>
+                        <span class="ta-radio">${on ? '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>' : ''}</span>
+                    </button>`;
             }).join('');
+            if (go) go.disabled = false;
+            taLabel();
+        }
+        function taLabel() {
+            const t = document.getElementById('ta-continue-text'); if (!t || !currentPlot) return;
+            const u = currentPlot.units.find(x => x.id === taSel);
+            let pin = true; try { pin = !!pinVerificationEnabled; } catch (e) {}
+            t.textContent = (pin ? 'Continue to PIN Check' : 'Open my portal') + (u ? ` (${u.name})` : '');
+        }
+        function taPick(id) {
+            taSel = id;
+            document.querySelectorAll('#units-list .ta-unit').forEach(b => {
+                const on = b.dataset.u === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+                const r = b.querySelector('.ta-radio'); if (r) r.innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>' : '';
+            });
+            taLabel();
         }
 
         function filterUnits(query) {
