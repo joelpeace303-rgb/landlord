@@ -96,6 +96,7 @@ Allowed actions and args:
 - record_payment {tenant, amount (number, KES), via ("Cash"|"M-Pesa"|"Bank"), full (true if the whole rent/balance was paid), note}
 - mark_paid {tenant}
 - promise_payment {tenant, amount (number, optional: default is the balance), date (YYYY-MM-DD), note}
+- set_due {tenant, date (YYYY-MM-DD; only its day of the month matters, because rent is due on that day every month)} for "set/change/move X's due date / next payment date to ...". A one-off "X will pay on ..." is promise_payment instead.
 - add_expense {label, amount (number), landlord (name or plot, optional)}
 - remind {tenant}
 "tenant" is the tenant name or unit exactly as in the list you are given. Work out dates from "today" and "weekday" (this moment, tonight = today; Friday = the coming Friday; the 5th = the next 5th; end of month = the last day).

@@ -71,6 +71,7 @@
   }
   var viaOf=function(s){ return /m-?pesa|mpesa|paybill|till/i.test(s)?'M-Pesa':/bank|cheque|transfer|equity|kcb|coop/i.test(s)?'Bank':'Cash'; };
   var QUESTION=/^\s*(who|what|which|when|where|why|how|is|are|does|do|did|can|could|should|show|list|tell me|give me|any)\b|\?\s*$/i;
+  var DUEWORDS=/\b(?:due\s*(?:date|day)|next\s+(?:rent|payment|pay)\s*(?:date|day)?|payment\s*date|rent\s*date|pay\s*day|payday|(?:date|day)\s+(?:of|for)\s+(?:the\s+)?(?:next|rent)\s*(?:payment|rent)?)\b/i;
   var PROMISE=/\b(will|shall|is going to|are going to|am going to|promis(?:e|es|ed)|said (?:he|she|they)(?:'ll| will)|plans? to|agreed to|intends? to|expected to|to)\s+(?:be\s+)?(?:pay|paying|bring|send|clear|settle|deposit|come with|give)\b|\b(?:will|'ll)\s+(?:be\s+)?paid\b|\b(?:pay|pays|paying)\s+(?:on|by|tomorrow|today|tonight|next|this|in\s+\d)/i;
   var PAID=/\b(paid|has paid|have paid|just paid|had paid|cleared|settled|brought|deposited|gave me|handed|sent (?:me )?(?:the )?(?:rent|money|\d)|payed)\b|\breceived\b.*\bfrom\b|\bgot\b.*\bfrom\b|\bpayment\b.*\bfrom\b/i;
   var SPENT=/\b(spent|bought|paid for|purchased|expense)\b/i;
@@ -125,6 +126,18 @@
         try{ rfNotify({kind:'promise',text:((session&&session.name)||'Someone')+' logged: '+t.name+' (unit '+t.unit+') will pay '+K(amt)+' '+nice(when)+'.',data:{acct:t.acct,amount:amt,date:when}}); }catch(e){}
         save(); say('Noted. '+t.name+' will pay '+K(amt)+' '+nice(when)+'. I will list it under "who promised to pay" and it clears itself when the money is recorded.','bot',[{label:'Undo',fn:undo}]); return;
       }
+    }
+    if(act==='set_due'){
+      var dd=can('rent'); if(dd){ say(dd,'bot'); return; }
+      var hs=a._hit?[a._hit]:findTenants(a.tenant||a.name||a.text||'');
+      if(!hs.length){ say('I could not find a tenant matching "'+(a.tenant||'')+'" in your list.','bot'); return; }
+      if(hs.length>1){ say('Which '+(hs[0].t.name.split(' ')[0])+' do you mean?','bot',hs.slice(0,5).map(function(h){ return {label:h.t.name+' · unit '+h.t.unit+' · '+h.l.name,fn:function(){ runStep({action:act,args:Object.assign({},a,{_hit:h})},done); }}; })); return; }
+      var tn=hs[0].t, dv=String(a.date||'').match(/^(\d{4})-(\d{2})-(\d{2})$/), day=a.day?+a.day:(dv?+dv[3]:NaN);
+      if(!(day>=1&&day<=31)){ pending={step:st,hit:hs[0],slot:'date'}; say('Which date should '+tn.name.split(' ')[0]+' pay by? For example "the 10th".','bot',[{label:'Cancel',fn:function(){ pending=null; say('Okay, cancelled.','bot'); }}]); return; }
+      var oldDue=tn.due||5; tn.due=day; tn.dueChanges=tn.dueChanges||[]; tn.dueChanges.unshift({from:oldDue,to:day,at:new Date().toISOString(),by:(session&&session.name)||''});
+      var nd=new Date(); nd.setHours(0,0,0,0); var nx=new Date(nd.getFullYear(),nd.getMonth(),Math.min(day,new Date(nd.getFullYear(),nd.getMonth()+1,0).getDate())); if(nx<nd) nx=new Date(nd.getFullYear(),nd.getMonth()+1,Math.min(day,new Date(nd.getFullYear(),nd.getMonth()+2,0).getDate()));
+      try{ rfNotify({kind:'due',text:((session&&session.name)||'Someone')+' set '+tn.name+' (unit '+tn.unit+') to pay by the '+day+' of each month.',data:{acct:tn.acct,day:day}}); }catch(e){}
+      save(); say('Done. '+tn.name+' now pays by the '+day+(day%10===1&&day!==11?'st':day%10===2&&day!==12?'nd':day%10===3&&day!==13?'rd':'th')+' of every month (was the '+oldDue+'). Next payment date: '+nice(iso(nx))+'. For a one-off date, say "will pay on …" instead.','bot',[{label:'Undo',fn:undo}]); return;
     }
     if(act==='change_rent'){
       var dr=can('rentchange'); if(dr){ say(dr,'bot'); return; }
@@ -215,6 +228,7 @@
       return {action:'add_expense',args:{amount:amountIn(t),label:lb||'Expense',text:t}};
     }
     var hits=findTenants(t);
+    if(hits.length&&DUEWORDS.test(t)&&whenIn(t)) return {action:'set_due',args:{tenant:t,date:whenIn(t),_hits:hits}};
     if(PROMISE.test(t)&&!/\bpaid\b/i.test(t.replace(/will be paid|to be paid/ig,''))&&hits.length)
       return {action:'promise_payment',args:{tenant:t,amount:amountIn(t),when:t,note:'',_hits:hits}};
     if(PAID.test(t)&&hits.length){
@@ -261,12 +275,12 @@
       runStep({action:r.action,args:a}); return;
     }
     /* not a plain sentence: let the AI read it, but only when it is about money or tenants in this person's list */
-    var about=findTenants(text).length||/\b(expense|spent|rent|paid|pay|promis|arrears|owes?)\b/i.test(text);
+    var about=findTenants(text).length||/\b(expense|spent|rent|paid|pay|promis|arrears|owes?|due)\b/i.test(text);
     if(about&&!QUESTION.test(text)&&window.rfApi){
       var think=say('Working on it…','bot');
       try{
         var out=await askAI(text); if(think) think.remove();
-        var steps=(out.steps||[]).filter(function(s){ return s&&/^(record_payment|mark_paid|promise_payment|add_expense|remind)$/.test(s.action); });
+        var steps=(out.steps||[]).filter(function(s){ return s&&/^(record_payment|mark_paid|promise_payment|set_due|add_expense|remind)$/.test(s.action); });
         if(steps.length){ steps.forEach(function(s){ runStep(s); }); return; }
         if(out.reply){ say(out.reply,'bot'); return; }
       }catch(e){ if(think) think.remove(); }
