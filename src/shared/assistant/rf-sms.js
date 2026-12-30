@@ -1,7 +1,7 @@
 /* Automatic SMS. When switched on, every "SMS" button (invoices, reminders, bulk) sends from the server through
    Africa's Talking instead of opening the phone's Messages app. If the server can't send, it falls back to the phone. */
 (function(){
-  function on(){ try{ return localStorage.getItem('rf_sms_auto')==='1'; }catch(e){ return false; } }
+  function on(){ try{ return localStorage.getItem('rf_sms_auto')!=='0'; }catch(e){ return true; } }
   function setOn(v){ try{ localStorage.setItem('rf_sms_auto',v?'1':'0'); }catch(e){} }
   function toast(t){ if(window.sToast) sToast(t); }
   function human(e){ var m=String((e&&e.message)||e||''); if(/Failed to fetch|NetworkError|FunctionsFetch/i.test(m)) return 'Could not reach the SMS service. Check your internet.'; if(/not found|404/i.test(m)) return 'SMS service is not deployed yet.'; return m||'SMS failed'; }

@@ -465,6 +465,22 @@ async function devCreds(req, env, user) {
   if (act === 'clear') { if (DEV_KEYS.includes(b.key)) { delete cur[b.key]; await env.RF_KV.put('creds', JSON.stringify(cur)); } return json({ ok: true, keys: view() }); }
   const merged = { ...env }; for (const k of DEV_KEYS) if (cur[k]) merged[k] = cur[k];
   if (act === 'register') { if (!merged.MPESA_CALLBACK_KEY) return json({ error: 'Save the keys first.' }, 400); return await mpesaSetup(req, merged); }
+  if (act === 'sms') {   // developer experiment: send one real SMS and show exactly what Africa's Talking said
+    const to = kePhone(b.phone); if (!to) return json({ ok: false, error: 'Type a valid Kenyan number first.' });
+    const user = merged.AT_USERNAME || 'sandbox', sandbox = user === 'sandbox';
+    if (!merged.AT_API_KEY) return json({ ok: false, error: 'AT_API_KEY is not saved yet.', mode: sandbox ? 'sandbox' : 'live' });
+    const host = sandbox ? 'api.sandbox.africastalking.com' : 'api.africastalking.com';
+    const form = new URLSearchParams({ username: user, to, message: String(b.message || 'RentFlow test: SMS is working.').slice(0, 300) });
+    if (merged.AT_SENDER_ID && !sandbox) form.set('from', merged.AT_SENDER_ID);
+    const r = await fetch('https://' + host + '/version1/messaging', { method: 'POST', headers: { apiKey: merged.AT_API_KEY, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: form });
+    const txt = await r.text(); let d = null; try { d = JSON.parse(txt); } catch (e) {}
+    const rec = (d && d.SMSMessageData && d.SMSMessageData.Recipients) || [];
+    const ok = rec.some((x) => x.statusCode === 101 || /success|sent|queued/i.test(x.status || ''));
+    return json({ ok, http: r.status, mode: sandbox ? 'sandbox' : 'live', username: user, sender: sandbox ? '' : (merged.AT_SENDER_ID || '(none, default sender)'), to: '+' + to.replace('+', '').slice(0, 5) + '\u2022\u2022\u2022' + to.slice(-3),
+      provider: d ? { message: d.SMSMessageData && d.SMSMessageData.Message, status: rec[0] && rec[0].status, statusCode: rec[0] && rec[0].statusCode, cost: rec[0] && rec[0].cost } : undefined,
+      raw: d ? undefined : txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 200),
+      note: ok ? (sandbox ? 'Accepted by the SANDBOX. Sandbox messages never reach real phones (they only show in the Africa\'s Talking simulator). Save your live AT_USERNAME to send for real.' : 'Accepted. The SMS should arrive in a few seconds.') : (sandbox ? 'The key may be a live-account key: save your Africa\'s Talking username in AT_USERNAME.' : 'Not sent. Check the status above (low balance, sender ID not approved, or wrong key).') });
+  }
   if (act === 'stk') {   // developer experiment: send one prompt to any number, no tenant needed, nothing is recorded
     if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first, then press Save.' });
     const phone = kePhone(b.phone).replace('+', ''), amount = Math.round(Number(b.amount) || 1);
