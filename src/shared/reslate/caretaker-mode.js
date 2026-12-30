@@ -44,4 +44,5 @@ window.rsSideBuild=function(){var a=aside();if(!a||a.dataset.rsb||!a.querySelect
    lo.onclick=function(){var b=out||document.querySelector('#rs-va button');if(b)b.click();};
    if(out||document.querySelector('#rs-va'))ft.appendChild(lo);}}
  window.rsSideBadges();};
+try{if(typeof evBuildNav==='function')evBuildNav();rsSideBuild();if(typeof evApplyPermQuiet==='function')evApplyPermQuiet();rsSideBadges();}catch(e){console.warn('side',e);}
 })();
