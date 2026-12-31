@@ -200,6 +200,19 @@ function rfPolishColl(root){
   function render(){
     try{ if(!mount()) return; pending=rows(); if(ready&&fr.contentWindow&&fr.contentWindow.rfDraw) fr.contentWindow.rfDraw(pending); }catch(e){ console.warn('rent tab',e); }
   }
+  /* tenants asking for a payment date (caretaker with the rent permission) */
+  function drCard(){
+    var root=document.getElementById('rf-rent'); if(!root) return; var D=null; try{ D=window.parent&&window.parent.rfDateReqs; }catch(e){} if(!D||!D.mayDecide()) return;
+    var box=document.getElementById('rf-dr'); if(!box){ box=document.createElement('div'); box.id='rf-dr'; root.parentNode.insertBefore(box,root); }
+    D.list('pending').then(function(rows){
+      if(!rows.length){ box.innerHTML=''; return; }
+      var E=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+      box.innerHTML='<div style="border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.08);border-radius:14px;padding:14px 16px;margin-bottom:14px"><b style="font-size:14px">Payment date requests ('+rows.length+')</b>'
+        +rows.map(function(x){ return '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(128,128,128,.2);margin-top:8px"><div style="font-size:13px"><b>'+E(x.name)+'</b> (unit '+E(x.unit)+') wants to pay on <b>'+E(D.nice(x.req_date))+'</b>'+(x.note?'<div style="opacity:.75">"'+E(x.note)+'"</div>':'')+'</div><div style="display:flex;gap:6px"><button type="button" data-id="'+E(x.id)+'" data-ok="1" style="padding:8px 14px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:600">Accept</button><button type="button" data-id="'+E(x.id)+'" data-ok="0" style="padding:8px 14px;border-radius:9px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit">Decline</button></div></div>'; }).join('')+'</div>';
+      box.querySelectorAll('button[data-id]').forEach(function(b){ b.onclick=function(){ b.disabled=true; D.decide(b.dataset.id,b.dataset.ok==='1','').then(function(){ drCard(); }); }; });
+    });
+  }
+  var _r0=render; render=function(){ _r0(); try{ drCard(); }catch(e){} };
   window.renderCaretakerRent=render;
   render();
 })();

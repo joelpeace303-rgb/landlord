@@ -204,6 +204,11 @@
   function parse(text){
     var t=text.trim(); if(!t) return null;
     if(role()&&role()!=='tenant'){ var ins0=insights(t); if(ins0) return {say:ins0}; }
+    if(role()&&role()!=='tenant'&&window.rfDateReqs){
+      if(/\b(date|day|time)\s+requests?\b|\brequests?\b.*\b(pay date|payment date|pay later)|\bwho (?:asked|wants?|requested)\b.*\bpay\b.*\b(later|another|different|date|day)/i.test(t)&&!/\b(accept|approve|decline|reject|refuse)\b/i.test(t)) return {dr:'list'};
+      var dm=t.match(/^(?:please\s+)?(accept|approve|ok|okay|allow|decline|reject|refuse|deny)\b/i);
+      if(dm&&/\b(date|request|pay(?:ment)?|later|ask)/i.test(t)){ var dh=findTenants(t); return {dr:/^(accept|approve|ok|okay|allow)/i.test(dm[1])?'accept':'decline',hits:dh,all:/\b(all|everyone|everybody)\b/i.test(t)}; }
+    }
     if(QUESTION.test(t)&&!/^(who|which)\b.*(promis|will pay|expected)/i.test(t)) return null;
     if(/^(undo|undo that|undo it|revert|revert that|take it back)\W*$/i.test(t)) return {undo:true};
     if(/\b(remind|chase|nudge|text|sms|message)\b/i.test(t)&&/\b(everyone|everybody|all|those|anyone|tenants|people)\b/i.test(t)&&/\b(owe|owing|unpaid|not paid|haven.?t paid|hasn.?t paid|late|overdue|arrears|behind|pending)\b/i.test(t)&&role()!=='tenant') return {action:'bulk_remind',args:{}};
@@ -253,6 +258,21 @@
     if(r.error||!r.data) throw new Error('ai');
     return r.data;
   }
+  /* ---- tenants asking for a payment date ---- */
+  async function drHandle(r){
+    var why=can('rent'); if(why){ say(why,'bot'); return; }
+    var rows=await rfDateReqs.list('pending'); var mine=allTenants().map(function(x){ return String(x.t.acct); });
+    rows=rows.filter(function(x){ return mine.indexOf(String(x.acct))>=0; });
+    if(r.dr==='list'){
+      if(!rows.length){ say('No tenant is waiting for a reply about a payment date.','bot'); return; }
+      say(rows.length+' payment date request'+(rows.length>1?'s':'')+': '+rows.slice(0,8).map(function(x){ return x.name+' (unit '+x.unit+') wants to pay '+rfDateReqs.nice(x.req_date)+(x.note?' ("'+x.note+'")':''); }).join('; ')+'. Say "accept Name" or "decline Name".','bot'); return;
+    }
+    var pick=r.all?rows:rows.filter(function(x){ return r.hits.some(function(h){ return String(h.t.acct)===String(x.acct); }); });
+    if(!pick.length){ say(rows.length?'I could not tell which tenant. Say it with their name, for example "accept '+rows[0].name.split(' ')[0]+'".':'No tenant is waiting for a reply about a payment date.','bot'); return; }
+    var ok=r.dr==='accept', done=[];
+    for(var i=0;i<pick.length;i++){ var x=pick[i], res=await rfDateReqs.decide(x.id,ok,''); if(res.error){ say(res.error,'bot'); continue; } done.push(x.name+' '+rfDateReqs.nice(x.req_date)); }
+    if(done.length) say((ok?'Accepted: ':'Declined: ')+done.join('; ')+'. The tenant sees the answer in their app'+(ok?' and I saved it as a promise to pay.':'.'),'bot');
+  }
   var passing=false;
   function passThrough(inp,text){ passing=true; inp.value=text; ($('#ai-send')||{click(){}}).click(); passing=false; }
   async function handle(text,inp,echo){
@@ -269,6 +289,7 @@
     if(r&&r.undo){ if(lastUndo){ var u=lastUndo; lastUndo=null; u(); } else say('There is nothing to undo.','bot'); return; }
     if(r&&r.say){ say(r.say,'bot'); return; }
     if(r&&r.list){ say(promiseList(),'bot'); return; }
+    if(r&&r.dr){ drHandle(r); return; }
     if(r){
       var a=r.args; a._hit=(a._hits&&a._hits.length===1)?a._hits[0]:null; if(a._hits&&a._hits.length>1) a.tenant=text;
       if(r.action==='add_expense'&&a.label) a.label=a.label.replace(/^(?:the|a|an)\s+/i,'');

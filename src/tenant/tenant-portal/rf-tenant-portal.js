@@ -148,6 +148,22 @@
     return '<div class="tc"><div class="tc-hd"><button type="button" aria-label="Previous month" onclick="rfTp.calNav(-1)">\u2039</button><b>'+MFULL[calM]+' '+calY+'</b><button type="button" aria-label="Next month" onclick="rfTp.calNav(1)">\u203A</button></div>'
       +'<div class="tc-g">'+cells+'</div><div class="tc-k"><span><i class="ok"></i>Paid in full</span><span><i class="part"></i>Part paid</span><span><i class="due"></i>Due date</span><span><i class="miss"></i>Missed</span></div>'+det+'</div>';
   }
+  /* ---------- ask the agency for a payment date ---------- */
+  var DR=null, drBusy=false;
+  function drOK(){ return !preview&&window.rfCtx&&rfCtx()&&rfCtx().role==='tenant'&&window.rfSupabase; }
+  function drLoad(){ if(!drOK()||drBusy) return; drBusy=true; rfSupabase().then(function(sb){ return sb.rpc('tenant_date_requests'); }).then(function(r){ drBusy=false; if(r&&!r.error){ var n=JSON.stringify(r.data||[]); if(n!==JSON.stringify(DR)){ DR=r.data||[]; if(tab==='pay'||tab==='home') render(); } } }).catch(function(){ drBusy=false; }); }
+  function drFmt(d){ try{ return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); }catch(e){ return d; } }
+  function dateCard(p){
+    if(!drOK()) return ''; if(DR===null) setTimeout(drLoad,0);
+    var cur=(DR||[])[0], iso=function(o){ var d=new Date(Date.now()+o*864e5); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
+    var st=cur?(cur.status==='pending'?'<span class="tp-chip sm" style="--c:#d97706">Waiting for your agency</span>':cur.status==='accepted'?'<span class="tp-chip sm" style="--c:#16a34a">Accepted</span>':'<span class="tp-chip sm" style="--c:#dc2626">Declined</span>'):'';
+    var msg=cur?'<div style="margin:8px 0 0;font-size:13px;opacity:.85">'+(cur.status==='accepted'?'You can pay on <b>'+E(drFmt(cur.req_date))+'</b>.':cur.status==='declined'?'Your request for <b>'+E(drFmt(cur.req_date))+'</b> was declined.':'You asked to pay on <b>'+E(drFmt(cur.req_date))+'</b>.')+(cur.reply?' '+E(cur.reply):'')+'</div>':'';
+    return '<div class="panel tp-card" style="margin-bottom:14px"><div class="tp-ct"><b>Choose when you will pay</b>'+st+'</div>'
+      +'<div style="font-size:13px;opacity:.8;margin-bottom:10px">Cannot pay on the usual day? Tell your agency the date you can pay. They will accept or decline.</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="date" id="tpDrD" min="'+iso(0)+'" max="'+iso(60)+'" style="flex:1;min-width:150px;padding:11px;border-radius:10px;border:1px solid var(--line,#d1d5db);background:var(--panel,#fff);color:inherit">'
+      +'<input type="text" id="tpDrN" maxlength="200" placeholder="Reason (optional)" style="flex:2;min-width:150px;padding:11px;border-radius:10px;border:1px solid var(--line,#d1d5db);background:var(--panel,#fff);color:inherit"></div>'
+      +'<button type="button" class="tp-pay" style="margin-top:10px;width:100%" onclick="rfTp.dateSend()">Send request</button>'+msg+'</div>';
+  }
   function pagePay(p){
     var h=p.history||[], rel=reliability(p), c=calc(p), yr=String(new Date().getFullYear());
     var totalPaid=h.reduce(function(a,m){ return a+(Number(m.paid)||0); },0);
@@ -182,7 +198,7 @@
       +'<div class="tp-trio"><div><small>Total paid</small><b>'+cu(totalPaid,'KSh ')+'</b></div><div><small>Months on record</small><b>'+cu(h.length)+'</b></div><div><small>Full-pay streak</small><b>'+cu(streak,'',' month'+(streak===1?'':'s'))+'</b></div></div>'
       +'<div class="tp-acts" style="margin:0"><button type="button" class="tp-pay" style="flex:1" onclick="rfTp.pay()">Make a payment</button>'+(h.length?'<button type="button" class="tp-pay ghost" onclick="rfTp.statement()">Statement</button>':'')+'</div></div>';
     return '<div class="tp2"><div class="tp-hd"><div><div class="tp-gr">Everything you have paid for unit '+E(p.unit)+'</div><h1>Payments</h1></div></div>'
-      +'<div class="tp-cols pay one" data-v="'+payView+'"><div class="tp-c1">'+hero+''
+      +'<div class="tp-cols pay one" data-v="'+payView+'"><div class="tp-c1">'+dateCard(p)+hero+''
       +'<div class="panel tp-card tp-listp" style="padding:0"><div class="tp-ct" style="padding:16px 18px 0;margin:0"><b>All payments</b><span>'+cnt.all+' months</span></div>'
       +tool
       +'<div class="tp-fl">'+fl+'</div><div class="tp-plist">'+list+'</div>'+(!payMore&&total>18?'<button type="button" class="tp-more" onclick="rfTp.more()">Show all '+total+' months</button>':'')+'</div></div>'
@@ -351,6 +367,8 @@
     }).catch(function(e){ fail('Could not send the request',String(e&&e.message||e),false); });
   }
   var TP={
+    dateSend:function(){ var d=($('#tpDrD')||{}).value, n=($('#tpDrN')||{}).value||''; if(!d){ toast('Pick a date first'); return; }
+      rfSupabase().then(function(sb){ return sb.rpc('tenant_request_date',{p_date:d,p_note:n}); }).then(function(r){ if(r.error){ toast(String(r.error.message||'Could not send').replace(/^.*exception:\s*/,'')); return; } toast('Sent. Your agency will reply here.'); DR=null; drLoad(); }).catch(function(){ toast('Could not send. Check your internet.'); }); },
     go:function(t,el){ tab=t; if(el&&window.setActiveNav&&!preview) setActiveNav(el); render(); },
     filter:function(f){ payFilter=f; payMore=false; render(); },
     view:function(v){ payView=v; calSel=null; render(); },

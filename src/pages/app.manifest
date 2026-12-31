@@ -169,6 +169,7 @@ style          id=rf-sms-css                     shared/assistant/rf-sms.css
 script         id=rf-sms                         shared/assistant/rf-sms.js
 script         id=rf-reports                     shared/finance/rf-reports.js
 script         id=rf-botact                      shared/assistant/rf-botact.js
+script         id=rf-datereq                     shared/assistant/rf-datereq.js
 script         id=rf-actions                     shared/assistant/rf-actions.js
 style          id=rf-forgot-css                  shared/auth/rf-forgot-css.css
 script         id=rf-forgot                      shared/auth/rf-forgot.js
