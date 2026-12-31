@@ -18,7 +18,7 @@
       var want=d.mode==='demo';
       if(want!==window.RF_DEMO){
         var last=0; try{ last=+sessionStorage.getItem('rf_mode_rl')||0; }catch(e){}
-        if(Date.now()-last>20000){ try{ sessionStorage.setItem('rf_mode_rl',String(Date.now())); }catch(e){} location.reload(); }
+        if(Date.now()-last>20000){ try{ localStorage.removeItem('rf_data'); localStorage.removeItem('rf_settings'); }catch(e){} try{ sessionStorage.setItem('rf_mode_rl',String(Date.now())); }catch(e){} location.reload(); }
       }
     }).catch(function(){});
   }catch(e){}

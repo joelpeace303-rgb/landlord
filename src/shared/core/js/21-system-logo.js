@@ -24,7 +24,7 @@ function sLogoReset(){ SET.agency.logo=''; setSave(); applyLogo(); renderSetting
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',applyLogo); else applyLogo();
 
 function rfDemoToggle(on){
-  try{ localStorage.setItem('rf_mode_dev',on?'demo':'live'); localStorage.setItem('rf_mode',on?'demo':'live'); }catch(e){}
+  try{ localStorage.setItem('rf_mode_dev',on?'demo':'live'); localStorage.setItem('rf_mode',on?'demo':'live'); localStorage.removeItem('rf_data'); localStorage.removeItem('rf_settings'); }catch(e){}
   sToast(on?'Demo mode on. Reloading...':'Demo mode off. Reloading...');
   setTimeout(function(){ location.reload(); },700);
 }

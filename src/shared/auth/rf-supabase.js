@@ -137,6 +137,9 @@
   }
   function applyData(r){
     var seed=false;
+    /* demo mode: the sample set is shown from memory only. It is never saved to the cloud and never mixed with real records. */
+    window.__RF_NOSYNC=false;
+    if(window.RF_DEMO&&ctx.role==='agent'){ DATA.landlords=JSON.parse(window.__RF_DEMO||'[]'); window.__RF_NOSYNC=true; try{ ensureTokens(); }catch(e){} return true; }
     if(r.data.length){ DATA.landlords=r.data; }
     else if(ctx.role==='agent'){ DATA.landlords=JSON.parse(window.__RF_DEMO||'[]'); seed=true; }
     else if(ctx.role==='landlord'&&!ctx.landlord){
@@ -316,7 +319,7 @@
     }
   }
   async function tick(){
-    if(!ready||busy||!ctx||Date.now()<failUntil) return;
+    if(!ready||busy||!ctx||Date.now()<failUntil||window.__RF_NOSYNC) return;
     var cur=JSON.stringify(DATA.landlords), setNow=JSON.stringify(SET);
     if(cur===lastAll&&setNow===lastSet) return;
     busy=true;
@@ -369,7 +372,7 @@
   }
   init().then(function(){ if(window.rfBootDone) rfBootDone(); },function(){ if(window.rfBootDone) rfBootDone(); });
   async function pullNow(){
-    if(!ready||busy||!ctx) return;
+    if(!ready||busy||!ctx||window.__RF_NOSYNC) return;
     if(JSON.stringify(DATA.landlords)!==lastAll||JSON.stringify(SET)!==lastSet) return;   /* unsaved changes: do not overwrite */
     try{
       var r=await loadCloud(ctx.uid), before=JSON.stringify(DATA.landlords);
