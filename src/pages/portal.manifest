@@ -447,4 +447,5 @@ style          id=rf-botplus-css                 shared/v28/rf-botplus.css
 script         id=rf-botplus-js                  shared/v28/rf-botplus.js
 ws             '\n\n'
 style          id=rf-table-strip                 shared/theme-and-motion/rf-table-strip.css
+style          id=rf-matte                       shared/theme-and-motion/rf-matte.css
 html           shared/markup/end.html

@@ -1,0 +1,10 @@
+/* Matte cards: no glows, gradients or shine, same in light and dark */
+html body .panel.ov-hero,html body .panel.ov-gc,html body .ovp-c,html body .pf.set-main .settings-hero-panel{
+  background-image:none!important;box-shadow:none!important;border-color:transparent!important}
+html body .panel.ov-hero,html body .panel.ov-gc,html body .pf.set-main .settings-hero-panel{background-color:#285C54!important}
+html body .panel.ov-gc.med{background-color:#7D5A32!important}
+html body .panel.ov-gc.high{background-color:#8B352C!important}
+html body .ovp-c{background-color:var(--b)!important}
+html body .panel.ov-hero::before,html body .panel.ov-hero::after,html body .panel.ov-gc::before,html body .panel.ov-gc::after,
+html body .ovp-c::before,html body .ovp-c::after,html body .pf.set-main .settings-hero-panel::before,html body .pf.set-main .settings-hero-panel::after{
+  background:none!important}
