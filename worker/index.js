@@ -462,6 +462,7 @@ async function devCreds(req, env, user) {
     await env.RF_KV.put('creds', JSON.stringify(cur));
     return json({ ok: true, keys: view() });
   }
+  if (act === 'mode') { const m = b.mode === 'demo' ? 'demo' : 'live'; await env.RF_KV.put('app_mode', m); return json({ ok: true, app_mode: m, keys: view() }); }
   if (act === 'clear') { if (DEV_KEYS.includes(b.key)) { delete cur[b.key]; await env.RF_KV.put('creds', JSON.stringify(cur)); } return json({ ok: true, keys: view() }); }
   const merged = { ...env }; for (const k of DEV_KEYS) if (cur[k]) merged[k] = cur[k];
   if (act === 'register') { if (!merged.MPESA_CALLBACK_KEY) return json({ error: 'Save the keys first.' }, 400); return await mpesaSetup(req, merged); }
@@ -502,7 +503,7 @@ async function devCreds(req, env, user) {
     if (!mpReady(merged)) return json({ ok: false, error: 'Fill in shortcode, consumer key, consumer secret and passkey first.', keys: view() });
     try { await mpToken(merged); return json({ ok: true, env: merged.MPESA_ENV === 'live' ? 'live' : 'sandbox', keys: view() }); } catch (e) { return json({ ok: false, error: e.message, keys: view() }); }
   }
-  return json({ ok: true, keys: view() });
+  return json({ ok: true, keys: view(), app_mode: (await env.RF_KV.get('app_mode')) === 'demo' ? 'demo' : 'live' });
 }
 
 export default {
@@ -511,6 +512,7 @@ export default {
     if (!url.pathname.startsWith('/api/')) return env0.ASSETS.fetch(req);
     const env = await withCreds(env0);
     try {
+      if (url.pathname === '/api/app-mode') { const m = env.RF_KV ? await env.RF_KV.get('app_mode') : null; return new Response(JSON.stringify({ mode: m === 'demo' ? 'demo' : 'live' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }); }   // public: tells the app whether it runs in demo or live mode
       if (['/api/mpesa-callback', '/api/pay-cb'].includes(url.pathname)) return await mpesaCallback(req, env);   // Safaricom calls these; guarded by the secret key in the link
       if (['/api/mpesa-c2b', '/api/pay-confirm'].includes(url.pathname)) return await c2bConfirm(req, env);
       if (['/api/mpesa-c2b-validate', '/api/pay-validate'].includes(url.pathname)) return await c2bValidate(req, env);
