@@ -1,0 +1,21 @@
+/* Calm cards: solid colours, no stripes, no glow, soft shadow. Loaded last so it wins in light and dark. */
+.pf.set-main .settings-hero-panel,
+.panel.rk-hero.ov-hero,.panel.ov-gc,
+.ovp-c,.ovp-c.amb,.ovp-c.cmn,.ovp-c.slt{
+  background-image:none!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.14)!important;
+  text-shadow:none!important;
+}
+.pf.set-main .settings-hero-panel,.panel.rk-hero.ov-hero,.panel.ov-gc,.ovp-c{background-color:#2E6B62!important}
+.panel.ov-gc.med,.ovp-c.amb{background-color:#9A6B34!important}
+.panel.ov-gc.high{background-color:#A6392F!important}
+.ovp-c.cmn{background-color:#35608C!important}
+.ovp-c.slt{background-color:#2E6B62!important}
+.pf.set-main .settings-hero-panel::before,.pf.set-main .settings-hero-panel::after,
+.panel.rk-hero.ov-hero::before,.panel.rk-hero.ov-hero::after,
+.panel.ov-gc::before,.panel.ov-gc::after,
+.ovp-c::before,.ovp-c::after{background:none!important;background-image:none!important;box-shadow:none!important;content:none!important}
+/* stat chips inside the banners: flat, no glass */
+.pf.set-main .settings-hero-panel *,.panel.rk-hero.ov-hero *,.panel.ov-gc *,.ovp-c *{text-shadow:none!important}
+.pf.set-main .settings-hero .set-stat,.pf.set-main .settings-hero [class*=stat]{box-shadow:none!important;backdrop-filter:none!important}
+.panel.ov-gc,.ovp-c,.panel.rk-hero.ov-hero{backdrop-filter:none!important}

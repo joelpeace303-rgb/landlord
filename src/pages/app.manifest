@@ -436,4 +436,5 @@ style          id=rf-tenhero-css                 shared/v23/rf-tenhero.css
 script         id=rf-tenhero-js                  shared/v23/rf-tenhero.js
 style          id=rf-table-strip                 shared/theme-and-motion/rf-table-strip.css
 style          id=rf-matte                       shared/theme-and-motion/rf-matte.css
+style          id=rf-calm                        shared/theme-and-motion/rf-calm.css
 html           shared/markup/end.html
