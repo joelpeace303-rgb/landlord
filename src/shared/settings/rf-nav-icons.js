@@ -20,6 +20,7 @@
     'move-outs':'<path d="M14 4h5v16h-5"/><path d="M4 12h10"/><path d="M10 8l4 4-4 4"/>',
     'workers':'<path d="M5 14.500a7 7 0 0 1 14 0"/><path d="M3.500 14.500h17"/><path d="M12 6.500V4M9.500 8.200V6M14.500 8.200V6"/><circle cx="12" cy="18.500" r="0"/><path d="M6.500 21c.5-2.500 2.600-4 5.500-4s5 1.500 5.500 4"/>',
     'tenant sign-ups':'<circle cx="9.500" cy="8" r="3.500"/><path d="M3 20c.5-3.500 3-5.500 6.500-5.500 1.300 0 2.400.3 3.400.8"/><path d="M18 14v6M15 17h6"/>',
+    'salaries':'<rect x="3" y="6" width="18" height="12" rx="2.500" fill="currentColor" fill-opacity=".16"/><rect x="3" y="6" width="18" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 9.500v.01M17.500 14.500v.01"/>',
     'payout breakdown':'<path d="M12 3v9h9"/><path d="M20.500 15A9 9 0 1 1 9 3.500"/>'
   };
   function decorate(root){

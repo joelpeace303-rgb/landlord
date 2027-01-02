@@ -55,6 +55,7 @@ function buildNav(){
       <div class="nav-item" onclick="renderAgentCollections()"><span class="dot"></span>Collections</div>
       <div class="nav-item" onclick="renderLandlordBreakdown(session.landlordId)"><span class="dot"></span>Payout breakdown</div>
       <div class="nav-item" onclick="renderLandlordExpenses(session.landlordId)"><span class="dot"></span>Expenses</div>
+      <div class="nav-item" data-sal="1" onclick="rfSal.page(session.landlordId)"><span class="dot"></span>Salaries</div>
       <div class="nav-item" onclick="rfMpesaPage()"><span class="dot"></span>Payments</div>
       <div class="nav-item" onclick="renderSettings()"><span class="dot"></span>Settings</div>`;
   }

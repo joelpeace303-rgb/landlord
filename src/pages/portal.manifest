@@ -383,6 +383,7 @@ style          id=rf-logo                        shared/theme-and-motion/rf-logo
 style          id=rf-sb-flat                     shared/navigation/rf-sb-flat.css
 style          id=rf-fin-v4                      shared/finance/rf-fin-v4.css
 style          id=rf-fin-v5                      shared/finance/rf-fin-v5.css
+script         id=rf-salaries                    shared/finance/rf-salaries.js
 script         id=rf-nav-icons2                  shared/settings/rf-nav-icons2.js
 style          id=rf-seg-css                     shared/finance/rf-seg-css.css
 script         id=rf-seg-js                      shared/finance/rf-seg-js.js

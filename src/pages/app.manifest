@@ -401,6 +401,7 @@ script         id=rf-seg-js                      shared/finance/rf-seg-js.js
 script         id=rf-finance                     shared/finance/rf-finance.js
 style          id=rf-past2-css                   shared/finance/rf-past2-css.css
 script         id=rf-past2                       shared/finance/rf-past2.js
+script         id=rf-salaries                    shared/finance/rf-salaries.js
 script         id=rf-nav-icons2                  shared/settings/rf-nav-icons2.js
 style          id=rf-ls-ct-only                  shared/misc/rf-ls-ct-only.css
 style          id=rf-sb-flat                     shared/navigation/rf-sb-flat.css
