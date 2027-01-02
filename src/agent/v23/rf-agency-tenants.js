@@ -49,7 +49,16 @@
       +'<div class="table-wrap ten-m"><table><thead><tr><th>Tenant</th><th>House</th><th>Landlord</th><th>Plot</th><th>Phone</th><th>Moved in</th><th>Deposit</th></tr></thead><tbody id="tenRows">'+r.html+'</tbody></table></div></div>';
   }
   function draw(){ var b=document.getElementById('tenBody'); if(b) b.innerHTML=panel(); }
-  window.agTenLord=function(id){ alord=id; aplot='all'; draw(); };
+  window.agTenLord=function(id){
+    if(String(id)===String(alord)) return; alord=id; aplot='all';
+    var tb=document.getElementById('tenRows'), lc=document.querySelectorAll('#tenPlots>.filter-chip');
+    if(!tb||!lc.length||!window.rfSmoothRows){ draw(); return; }
+    [].forEach.call(lc,function(c){ var m=/agTenLord\('([^']*)'\)/.exec(c.getAttribute('onclick')||''); c.classList.toggle('active',!!m&&m[1]===String(id)); });
+    /* the plot chips belong to the chosen landlord: swap just that strip, fade the rows, keep the rest still */
+    var tmp=document.createElement('div'); tmp.innerHTML=panel(); var np=tmp.querySelector('#tenPlotsB'), op=document.getElementById('tenPlotsB'), lp=document.getElementById('tenPlots');
+    if(op&&np) op.replaceWith(np); else if(op) op.remove(); else if(np&&lp) lp.insertAdjacentElement('afterend',np);
+    rfSmoothRows(tb,function(){ var r=rows(); tb.innerHTML=r.html; var n=document.getElementById('tenCount'); if(n) n.textContent=r.n; });
+  };
   window.agTenPlot=function(id){
     if(String(id)===String(aplot)) return; aplot=id;
     var chips=document.querySelectorAll('#tenPlotsB>.filter-chip'), tb=document.getElementById('tenRows');
