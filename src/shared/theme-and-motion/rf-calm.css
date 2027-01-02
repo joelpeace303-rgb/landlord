@@ -28,3 +28,23 @@
 .filter-chip.active:not(.plot-filter .filter-chip),.toolbar .filter-chip.active,.evt-chip.on,.pp-chip.on{background:#2A5A53!important;background-image:none!important;border-color:transparent!important;color:rgba(255,255,255,.92)!important;box-shadow:none!important}
 :root[data-theme="dark"] .toolbar .filter-chip.active,:root[data-theme="dark"] .evt-chip.on,:root[data-theme="dark"] .pp-chip.on{background:#224842!important}
 .filter-chip.active em,.plot-filter .filter-chip.active em,#tenPlots .filter-chip.active em,.evt-chip.on em{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.9)!important}
+/* "New expenses" pop-up: same calm look as Edit expenses (flat, no stripes, teal actions, row cards) */
+#rfExpPop .ep-add,#rfExpPop .ep-pgo,#rfExpPop .ep-save{background:#2dd4bf!important;background-image:none!important;color:#053b34!important;box-shadow:none!important;text-shadow:none!important}
+#rfExpPop .ep-add{border-radius:14px!important;justify-content:center;flex:1 1 100%;width:100%}
+#rfExpPop .ep-save:disabled{background:var(--panel-2,#222)!important;color:var(--ink-soft,#888)!important;opacity:1!important}
+#rfExpPop .ep-pgo,#rfExpPop .ep-save{border-radius:14px!important}
+#rfExpPop:not(.ep-page) .ep-card{border-radius:24px!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)!important;padding:0!important;gap:0!important}
+#rfExpPop .ep-main{padding:24px 26px 20px}
+#rfExpPop .ep-side{padding:0 26px 24px;border-top:1px solid var(--line)}
+#rfExpPop .ep-head h3{font-size:24px;font-weight:800}
+#rfExpPop .ep-x{border:0!important;background:none!important;color:var(--ink-soft)!important;font-size:30px!important;width:auto!important}
+#rfExpPop .ep-sel,#rfExpPop .ep-ddb{border-radius:14px!important;box-shadow:none!important}
+#rfExpPop .ep-list,#rfExpPop .ep-sumcard{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+#rfExpPop .ep-lg{font-size:14px;font-weight:700;color:var(--ink-soft);padding-bottom:10px}
+#rfExpPop .ep-it{background:var(--panel-2,rgba(128,128,128,.1));border:1px solid var(--line)!important;border-radius:14px;padding:10px 12px!important;margin-bottom:10px;gap:12px}
+#rfExpPop .ep-ic{background:transparent!important;color:var(--ink-soft)!important}
+#rfExpPop .ep-side h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 8px}
+#rfExpPop .ep-tot{justify-content:space-between;border-top:0!important;padding:6px 0 12px}
+#rfExpPop .ep-tot b{font-size:24px;font-weight:800}
+#rfExpPop .ep-menu,#rfExpPop .ep-pop{border-radius:18px;box-shadow:0 16px 36px -16px rgba(0,0,0,.5)}
+#rfExpPop .ep-money{border-width:1px;border-color:#2dd4bf}
