@@ -78,9 +78,9 @@
     var cats=Object.keys(all.reduce(function(a,e){ a[String(e.label).trim()]=1; return a; },{})).map(function(c){ return '<option value="'+E(c)+'">'; }).join(''), today=new Date().toISOString().slice(0,10);
 //#if app
     var sw=(role()==='agent'||role()==='finance')?window.rfLLBtn('rfXpPickLL',l):'';
-    var bar='<div class="xp-bar"><div class="xp-row">'+sw+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()">+ Add expense</button></div>'
+    var bar='<div class="xp-bar"><div class="xp-row">'+sw+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add expense</span></button></div>'
 //#else
-    var bar='<div class="xp-bar"><div class="xp-row">'+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()">+ Add expense</button></div>'
+    var bar='<div class="xp-bar"><div class="xp-row">'+pickerHTML(l)+'<button type="button" class="xp-c pri" id="xpAddBtn" onclick="rfXp.addToggle()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add expense</span></button></div>'
 //#endif
       +'<div class="xp-fw" id="xpFW"><div class="xp-fi"><div class="panel xp-form"><div class="xp-fr"><label>What for<input id="xpL" list="xpCats" placeholder="e.g. Water, Plumbing" autocomplete="off"></label><label>Amount (KSh)<input id="xpA" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500"></label><label>Date<input id="xpD" type="date" max="'+today+'" value="'+today+'"></label></div><datalist id="xpCats">'+cats+'</datalist><div id="xpE" class="xp-err"></div><div class="xp-fa"><button type="button" class="xp-c" onclick="rfXp.addToggle()">Cancel</button><button type="button" class="xp-c pri" onclick="rfXp.add()">Save expense</button></div><small>Pick an earlier date to record past expenses.</small></div></div></div></div>';
     if(tl) tl.insertAdjacentHTML('afterend',bar);

@@ -24,7 +24,7 @@
     +'#rfXm .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 26px 22px;border-top:1px solid var(--xm-line)}#rfXm .ft small{display:block;font-size:11px;letter-spacing:.12em;color:var(--xm-mute);font-weight:700}#rfXm .ft b{font-size:24px;font-weight:800}'
     +'#rfXm .bt{display:flex;gap:10px}#rfXm .bt button{font:inherit;font-weight:800;border-radius:13px;padding:13px 22px;cursor:pointer;border:1px solid var(--xm-line);background:var(--xm-row);color:inherit}#rfXm .bt .sv{background:#2dd4bf;border-color:#2dd4bf;color:#053b34}#rfXm .bt .sv:disabled{opacity:.5;cursor:default}'
     +'#rfXm .er{color:#ef5b50;font-size:13px;padding:0 26px 8px}'
-    +'.rf-xm-btn{font:inherit;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:7px 11px;cursor:pointer;font-weight:700}'
+    +'.rf-xm-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:7px 11px;cursor:pointer;font-weight:700}'
     +'@media(max-width:520px){#rfXm .hd,#rfXm .bd,#rfXm .ft{padding-left:16px;padding-right:16px}#rfXm .am{width:112px}#rfXm .cols{display:none}#rfXm .bt button{padding:12px 14px}}';
   document.head.appendChild(css);
   var PAL=['#f28b6e','#4de0d0','#b58cf2','#f2c14e','#6ea8f2','#f26e9c','#8fd46a','#e59b4e'];
@@ -87,7 +87,7 @@
     var add=document.getElementById('xpAddBtn'), mine=document.getElementById('rfXmBtn');
     if(!add||!can()){ if(mine&&!can()) mine.remove(); return; }
     if(mine) return;
-    var b=document.createElement('button'); b.type='button'; b.id='rfXmBtn'; b.className='rf-xm-btn'; b.textContent='Edit expenses';
+    var b=document.createElement('button'); b.type='button'; b.id='rfXmBtn'; b.className='rf-xm-btn'; b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit expenses</span>';
     b.onclick=function(){ var ll=document.querySelector('#main .ll-pick'); open(ll&&ll.dataset.id); };
     add.insertAdjacentElement('afterend',b);
   }).observe(document.body,{childList:true,subtree:true});

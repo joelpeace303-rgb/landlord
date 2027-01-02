@@ -48,3 +48,5 @@
 #rfExpPop .ep-tot b{font-size:24px;font-weight:800}
 #rfExpPop .ep-menu,#rfExpPop .ep-pop{border-radius:18px;box-shadow:0 16px 36px -16px rgba(0,0,0,.5)}
 #rfExpPop .ep-money{border-width:1px;border-color:#2dd4bf}
+#xpAddBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#xpAddBtn svg,#rfXmBtn svg{flex:none}
