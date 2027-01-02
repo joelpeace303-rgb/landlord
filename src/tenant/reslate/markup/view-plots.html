@@ -23,9 +23,10 @@
             <section class="ta-body">
                 <div class="ta-search">
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    <input id="plot-search-input" type="text" placeholder="Search estate, town, or landlord..." oninput="taSearch(this.value)" autocomplete="off">
+                    <input id="plot-search-input" type="text" placeholder="Search estate, town, landlord or unit..." oninput="taSearch(this.value)" autocomplete="off">
                     <button type="button" id="plot-search-clear" class="hidden" aria-label="Clear search" onclick="taSearch('',true)"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                 </div>
+                <div id="ll-chips" class="ta-chips ta-chips-ll" role="group" aria-label="Filter by landlord"></div>
                 <div id="plot-chips" class="ta-chips" role="group" aria-label="Filter by location"></div>
                 <div id="plots-list" class="ta-list custom-scroll"><!-- Populated dynamically via JS --></div>
                 <div id="plots-empty" class="ta-empty hidden">
