@@ -31,7 +31,7 @@
     if(preview){
       var l=DATA.landlords.filter(function(x){return x.id===s.landlordId;})[0]||{};
       var bar=document.createElement('div'); bar.className='bar';
-      var t=document.createElement('span'); t.textContent='Viewing '+(s.tenantName||l.name||'landlord')+' \u00b7 '+s.role+' portal';
+      var t=document.createElement('span'); t.textContent=s.label||('Viewing '+(s.tenantName||l.name||'landlord')+' \u00b7 '+s.role+' portal');
       var b=document.createElement('button'); b.type='button'; b.textContent='Back to agency';
       b.onclick=function(){ close(); try{ enterApp(); if(s.landlordId) renderLandlordDrilldown(s.landlordId); }catch(e){ console.warn(e); } };
       bar.appendChild(t); bar.appendChild(b); h.appendChild(bar);
@@ -43,6 +43,7 @@
     void h.offsetWidth; requestAnimationFrame(function(){ h.classList.add('rf-show'); });
     setTimeout(reveal,6000);
     f.addEventListener('load',function(){
+      if(s.tenantFlow){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
       var w=f.contentWindow; if(!w||typeof w.enterApp!=='function'){ reveal(); return; }
       try{
         if(s.role) w.eval('session='+JSON.stringify(Object.assign({},s,{cloud:false}))+'; enterApp();');
@@ -72,6 +73,13 @@
       open({role:'tenant',landlordId:id,name:tn.name,tenantName:tn.name,demo:true,demoAcct:acct,email:'',phone:'',agencyName:'',viewAs:true}); return; }
     var role=as==='caretaker'?'caretaker':'landlord';
     open({role:role,landlordId:id,name:role==='caretaker'?'Caretaker':l.name,email:'',phone:'',agencyName:'',viewAs:true});
+  };
+  /* the agency's "Switch to Tenant View": the same plot / unit / PIN screen a tenant sees from the shared link */
+  window.rfTenantView=function(id){
+    if(!session||(session.role!=='agent'&&session.role!=='finance')) return;
+    var l=DATA.landlords.filter(function(x){return x.id===id;})[0]; if(!l) return;
+    try{ history.replaceState(null,'',location.pathname+location.search+'#join-'+l.id); }catch(e){}
+    open({role:'',landlordId:l.id,viewAs:true,tenantFlow:true,label:'Tenant view \u00b7 '+l.name+' (what your tenants see)',name:l.name,email:'',phone:'',agencyName:''});
   };
   /* the agency's "Tenant portal" button opens the same tenant portal a tenant sees */
   var oTpOpen=window.rfTpOpen;
