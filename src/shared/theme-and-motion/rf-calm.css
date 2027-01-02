@@ -19,12 +19,12 @@
 .pf.set-main .settings-hero-panel *,.panel.rk-hero.ov-hero *,.panel.ov-gc *,.ovp-c *{text-shadow:none!important}
 .pf.set-main .settings-hero .set-stat,.pf.set-main .settings-hero [class*=stat]{box-shadow:none!important;backdrop-filter:none!important}
 .panel.ov-gc,.ovp-c,.panel.rk-hero.ov-hero{backdrop-filter:none!important}
-/* Calmer selected chips (landlord / plot filters): muted teal, no glow, softer text */
-.filter-chip.active,.plot-filter .filter-chip.active,.plot-filter .filter-chip.active:hover,#tenPlots .filter-chip.active,.toolbar .filter-chip.active,
-.evt-chip.on,.pp-chip.on{
-  background:#2A5A53!important;background-image:none!important;border-color:transparent!important;color:rgba(255,255,255,.92)!important;
-  box-shadow:none!important;filter:none!important;text-shadow:none!important}
-:root[data-theme="dark"] .filter-chip.active,:root[data-theme="dark"] #tenPlots .filter-chip.active,:root[data-theme="dark"] .plot-filter .filter-chip.active,
-:root[data-theme="dark"] .evt-chip.on,:root[data-theme="dark"] .pp-chip.on{background:#23494A!important;background:#224842!important;color:rgba(255,255,255,.88)!important}
-.filter-chip.active::before,.filter-chip.active::after{display:none!important}
+/* Calmer selected chips. Filter rows slide one indicator under the chips, so the chip itself stays clear (no double green) */
+.plot-filter .filter-chip.active,.plot-filter .filter-chip.active:hover,#tenPlots .filter-chip.active{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;color:rgba(255,255,255,.92)!important}
+.plot-filter>.fn-ind{background:#2A5A53!important;background-image:none!important;box-shadow:none!important;
+  transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1),height .2s ease,opacity .2s ease!important}
+:root[data-theme="dark"] .plot-filter>.fn-ind{background:#224842!important}
+.plot-filter .filter-chip{transition:color .25s ease!important}
+.filter-chip.active:not(.plot-filter .filter-chip),.toolbar .filter-chip.active,.evt-chip.on,.pp-chip.on{background:#2A5A53!important;background-image:none!important;border-color:transparent!important;color:rgba(255,255,255,.92)!important;box-shadow:none!important}
+:root[data-theme="dark"] .toolbar .filter-chip.active,:root[data-theme="dark"] .evt-chip.on,:root[data-theme="dark"] .pp-chip.on{background:#224842!important}
 .filter-chip.active em,.plot-filter .filter-chip.active em,#tenPlots .filter-chip.active em,.evt-chip.on em{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.9)!important}
