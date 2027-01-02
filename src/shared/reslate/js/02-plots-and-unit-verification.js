@@ -1,43 +1,25 @@
         // ==========================================
         // STEP 1 & 2 RENDERING + PIN VERIFICATION
         // ==========================================
-        let taFilter = 'All', taLL = 'All', taQuery = '', taSel = null;
-        const taLLName = p => p.landlord || defaultLandlords[p.id] || 'Estate Landlord';
+        let taFilter = 'All', taQuery = '', taSel = null;
         const taHome = '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>';
         const taEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const taUnits = n => `${n} ${n === 1 ? 'unit' : 'units'}`;
-        function taChipRow(id, label, items, cur, set) {
-            const box = document.getElementById(id); if (!box) return;
-            box.style.display = items.length > 1 ? '' : 'none';
-            box.innerHTML = `<span class="ta-chip-lbl">${label}</span>` + ['All'].concat(items).map(c => `<button type="button" class="ta-chip${c === cur ? ' on' : ''}" data-f="${taEsc(c)}">${taEsc(c === 'All' ? 'All' : c)}</button>`).join('');
-            box.querySelectorAll('.ta-chip').forEach(b => { b.onclick = () => { set(b.dataset.f); renderPlots(); }; });
-        }
         function taChips() {
-            const lls = [], cats = [];
-            plotsData.forEach(p => { const l = taLLName(p); if (lls.indexOf(l) < 0) lls.push(l); });
-            if (taLL !== 'All' && lls.indexOf(taLL) < 0) taLL = 'All';
-            // location chips only list places that the chosen landlord has
-            plotsData.forEach(p => { if (p.category && (taLL === 'All' || taLLName(p) === taLL) && cats.indexOf(p.category) < 0) cats.push(p.category); });
+            const box = document.getElementById('plot-chips'); if (!box) return;
+            const cats = []; plotsData.forEach(p => { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
             if (taFilter !== 'All' && cats.indexOf(taFilter) < 0) taFilter = 'All';
-            taChipRow('ll-chips', 'Landlord', lls, taLL, v => { taLL = v; });
-            taChipRow('plot-chips', 'Location', cats, taFilter, v => { taFilter = v; });
-        }
-        function taUnitHits(p, q) {
-            if (!q) return [];
-            return p.units.filter(u => [u.name, u.floor, u.status].some(v => String(v || '').toLowerCase().includes(q)));
+            box.style.display = cats.length > 1 ? '' : 'none';
+            box.innerHTML = ['All'].concat(cats).map(c => `<button type="button" class="ta-chip${c === taFilter ? ' on' : ''}" data-f="${taEsc(c)}">${taEsc(c)}</button>`).join('');
+            box.querySelectorAll('.ta-chip').forEach(b => { b.onclick = () => { taFilter = b.dataset.f; renderPlots(); }; });
         }
         function renderPlots() {
             const container = document.getElementById('plots-list'); if (!container) return;
             taChips();
             const q = taQuery.trim().toLowerCase();
-            const hits = {};
             const list = plotsData.filter(p => {
-                const ll = taLLName(p);
-                if (taLL !== 'All' && ll !== taLL) return false;
-                if (taFilter !== 'All' && p.category !== taFilter) return false;
-                if (!q) return true;
-                const uh = taUnitHits(p, q); if (uh.length) hits[p.id] = uh;
-                return [p.name, p.category, ll].some(v => String(v || '').toLowerCase().includes(q)) || uh.length > 0;
+                const ll = p.landlord || defaultLandlords[p.id] || 'Estate Landlord';
+                return (taFilter === 'All' || p.category === taFilter) && (!q || [p.name, p.category, ll].some(v => String(v || '').toLowerCase().includes(q)));
             });
             const empty = document.getElementById('plots-empty');
             container.classList.toggle('hidden', !list.length);
@@ -49,7 +31,7 @@
                     <span class="ta-pi tone${i % 4}">${taHome}</span>
                     <span class="ta-pm">
                         <b>${taEsc(plot.name)}</b>
-                        <small><span>${taEsc(plot.category)}</span><i>&bull;</i><span class="ta-trunc">Landlord: ${taEsc(landlordName)}</span><i>&bull;</i><em>${taUnits(plot.units.length)}</em></small>${hits[plot.id] ? `<small class="ta-hits">Matches: ${hits[plot.id].slice(0, 6).map(u => taEsc(u.name)).join(', ')}${hits[plot.id].length > 6 ? ' +' + (hits[plot.id].length - 6) : ''}</small>` : ''}
+                        <small><span>${taEsc(plot.category)}</span><i>&bull;</i><span class="ta-trunc">Landlord: ${taEsc(landlordName)}</span><i>&bull;</i><em>${taUnits(plot.units.length)}</em></small>
                     </span>
                     <span class="ta-go-ic"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span>
                 </button>`;
@@ -58,7 +40,7 @@
         function taSearch(v, clear, resetAll) {
             const inp = document.getElementById('plot-search-input');
             taQuery = v || ''; if (clear && inp) { inp.value = ''; if (!resetAll && inp.focus) inp.focus(); }
-            if (resetAll) { taFilter = 'All'; taLL = 'All'; }
+            if (resetAll) taFilter = 'All';
             const x = document.getElementById('plot-search-clear'); if (x) x.classList.toggle('hidden', !taQuery);
             renderPlots();
         }
